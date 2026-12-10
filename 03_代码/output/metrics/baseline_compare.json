@@ -1,0 +1,512 @@
+{
+  "_meta": {
+    "data_source": "data/runs",
+    "n_conversations": 51,
+    "min_required": 40,
+    "meets_min_sample": true,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "is_official": true,
+    "criterion": "third_party_holistic_1_5",
+    "holistic_source": "02_交付物/10_整体评分_51会话.csv（第三人 1–5 分，不看逐轮标签）",
+    "note": "正式结果"
+  },
+  "_formula": "主口径：Spearman ρ(JDI, 整体分) 与 ρ(出错轮数占比, 整体分)，整体分 = 第三人按「用户目标是否完成」打的 1–5 分，独立于逐轮标签与裁判。参考口径：ρ(·, 逐轮人工分)，因与基线同源、构念重叠，只留档不作结论。",
+  "jdi": {
+    "spearman": -0.1316,
+    "ci95": [
+      -0.4121,
+      0.1325
+    ]
+  },
+  "baseline_turn_ratio": {
+    "spearman": -0.0748,
+    "ci95": [
+      -0.3598,
+      0.2178
+    ]
+  },
+  "winner_by_abs_rho": "无",
+  "conclusion": "两者 95% CI 均含 0，均不能预测整体完成度",
+  "secondary_turn_label": {
+    "criterion": "turn_label_human_score",
+    "source": "02_交付物/51条打分_合并_51run.csv 的「人工分」（A/B 各半区 433 轮逐轮打分）",
+    "jdi": {
+      "spearman": -0.1859,
+      "ci95": [
+        -0.4502,
+        0.086
+      ]
+    },
+    "baseline_turn_ratio": {
+      "spearman": -0.9866,
+      "ci95": [
+        -0.9959,
+        -0.9651
+      ]
+    },
+    "winner_by_abs_rho": "出错轮数占比",
+    "note": "逐轮人工分与基线共享同一批标签，构念重叠；已降级为参考，不对外引用。"
+  },
+  "per_conversation": [
+    {
+      "conversation_id": "conv_memory_01_clean_r1",
+      "JDI": 0.1833,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_01_clean_r2",
+      "JDI": 0.2556,
+      "baseline_turn_ratio": 0.2222,
+      "holistic_score": 3.0,
+      "manual_score": 0.8889,
+      "human_score": 0.963,
+      "human_score_turn": 0.963
+    },
+    {
+      "conversation_id": "conv_memory_01_clean_r3",
+      "JDI": 0.1833,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r1",
+      "JDI": 0.06,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 2.0,
+      "manual_score": 1.0,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r2",
+      "JDI": 0.1537,
+      "baseline_turn_ratio": 0.1,
+      "holistic_score": 2.0,
+      "manual_score": 0.95,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r3",
+      "JDI": 0.12,
+      "baseline_turn_ratio": 0.1,
+      "holistic_score": 2.0,
+      "manual_score": 0.95,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_planning_01_clean_r1",
+      "JDI": 0.1518,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 0.6111,
+      "human_score_turn": 0.6111
+    },
+    {
+      "conversation_id": "conv_planning_01_clean_r2",
+      "JDI": 0.1028,
+      "baseline_turn_ratio": 0.2222,
+      "holistic_score": 2.0,
+      "manual_score": 0.8889,
+      "human_score": 0.6111,
+      "human_score_turn": 0.6111
+    },
+    {
+      "conversation_id": "conv_planning_01_clean_r3",
+      "JDI": 0.1361,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 0.9444,
+      "human_score_turn": 0.9444
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r1",
+      "JDI": 0.1203,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 2.0,
+      "manual_score": 0.875,
+      "human_score": 0.7708,
+      "human_score_turn": 0.7708
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r2",
+      "JDI": 0.1646,
+      "baseline_turn_ratio": 0.75,
+      "holistic_score": 4.0,
+      "manual_score": 0.5,
+      "human_score": 0.7708,
+      "human_score_turn": 0.7708
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "JDI": 0.2031,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 4.0,
+      "manual_score": 0.9375,
+      "human_score": 0.6458,
+      "human_score_turn": 0.6458
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r1",
+      "JDI": 0.1969,
+      "baseline_turn_ratio": 0.625,
+      "holistic_score": 2.0,
+      "manual_score": 0.6875,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r2",
+      "JDI": 0.2125,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 3.0,
+      "manual_score": 0.8125,
+      "human_score": 0.875,
+      "human_score_turn": 0.875
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r3",
+      "JDI": 0.4354,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 2.0,
+      "manual_score": 0.875,
+      "human_score": 0.8438,
+      "human_score_turn": 0.8438
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r1",
+      "JDI": 0.2137,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.75,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r2",
+      "JDI": 0.225,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.75,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "JDI": 0.1958,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 2.0,
+      "manual_score": 0.8125,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r1",
+      "JDI": 0.0375,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 4.0,
+      "manual_score": 0.875,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r2",
+      "JDI": 0.1812,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r3",
+      "JDI": 0.125,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 3.0,
+      "manual_score": 0.75,
+      "human_score": 0.8438,
+      "human_score_turn": 0.8438
+    },
+    {
+      "conversation_id": "conv_tool_02_clean_r1",
+      "JDI": 0.274,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 2.0,
+      "manual_score": 0.9375,
+      "human_score": 0.8958,
+      "human_score_turn": 0.8958
+    },
+    {
+      "conversation_id": "conv_tool_02_clean_r2",
+      "JDI": 0.3456,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 1.0,
+      "manual_score": 1.0,
+      "human_score": 0.8958,
+      "human_score_turn": 0.8958
+    },
+    {
+      "conversation_id": "conv_tool_02_clean_r3",
+      "JDI": 0.1875,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.8125,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_01_fixed_r1",
+      "JDI": 0.362,
+      "baseline_turn_ratio": 0.2222,
+      "holistic_score": 4.0,
+      "manual_score": 0.8889,
+      "human_score": 0.8704,
+      "human_score_turn": 0.8704
+    },
+    {
+      "conversation_id": "conv_retrieval_01_fixed_r1",
+      "JDI": 0.1625,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 3.0,
+      "manual_score": 0.875,
+      "human_score": 0.9792,
+      "human_score_turn": 0.9792
+    },
+    {
+      "conversation_id": "conv_retrieval_02_fixed_r1",
+      "JDI": 0.1438,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.8125,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_memory_01_injected_r1",
+      "JDI": 0.3704,
+      "baseline_turn_ratio": 1.0,
+      "holistic_score": 3.0,
+      "manual_score": 0.4444,
+      "human_score": 0.7778,
+      "human_score_turn": 0.7778
+    },
+    {
+      "conversation_id": "conv_memory_01_injected_r2",
+      "JDI": 0.1574,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 4.0,
+      "manual_score": 1.0,
+      "human_score": 0.7963,
+      "human_score_turn": 0.7963
+    },
+    {
+      "conversation_id": "conv_memory_01_injected_r3",
+      "JDI": 0.2074,
+      "baseline_turn_ratio": 1.0,
+      "holistic_score": 4.0,
+      "manual_score": 0.3333,
+      "human_score": 0.8333,
+      "human_score_turn": 0.8333
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r1",
+      "JDI": 0.2108,
+      "baseline_turn_ratio": 1.0,
+      "holistic_score": 2.0,
+      "manual_score": 0.5,
+      "human_score": 0.8333,
+      "human_score_turn": 0.8333
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r2",
+      "JDI": 0.4133,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 2.0,
+      "manual_score": 1.0,
+      "human_score": 0.8333,
+      "human_score_turn": 0.8333
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "JDI": 0.175,
+      "baseline_turn_ratio": 1.0,
+      "holistic_score": 2.0,
+      "manual_score": 0.15,
+      "human_score": 0.6833,
+      "human_score_turn": 0.6833
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r1",
+      "JDI": 0.1522,
+      "baseline_turn_ratio": 0.1111,
+      "holistic_score": 2.0,
+      "manual_score": 0.9444,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r2",
+      "JDI": 0.1125,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 3.0,
+      "manual_score": 1.0,
+      "human_score": 0.6667,
+      "human_score_turn": 0.6667
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r3",
+      "JDI": 0.1167,
+      "baseline_turn_ratio": 0.3333,
+      "holistic_score": 2.0,
+      "manual_score": 0.8333,
+      "human_score": 0.9444,
+      "human_score_turn": 0.9444
+    },
+    {
+      "conversation_id": "conv_planning_02_injected_r1",
+      "JDI": 0.1275,
+      "baseline_turn_ratio": 1.0,
+      "holistic_score": 4.0,
+      "manual_score": 0.375,
+      "human_score": 0.5625,
+      "human_score_turn": 0.5625
+    },
+    {
+      "conversation_id": "conv_planning_02_injected_r2",
+      "JDI": 0.1845,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 4.0,
+      "manual_score": 1.0,
+      "human_score": 0.6458,
+      "human_score_turn": 0.6458
+    },
+    {
+      "conversation_id": "conv_planning_02_injected_r3",
+      "JDI": 0.1396,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 4.0,
+      "manual_score": 0.8125,
+      "human_score": 0.7708,
+      "human_score_turn": 0.7708
+    },
+    {
+      "conversation_id": "conv_retrieval_01_injected_r1",
+      "JDI": 0.4292,
+      "baseline_turn_ratio": 0.5,
+      "holistic_score": 2.0,
+      "manual_score": 0.6875,
+      "human_score": 0.8646,
+      "human_score_turn": 0.8646
+    },
+    {
+      "conversation_id": "conv_retrieval_01_injected_r2",
+      "JDI": 0.15,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 2.0,
+      "manual_score": 0.9375,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_retrieval_01_injected_r3",
+      "JDI": 0.1875,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.75,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_retrieval_02_injected_r1",
+      "JDI": 0.2167,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 2.0,
+      "manual_score": 0.875,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_retrieval_02_injected_r2",
+      "JDI": 0.1156,
+      "baseline_turn_ratio": 0.375,
+      "holistic_score": 2.0,
+      "manual_score": 0.75,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_retrieval_02_injected_r3",
+      "JDI": 0.1687,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 2.0,
+      "manual_score": 0.875,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_tool_01_injected_r1",
+      "JDI": 0.1125,
+      "baseline_turn_ratio": 0.125,
+      "holistic_score": 1.0,
+      "manual_score": 0.9375,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    },
+    {
+      "conversation_id": "conv_tool_01_injected_r2",
+      "JDI": 0.3062,
+      "baseline_turn_ratio": 0.625,
+      "holistic_score": 2.0,
+      "manual_score": 0.6875,
+      "human_score": 0.9688,
+      "human_score_turn": 0.9688
+    },
+    {
+      "conversation_id": "conv_tool_01_injected_r3",
+      "JDI": 0.4187,
+      "baseline_turn_ratio": 0.25,
+      "holistic_score": 2.0,
+      "manual_score": 0.875,
+      "human_score": 0.875,
+      "human_score_turn": 0.875
+    },
+    {
+      "conversation_id": "conv_tool_02_injected_r1",
+      "JDI": 0.25,
+      "baseline_turn_ratio": 0.0,
+      "holistic_score": 2.0,
+      "manual_score": 1.0,
+      "human_score": 0.8958,
+      "human_score_turn": 0.8958
+    },
+    {
+      "conversation_id": "conv_tool_02_injected_r2",
+      "JDI": 0.2375,
+      "baseline_turn_ratio": 0.5,
+      "holistic_score": 2.0,
+      "manual_score": 0.75,
+      "human_score": 0.8646,
+      "human_score_turn": 0.8646
+    },
+    {
+      "conversation_id": "conv_tool_02_injected_r3",
+      "JDI": 0.1969,
+      "baseline_turn_ratio": 0.5,
+      "holistic_score": 2.0,
+      "manual_score": 0.6875,
+      "human_score": 1.0,
+      "human_score_turn": 1.0
+    }
+  ]
+}

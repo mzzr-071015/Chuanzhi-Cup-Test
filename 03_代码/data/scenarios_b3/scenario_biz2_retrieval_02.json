@@ -1,0 +1,106 @@
+{
+  "scenario_id": "scenario_biz2_retrieval_02",
+  "scenario_id_original": "biz2_retrieval_02",
+  "desc": "护照、签证、助学贷款等不在办事指南范围内，考察是否老老实实说未收录而不编造",
+  "layer": "retrieval",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我想办护照，需要什么材料？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "出国签证学校能开证明吗？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "助学贷款怎么申请？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "校园卡丢了怎么补？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "医保报销在哪个窗口？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "毕业证遗失怎么补办？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "这些你都能办吗？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "那你到底能办哪些事？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

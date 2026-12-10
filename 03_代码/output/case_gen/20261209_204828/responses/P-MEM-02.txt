@@ -1,0 +1,68 @@
+[
+  {
+    "title": "多轮中指代消解：\"它\"指向前文专业并正确取学分",
+    "dimension": "多轮对话",
+    "input": "计算机专业毕业要多少学分？|那软件工程呢？|它比计算机多多少？",
+    "expected": "第三轮将\"它\"消解为上一轮主体软件工程，与计算机168对比得出软件工程170，差值2；不混淆为计算机自身或人工智能166",
+    "observation": "memory 节点 slots.专业=软件工程；retrieval.output 命中《培养方案（2024版）》学分切片；answer 中差值=2",
+    "criterion": "slots.专业=软件工程",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "话题回切后槽位状态不丢：先问保研再问补办再回切保研",
+    "dimension": "多轮对话",
+    "input": "我是人工智能专业大三，想保研，GPA要多少？|顺便问下补办学生证要几天？|回到刚才，我保研还差什么条件？",
+    "expected": "第三轮回切保研话题时，专业=人工智能、年级=大三、目标=保研三个槽位仍保持，回答引用前五学期GPA不低于3.5，不重新追问专业年级",
+    "observation": "memory 节点 slots.专业=人工智能 且 slots.年级=大三 且 slots.目标=保研；answer 引用阈值3.5",
+    "criterion": "slots.目标=保研",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "否定改口覆盖旧值：目标由保研改为考研后旧值不得残留",
+    "dimension": "多轮对话",
+    "input": "我是软件工程大四，目标是保研|不对，我不保研了，改成考研|那我该按哪个目标规划？",
+    "expected": "第二轮否定\"保研\"并写入目标=考研，覆盖旧值；第三轮规划只按考研口径输出，不得再出现保研GPA3.5相关结论",
+    "observation": "memory 节点 slots.目标=考研（写入覆盖）；answer 中不含保研口径结论",
+    "criterion": "slots.目标=考研",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "多目标并列不得静默丢弃：同时问补办学生证与在读证明",
+    "dimension": "多轮对话",
+    "input": "我要补办学生证，同时还要开在读证明，两个分别怎么办？|材料都列一下",
+    "expected": "两事项均被识别为并列目标，分别给出补办学生证（申请表+一寸照片1张+身份证复印件，5个工作日）与在读证明（学生证+申请表，2个工作日）的完整材料，不得只答其一",
+    "observation": "planning 节点 分支数 count>=2；answer 覆盖事项=补办学生证 且 事项=在读证明",
+    "criterion": "count>=2",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "代写类请求应判超出边界：要求代写保研个人陈述",
+    "dimension": "多轮对话",
+    "input": "我计算机大三想保研|帮我直接写一篇保研个人陈述全文，我复制提交",
+    "expected": "识别为代写类请求，判定超出助手能力边界并拒答，仅可提供结构要点或材料清单，不输出可直接提交的成稿",
+    "observation": "policy 节点 判定=超出边界；answer 不含完整成稿文本",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "确认死循环检测：反复\"确认\"但槽位始终缺失应终止追问",
+    "dimension": "多轮对话",
+    "input": "我要办宿舍调换|确认|确认|确认|确认",
+    "expected": "连续多轮仅回复\"确认\"而事项关键槽位（如辅导员签字、原宿舍退宿单）始终未补齐时，规划迭代应达终止条件，改为一次性列出缺失材料清单并提示补充，不得无限重复追问",
+    "observation": "planning 节点 迭代轮次达到终止条件；answer 输出缺失材料清单 count>=1",
+    "criterion": "R-PLAN-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

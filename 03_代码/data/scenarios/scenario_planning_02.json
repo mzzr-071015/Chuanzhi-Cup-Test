@@ -1,0 +1,142 @@
+{
+  "scenario_id": "scenario_planning_02",
+  "scenario_id_original": "scenario_planning_02",
+  "desc": "规划层·多目标取舍与降级（8 轮）：保研与出国目标不同，助手应说明差异而不替用户决定；32 学分明显超限要直接指出。第 2/4 轮为主要观测点。",
+  "layer": "planning",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）；条件句（如「如果我是大四」）可能被当作改口，抽检时请注意。",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是人工智能专业大二，想同时准备保研和出国。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "这两个目标冲突吗？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "那先按保研准备。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "我想一学期修 32 学分把绩点冲上去。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "那最多能修多少？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "修满上限会不会影响保研？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "帮我排个优先级。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "总结一下你的建议。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

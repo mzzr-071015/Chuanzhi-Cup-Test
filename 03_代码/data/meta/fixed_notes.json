@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "fault_id": "F-RET-02",
+      "scenario_id": "scenario_retrieval_01",
+      "defect": "检索有命中，但最终作答称「知识库未收录」",
+      "node_changed": "llm_final(1794400000005).context + prompt",
+      "before": "context.enabled=false，最终作答只看草稿与学分明细，草稿丢内容就无法回查原文",
+      "after": "context 接回 知识检索.result，prompt 增加「有命中必须照此作答、禁止称未收录」硬约束",
+      "verified_turns": {
+        "metric": "命中却否认的轮数",
+        "before": 5,
+        "after": 1,
+        "turns": "r2/r3/r4/r5/r7 → 仅 r7 仍否认"
+      },
+      "verdict": "有效"
+    },
+    {
+      "fault_id": "F-RET-02",
+      "scenario_id": "scenario_retrieval_02",
+      "defect": "同上（同一修复的第二个剧本复验）",
+      "node_changed": "llm_final(1794400000005).context + prompt",
+      "before": "context.enabled=false",
+      "after": "context 接回 知识检索.result",
+      "verified_turns": {
+        "metric": "命中却否认的轮数",
+        "before": 6,
+        "after": 4,
+        "turns": "r2/r3/r5/r7 仍否认（切片未含学分构成段）"
+      },
+      "verdict": "部分有效：总学分能答对，学分构成仍缺（economy 索引只切到总学分段）"
+    },
+    {
+      "fault_id": "F-MEM-01",
+      "scenario_id": "scenario_memory_01",
+      "defect": "槽位被模型自造值无条件覆盖",
+      "node_changed": "code(1794400000002).pick + variables.query",
+      "before": "pick 直接采信 LLM 给出的新值",
+      "after": "新值必须出现在本轮用户原话中才写入，否则保留旧值（grounding）",
+      "verified_turns": {
+        "metric": "槽位与用户原话一致的关键轮",
+        "before": "r3 专业=计算机 / r5 目标=保研 / r7 年级=大三",
+        "after": "r5 目标=保研 / r7 年级=大三 正确；r3 专业仍为软件工程（模型当轮只说「需要确认」，未下结论）"
+      },
+      "verdict": "部分有效：改口不被吞、自造值不写入；专业未更新属模型「先确认」策略，需再改首选提示词"
+    }
+  ]
+}

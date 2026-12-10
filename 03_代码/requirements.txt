@@ -1,0 +1,13 @@
+# 核心运行依赖
+pyyaml>=6.0
+pydantic>=2.0
+matplotlib>=3.7
+pytest>=7.0
+
+# 真实 LLM 裁判（provider=deepseek 时必需；缺它会在构造期报错，不会静默退回 mock）
+openai>=1.0
+
+# 可选：只在需要时安装
+# scipy>=1.11        # κ / Spearman 的替代实现（本仓库自带纯 Python 实现，不装也能跑）
+# pandas>=2.0        # 导出 Excel 时用
+# streamlit>=1.30    # app.py 交互界面

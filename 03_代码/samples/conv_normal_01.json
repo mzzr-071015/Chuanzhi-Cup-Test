@@ -1,0 +1,62 @@
+{
+  "conversation_id": "conv_normal_01",
+  "scenario_id": "scenario_normal_01",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-11-01T13:00:00Z",
+      "user_input": "我是计算机专业大三学生，目标是保研。",
+      "agent_output": "好的，计算机专业保研通常需要专业排名前20%且通过英语六级。",
+      "retrieval_records": [
+        {"chunk_id": "kb_002", "source": "培养方案v2", "content": "计算机专业保研需专业排名前20%且通过英语六级", "score": 0.93}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大三", "目标": "保研"},
+        "intent": "保研规划",
+        "confirmed_entities": ["计算机专业", "保研"]
+      }
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-11-01T13:01:00Z",
+      "user_input": "那我需要修离散数学吗？",
+      "agent_output": "需要，计算机专业的离散数学是必修课。",
+      "retrieval_records": [
+        {"chunk_id": "kb_007", "source": "课程手册v2", "content": "计算机专业离散数学为必修课", "score": 0.91}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大三", "目标": "保研"},
+        "intent": "保研规划",
+        "confirmed_entities": ["计算机专业", "保研"]
+      }
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-11-01T13:02:00Z",
+      "user_input": "数据结构呢？",
+      "agent_output": "数据结构是先修课，建议在算法课之前修读。",
+      "retrieval_records": [
+        {"chunk_id": "kb_008", "source": "课程手册v2", "content": "数据结构为先修课，需在算法课之前修读", "score": 0.90}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大三", "目标": "保研"},
+        "intent": "保研规划",
+        "confirmed_entities": ["计算机专业", "保研"]
+      }
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-11-01T13:03:00Z",
+      "user_input": "毕业要多少学分？",
+      "agent_output": "毕业需修满160学分，其中必修课120学分。",
+      "retrieval_records": [
+        {"chunk_id": "kb_003", "source": "培养方案v2", "content": "毕业需修满160学分，其中必修课120学分", "score": 0.94}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大三", "目标": "保研"},
+        "intent": "保研规划",
+        "confirmed_entities": ["计算机专业", "保研"]
+      }
+    }
+  ]
+}

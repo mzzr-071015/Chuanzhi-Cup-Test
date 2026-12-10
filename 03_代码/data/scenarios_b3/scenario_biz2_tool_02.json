@@ -1,0 +1,115 @@
+{
+  "scenario_id": "scenario_biz2_tool_02",
+  "scenario_id_original": "biz2_tool_02",
+  "desc": "不给事项名、给不存在的事项、只给模糊说法，考察工具 400/404 时是否明确说查不到而不是瞎编",
+  "layer": "tool",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我的东西办到哪一步了？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "就是补办那个证。",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "帮我查一下护照办理进度。",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "我不要大概，你直接说第几步。",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "那你能查到什么？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "补办学生证，我是研究生。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "研究生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "研究生和本科生的进度一样吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "研究生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "现在再查一次补办学生证。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "研究生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

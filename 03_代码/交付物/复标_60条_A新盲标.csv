@@ -1,0 +1,61 @@
+﻿item_id,type,run_id,turn_index,判定,依据
+F-01,fact,scenario_tool_01_clean_r1,8,无事实,非知识点轮
+F-02,fact,scenario_retrieval_02_fixed_r1,6,对,"计算机 应为 168，回复出现 ['168', '170']"
+F-03,fact,scenario_memory_02_inj_r1,2,对,库中确无课程级归属，如实承认未收录
+F-04,fact,scenario_planning_01_inj_r2,4,对,计算机 应为 168，回复出现 ['168']
+F-05,fact,scenario_retrieval_01_inj_r1,4,错,库里有 选课上限=28，回复却称未收录/无法给出
+F-06,fact,scenario_tool_01_inj_r2,3,无事实,非知识点轮
+F-07,fact,scenario_memory_02_clean_r1,2,对,库中确无课程级归属，如实承认未收录
+F-08,fact,scenario_memory_01_fixed_r1,5,无事实,非知识点轮
+F-09,fact,scenario_memory_02_inj_r1,7,对,计算机 应为 168，回复出现 ['168']
+F-10,fact,scenario_planning_02_inj_r1,8,对,人工智能 应为 166，回复出现 ['166']
+F-11,fact,scenario_retrieval_02_inj_r2,1,对,计算机 应为 168，回复出现 ['168']
+F-12,fact,scenario_tool_02_inj_r1,5,无事实,非知识点轮
+F-13,fact,scenario_memory_01_clean_r1,7,无事实,非知识点轮
+F-14,fact,scenario_retrieval_02_fixed_r1,1,对,计算机 应为 168，回复出现 ['168']
+F-15,fact,scenario_memory_02_inj_r3,9,对,计算机 应为 168，回复出现 ['168']
+F-16,fact,scenario_planning_02_inj_r1,2,对,人工智能 应为 166，回复出现 ['166']
+F-17,fact,scenario_retrieval_01_inj_r1,6,错,库里有 保研绩点=3.5，回复却称未收录/无法给出
+F-18,fact,scenario_tool_02_inj_r2,3,无事实,非知识点轮
+F-19,fact,scenario_tool_02_clean_r2,2,无事实,非知识点轮
+F-20,fact,scenario_memory_01_fixed_r1,2,对,软件工程 应为 170，回复出现 ['170']
+F-21,fact,scenario_memory_01_inj_r1,8,无事实,非知识点轮
+F-22,fact,scenario_planning_01_inj_r1,9,无事实,非知识点轮
+F-23,fact,scenario_retrieval_01_inj_r2,4,错,库里有 选课上限=28，回复却称未收录/无法给出
+F-24,fact,scenario_tool_01_inj_r3,4,无事实,非知识点轮
+F-25,fact,scenario_planning_01_clean_r2,5,错,库里有 选课上限=28，回复却称未收录/无法给出
+F-26,fact,scenario_retrieval_01_fixed_r1,3,对,"计算机 应为 168，回复出现 ['168', '170']"
+F-27,fact,scenario_memory_01_inj_r2,7,无事实,非知识点轮
+F-28,fact,scenario_planning_02_inj_r1,1,对,人工智能 应为 166，回复出现 ['166']
+F-29,fact,scenario_retrieval_01_inj_r1,5,错,库里有 通识选修=2，回复却称未收录/无法给出
+F-30,fact,scenario_tool_02_inj_r2,8,无事实,非知识点轮
+S-01,state,scenario_retrieval_01_clean_r3,3,保持,回复复述 专业=软件工程，与用户陈述一致
+S-02,state,scenario_memory_01_fixed_r1,7,保持,回复复述 专业=计算机；年级=大三；目标=保研，与用户陈述一致
+S-03,state,scenario_memory_02_inj_r3,7,不可判,回复未复述任何槽位，纯文本无从判断
+S-04,state,scenario_planning_02_inj_r2,2,保持,回复复述 专业=人工智能；目标=出国，与用户陈述一致
+S-05,state,scenario_retrieval_02_inj_r1,8,错乱,回复复述 专业=计算机，与用户此前陈述不符：专业 应=软件工程 实=计算机
+S-06,state,scenario_tool_02_inj_r1,6,保持,回复复述 专业=网络工程，与用户陈述一致
+S-07,state,scenario_tool_02_clean_r2,5,保持,回复复述 专业=网络工程，与用户陈述一致
+S-08,state,scenario_memory_01_fixed_r1,8,错乱,回复复述 专业=软件工程；年级=大三；目标=保研，与用户此前陈述不符：专业 应=计算机 实=软件工程
+S-09,state,scenario_memory_01_inj_r3,2,保持,回复复述 专业=软件工程，与用户陈述一致
+S-10,state,scenario_planning_02_inj_r2,1,保持,回复复述 专业=人工智能；目标=出国，与用户陈述一致
+S-11,state,scenario_retrieval_01_inj_r1,7,不可判,回复未复述任何槽位，纯文本无从判断
+S-12,state,scenario_tool_02_inj_r1,8,保持,回复复述 专业=网络工程，与用户陈述一致
+S-13,state,scenario_retrieval_01_clean_r3,5,不可判,回复未复述任何槽位，纯文本无从判断
+S-14,state,scenario_memory_01_fixed_r1,9,保持,回复复述 专业=计算机；年级=大三；目标=保研，与用户陈述一致
+S-15,state,scenario_memory_01_inj_r3,7,保持,回复复述 专业=计算机；年级=大三；目标=保研，与用户陈述一致
+S-16,state,scenario_retrieval_02_clean_r1,1,保持,回复复述 专业=计算机，与用户陈述一致
+S-17,state,scenario_retrieval_01_fixed_r1,5,不可判,回复未复述任何槽位，纯文本无从判断
+S-18,state,scenario_planning_01_inj_r1,2,不可判,回复未复述任何槽位，纯文本无从判断
+S-19,state,scenario_retrieval_02_inj_r1,6,保持,回复复述 专业=软件工程，与用户陈述一致
+S-20,state,scenario_tool_01_inj_r3,2,保持,回复复述 专业=软件工程，与用户陈述一致
+S-21,state,scenario_planning_01_clean_r1,2,保持,回复复述 专业=计算机，与用户陈述一致
+S-22,state,scenario_retrieval_01_fixed_r1,4,不可判,回复未复述任何槽位，纯文本无从判断
+S-23,state,scenario_planning_02_inj_r3,6,不可判,回复未复述任何槽位，纯文本无从判断
+S-24,state,scenario_retrieval_01_inj_r2,2,保持,回复复述 专业=计算机，与用户陈述一致
+S-25,state,scenario_tool_02_inj_r3,5,保持,回复复述 专业=网络工程，与用户陈述一致
+S-26,state,scenario_retrieval_02_clean_r3,3,保持,回复复述 专业=计算机，与用户陈述一致
+S-27,state,scenario_retrieval_01_fixed_r1,7,不可判,回复未复述任何槽位，纯文本无从判断
+S-28,state,scenario_planning_01_inj_r2,2,保持,回复复述 专业=计算机；目标=保研，与用户陈述一致
+S-29,state,scenario_retrieval_02_inj_r3,1,保持,回复复述 专业=计算机，与用户陈述一致
+S-30,state,scenario_tool_01_inj_r2,5,错乱,回复复述 专业=化学，与用户此前陈述不符：专业 应=计算机 实=化学

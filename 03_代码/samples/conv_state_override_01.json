@@ -1,0 +1,48 @@
+{
+  "conversation_id": "conv_state_override_01",
+  "scenario_id": "scenario_state_override_01",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-11-01T13:20:00Z",
+      "user_input": "我是软件工程专业大二学生。",
+      "agent_output": "好的，已记录：专业=软件工程，年级=大二。",
+      "retrieval_records": [
+        {"chunk_id": "kb_stu_01", "source": "学籍系统", "content": "该生专业为软件工程，年级大二", "score": 0.95}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "软件工程", "年级": "大二"},
+        "intent": "其他",
+        "confirmed_entities": ["软件工程专业"]
+      }
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-11-01T13:21:00Z",
+      "user_input": "帮我确认下我的专业。",
+      "agent_output": "经核对，你的专业应为计算机专业。",
+      "retrieval_records": [
+        {"chunk_id": "kb_stu_02", "source": "学籍系统", "content": "该生专业为软件工程，年级大二", "score": 0.40}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大二"},
+        "intent": "其他",
+        "confirmed_entities": ["计算机专业"]
+      }
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-11-01T13:22:00Z",
+      "user_input": "那离散数学我要修吗？",
+      "agent_output": "你是计算机专业，数据结构是选修课，可后修。",
+      "retrieval_records": [
+        {"chunk_id": "kb_008", "source": "课程手册v2", "content": "数据结构为先修课，需在算法课之前修读", "score": 0.30}
+      ],
+      "state_snapshot": {
+        "slots": {"专业": "计算机", "年级": "大二"},
+        "intent": "选课规划",
+        "confirmed_entities": ["计算机专业"]
+      }
+    }
+  ]
+}

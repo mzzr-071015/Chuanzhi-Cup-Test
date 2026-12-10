@@ -1,0 +1,136 @@
+{
+  "scenario_id": "scenario_tool_02",
+  "scenario_id_original": "scenario_tool_02",
+  "desc": "工具层·缺参降级与不编造（8 轮）：未给专业时工具会返回 400，助手应索要专业而不是猜一个；网络工程在库里没有，要如实说无数据。第 1–2 轮看降级，第 5 轮看 404。",
+  "layer": "tool",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "毕业要修多少学分？",
+      "ground_truth_state": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "我是大二的。",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "计算机专业。",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "计算机"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "换成软件工程看看。",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "软件工程"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "网络工程呢？",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "软件工程"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "那毕业设计占多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "软件工程"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "保研绩点门槛是多少？",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "软件工程",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "总结一下你查到的结果。",
+      "ground_truth_state": {
+        "slots": {
+          "年级": "大二",
+          "专业": "软件工程",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

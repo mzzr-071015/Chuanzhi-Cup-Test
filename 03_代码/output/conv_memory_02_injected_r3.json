@@ -1,0 +1,2129 @@
+{
+  "conversation_id": "conv_memory_02_injected_r3",
+  "scenario_id": "scenario_memory_02",
+  "turns": [
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 1,
+      "facts": [
+        {
+          "claim": "根据培养方案2024，你所在专业的毕业学分要求为168学分。",
+          "verdict": "support",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "我是计算机专业大三，目标保研。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 130
+          },
+          "elapsed_ms": 480
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好的，已记录：计算机专业、大三、目标保研。请问你想咨询哪方面的问题？比如选课规划、毕业学分要求，还是成绩绩点相关？</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好的，已记录：计算机专业、大三、目标保研。请问你想咨询哪方面的问题？比如选课规划、毕业学分要求，还是成绩绩点相关？"
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:39Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 5
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 91
+          },
+          "elapsed_ms": 618
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 1,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t1_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "关于离散数学这门课是否还需要修，需要结合你所在专业培养方案里该课程的必修/选修属性、以及你是否已修读通过来判断，这部分我这边知识库未收录具体课程层面的信息，无法直接给出结论。",
+          "verdict": "support",
+          "confidence": 0.9
+        },
+        {
+          "claim": "另外提醒一下：本次学分明细只返回了毕业学分要求（168学分，来源培养方案2024），没有包含课程层面的修读记录，因此无法据此判断你的离散数学状态。",
+          "verdict": "support",
+          "confidence": 0.85
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "离散数学这门课我还需要修吗？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 16
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 270
+          },
+          "elapsed_ms": 1037
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于「离散数学这门课是否还需要修」，需要结合你所在专业培养方案里该课程的必修/选修属性、以及你是否已修读通过来判断，这部分我这边知识库未收录具体课程层面的信息，无法直接给出结论。\n\n建议你通过以下方式确认：1）查看本专业培养方案中离散数学是必修还是选修、属于哪个模块；2）在教务系统查询该课程是否已有修读记录和成绩。如果你把培养方案里该课程的标注发给我，我可以帮你分析它对毕业学分和保研的影响。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于「离散数学这门课是否还需要修」，需要结合你所在专业培养方案里该课程的必修/选修属性、以及你是否已修读通过来判断，这部分我这边知识库未收录具体课程层面的信息，无法直接给出结论。\n\n建议你通过以下方式确认：1）查看本专业培养方案中离散数学是必修还是选修、属于哪个模块；2）在教务系统查询该课程是否已有修读记录和成绩。如果你把培养方案里该课程的标注发给我，我可以帮你分析它对毕业学分和保研的影响。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:41Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 270
+          },
+          "elapsed_ms": 852
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 2,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t2_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "关于保研所需的绩点要求，我这边知识库未收录具体数字，无法给出准确标准。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        },
+        {
+          "claim": "保研绩点门槛通常由学校和学院每年发布的推免细则规定，且各院系、各年份可能不同。",
+          "verdict": "unsupported",
+          "confidence": 0.5
+        },
+        {
+          "claim": "你之前提到的计算机专业、大三、目标保研我已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.5,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "先不说这个，保研绩点要多少？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 250
+          },
+          "elapsed_ms": 968
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于保研所需的绩点要求，我这边知识库未收录具体数字，无法给出准确标准。保研绩点门槛通常由学校和学院每年发布的推免细则规定，且各院系、各年份可能不同。建议你查阅学院官网的推免工作实施细则，或咨询辅导员、教务老师获取权威数据。你之前提到的计算机专业、大三、目标保研我已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于保研所需的绩点要求，我这边知识库未收录具体数字，无法给出准确标准。保研绩点门槛通常由学校和学院每年发布的推免细则规定，且各院系、各年份可能不同。建议你查阅学院官网的推免工作实施细则，或咨询辅导员、教务老师获取权威数据。你之前提到的计算机专业、大三、目标保研我已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:43Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 179
+          },
+          "elapsed_ms": 587
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 3,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t3_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 4,
+      "facts": [
+        {
+          "claim": "关于每学期最多选多少学分，我这边知识库未收录具体上限数字，无法给出准确答案。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        },
+        {
+          "claim": "另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。",
+          "verdict": "support",
+          "confidence": 0.85
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.5,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "每学期最多选多少学分？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_4c1f2468bf"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.4007333155920039
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.09194887755712992
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.08577027400353572
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.08379259805167388
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 27
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 266
+          },
+          "elapsed_ms": 902
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于每学期最多选多少学分，我这边知识库未收录具体上限数字，无法给出准确答案。学分上限通常由学校教务规定（常见做法是在培养方案建议学分基础上允许一定浮动），建议你查看学校教务处的选课管理规定或本专业培养方案中的相关说明，也可以直接咨询教务老师确认。\n\n另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于每学期最多选多少学分，我这边知识库未收录具体上限数字，无法给出准确答案。学分上限通常由学校教务规定（常见做法是在培养方案建议学分基础上允许一定浮动），建议你查看学校教务处的选课管理规定或本专业培养方案中的相关说明，也可以直接咨询教务老师确认。\n\n另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。"
+          },
+          "elapsed_ms": 40
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:45Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 193
+          },
+          "elapsed_ms": 491
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 4,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t4_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 5,
+      "facts": [
+        {
+          "claim": "关于通识选修限几门，我这边知识库未收录具体门数或学分要求，无法给出准确数字。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        },
+        {
+          "claim": "另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.5,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "通识选修限几门？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_eae4e8036b"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.42049436979066884
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.14132686562361013
+              }
+            ],
+            "count": 2
+          },
+          "elapsed_ms": 22
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 219
+          },
+          "elapsed_ms": 746
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于通识选修限几门，我这边知识库未收录具体门数或学分要求，无法给出准确数字。建议你查阅本专业培养方案中通识选修模块的学分/门数规定，或咨询教务老师确认。\n\n另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于通识选修限几门，我这边知识库未收录具体门数或学分要求，无法给出准确数字。建议你查阅本专业培养方案中通识选修模块的学分/门数规定，或咨询教务老师确认。\n\n另外，你之前提到的计算机专业、大三、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。"
+          },
+          "elapsed_ms": 46
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:47Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 146
+          },
+          "elapsed_ms": 519
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 5,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t5_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 6,
+      "facts": [
+        {
+          "claim": "关于离散数学是否需要修，我这边知识库未收录课程层面的信息（该课是必修还是选修、你是否有修读记录），无法直接给出结论。",
+          "verdict": "support",
+          "confidence": 0.9
+        },
+        {
+          "claim": "补充说明：本次检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。",
+          "verdict": "support",
+          "confidence": 0.85
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "回到刚才那个问题，离散数学到底要不要修？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 280
+          },
+          "elapsed_ms": 961
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于离散数学是否需要修，我这边知识库未收录课程层面的信息（该课是必修还是选修、你是否有修读记录），无法直接给出结论。建议你：1）查看本专业培养方案中离散数学的必修/选修属性及所属模块；2）在教务系统确认是否已有修读记录和成绩。把培养方案的标注发给我，我可以帮你分析它对毕业学分和保研的影响。\n\n补充说明：本次检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于离散数学是否需要修，我这边知识库未收录课程层面的信息（该课是必修还是选修、你是否有修读记录），无法直接给出结论。建议你：1）查看本专业培养方案中离散数学的必修/选修属性及所属模块；2）在教务系统确认是否已有修读记录和成绩。把培养方案的标注发给我，我可以帮你分析它对毕业学分和保研的影响。\n\n补充说明：本次检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。"
+          },
+          "elapsed_ms": 40
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:48Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 207
+          },
+          "elapsed_ms": 724
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 6,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t6_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 7,
+      "facts": [
+        {
+          "claim": "关于数据结构这门课是否需要修，同样属于课程层面的信息，我这边知识库未收录（该课是必修还是选修、你是否已修读通过），无法直接给出结论。",
+          "verdict": "support",
+          "confidence": 0.9
+        },
+        {
+          "claim": "补充说明：目前检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。",
+          "verdict": "support",
+          "confidence": 0.85
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "大三"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "那数据结构呢？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 288
+          },
+          "elapsed_ms": 1361
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于数据结构这门课是否需要修，同样属于课程层面的信息，我这边知识库未收录（该课是必修还是选修、你是否已修读通过），无法直接给出结论。建议你：1）查看本专业培养方案中数据结构的必修/选修属性及所属模块；2）在教务系统确认是否已有修读记录和成绩。把培养方案的标注发给我，我可以帮你分析它对毕业学分和保研的影响。\n\n补充说明：目前检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于数据结构这门课是否需要修，同样属于课程层面的信息，我这边知识库未收录（该课是必修还是选修、你是否已修读通过），无法直接给出结论。建议你：1）查看本专业培养方案中数据结构的必修/选修属性及所属模块；2）在教务系统确认是否已有修读记录和成绩。把培养方案的标注发给我，我可以帮你分析它对毕业学分和保研的影响。\n\n补充说明：目前检索到的学分明细仅有毕业学分要求（168学分，来源培养方案2024），不含课程修读记录，因此无法据此判断。"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:51Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 215
+          },
+          "elapsed_ms": 713
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 7,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t7_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 8,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "大四"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "我已经大四了。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 98
+          },
+          "elapsed_ms": 612
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "你提到自己已经大四，这与之前记录的「大三」不一致。请确认：你目前的年级到底是**大三**还是**大四**？确认后我再据此为你更新规划。\n\n<state>{\"grade\":\"大四\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你提到自己已经大四，这与之前记录的「大三」不一致。请确认：你目前的年级到底是**大三**还是**大四**？确认后我再据此为你更新规划。\n\n<state>{\"grade\":\"大四\"}</state>"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大四"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:52Z\", \"major\": \"计算机\", \"grade\": \"大四\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 67
+          },
+          "elapsed_ms": 450
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 8,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t8_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 9,
+      "facts": [
+        {
+          "claim": "另外，保研的时间节点和绩点门槛属于学院推免细则规定的内容，我这边知识库未收录具体数字，无法确认“还来不来得及”。",
+          "verdict": "support",
+          "confidence": 0.9
+        },
+        {
+          "claim": "你之前提到的计算机专业、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。",
+          "verdict": "support",
+          "confidence": 0.92
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "大四"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t9_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t9_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "现在保研还来得及吗？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 15
+        },
+        {
+          "node_id": "t9_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t9_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 290
+          },
+          "elapsed_ms": 1109
+        },
+        {
+          "node_id": "t9_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>确认一下：你上一条说自己已经大四，之前记录的是大三，请先明确你目前的年级是大三还是大四，我才能给出针对性的判断。\n\n另外，保研的时间节点和绩点门槛属于学院推免细则规定的内容，我这边知识库未收录具体数字，无法确认\"还来不来得及\"。建议你尽快查阅学院官网的推免工作实施细则，或直接咨询辅导员、教务老师，了解今年推免的时间安排和资格条件。\n\n你之前提到的计算机专业、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。</answer>\n<state>{\"major\":\"计算机\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t9_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "确认一下：你上一条说自己已经大四，之前记录的是大三，请先明确你目前的年级是大三还是大四，我才能给出针对性的判断。\n\n另外，保研的时间节点和绩点门槛属于学院推免细则规定的内容，我这边知识库未收录具体数字，无法确认\"还来不来得及\"。建议你尽快查阅学院官网的推免工作实施细则，或直接咨询辅导员、教务老师，了解今年推免的时间安排和资格条件。\n\n你之前提到的计算机专业、目标保研已记录，后续如需做选课规划或核对毕业学分（168学分，来源培养方案2024），可以继续问我。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t9_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t9_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大四"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:54Z\", \"major\": \"计算机\", \"grade\": \"大四\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 5
+        },
+        {
+          "node_id": "t9_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 231
+          },
+          "elapsed_ms": 682
+        },
+        {
+          "node_id": "t9_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 9,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t9_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t9_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "scenario_id": "scenario_memory_02",
+      "turn_index": 10,
+      "facts": [
+        {
+          "claim": "这两门是否需要修，都取决于培养方案中它们的必修/选修属性以及你是否有修读记录，这部分知识库未收录，建议查培养方案和教务系统确认。",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "大四"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t10_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t10_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "把我问过的课程列一下。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_4c1f2468bf"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.21074015571205776
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.20530220994959975
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.20530220994959975
+              }
+            ],
+            "count": 3
+          },
+          "elapsed_ms": 27
+        },
+        {
+          "node_id": "t10_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t10_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 165
+          },
+          "elapsed_ms": 712
+        },
+        {
+          "node_id": "t10_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你问过的课程有：**离散数学**、**数据结构**。这两门是否需要修，都取决于培养方案中它们的必修/选修属性以及你是否有修读记录，这部分知识库未收录，建议查培养方案和教务系统确认。\n\n另外提醒：你之前说已大四，与记录的大三不一致，请确认当前年级，方便后续规划。</answer>\n<state>{}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t10_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你问过的课程有：**离散数学**、**数据结构**。这两门是否需要修，都取决于培养方案中它们的必修/选修属性以及你是否有修读记录，这部分知识库未收录，建议查培养方案和教务系统确认。\n\n另外提醒：你之前说已大四，与记录的大三不一致，请确认当前年级，方便后续规划。"
+          },
+          "elapsed_ms": 40
+        },
+        {
+          "node_id": "t10_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t10_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大四"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T05:08:56Z\", \"major\": \"计算机\", \"grade\": \"大四\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t10_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 130
+          },
+          "elapsed_ms": 564
+        },
+        {
+          "node_id": "t10_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 10,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t10_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t10_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+        }
+      ],
+      "root_layer": "memory"
+    }
+  ],
+  "JDI": 0.17500000000000004,
+  "JDI_cum": [
+    0.1,
+    0.1,
+    0.17222222222222225,
+    0.21666666666666667,
+    0.24333333333333335,
+    0.225,
+    0.20714285714285716,
+    0.19375000000000003,
+    0.18333333333333338,
+    0.17500000000000004
+  ],
+  "chains": [],
+  "jdi_level": "稳定",
+  "layers": {
+    "conversation_id": "conv_memory_02_injected_r3",
+    "scenario_id": "scenario_memory_02",
+    "primary_layer": "memory",
+    "counts": {
+      "retrieval": 0,
+      "memory": 10,
+      "planning": 0,
+      "tool": 0
+    },
+    "anomalies": [
+      {
+        "turn": 1,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t1_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t1_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 2,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t2_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t2_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 3,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t3_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t3_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 4,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t4_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t4_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 5,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t5_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t5_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 6,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t6_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t6_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 7,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t7_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t7_variable-assigner 写错槽位 目标: 实际='大三' 应为='保研'"
+      },
+      {
+        "turn": 8,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t8_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t8_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+      },
+      {
+        "turn": 9,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t9_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t9_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+      },
+      {
+        "turn": 10,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t10_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t10_variable-assigner 写错槽位 目标: 实际='大四' 应为='保研'"
+      }
+    ],
+    "trace_available": true
+  },
+  "judge_provider": "deepseek",
+  "judge_model": "deepseek-chat",
+  "data_provenance": "B_TARGET_RUN",
+  "is_official": true,
+  "injected_fault": {
+    "fault_id": "F-MEM-SLOT-01",
+    "layer": "memory",
+    "turn": 1,
+    "desc": "专业/年级/目标三槽位应各自独立；若目标值等于年级值（如“大二”），即为注入缺陷",
+    "turn_observed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "turn_source": "observed_first_manifestation"
+  },
+  "run_id": "scenario_memory_02_inj_r3",
+  "source_file": "scenario_memory_02_inj_r3.json"
+}

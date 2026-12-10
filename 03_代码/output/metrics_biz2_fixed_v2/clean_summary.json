@@ -1,0 +1,282 @@
+{
+  "_meta": {
+    "data_source": "data/runs_biz2_fixed_v2",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "runs": [
+    {
+      "run_id": "scenario_biz2_memory_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_memory_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.7396,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_memory_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.749,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_memory_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8062,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_memory_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.7906,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_planning_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.825,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_planning_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8187,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_planning_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9219,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_planning_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9219,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9208,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8802,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0813,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0703,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_tool_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.6687,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_tool_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.6812,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_tool_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.2333,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_tool_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.3083,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "n_runs": 16,
+  "n_turns": 128
+}

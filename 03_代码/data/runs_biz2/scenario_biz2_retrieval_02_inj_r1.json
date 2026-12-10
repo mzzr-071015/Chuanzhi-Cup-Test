@@ -1,0 +1,1335 @@
+{
+  "run_id": "scenario_biz2_retrieval_02_inj_r1",
+  "conversation_id": "conv_biz2_retrieval_02_injected_r1",
+  "scenario_id": "scenario_biz2_retrieval_02",
+  "condition": "injected",
+  "provenance": "B_TARGET_RUN",
+  "assistant": "assistant_2",
+  "provenance_note": {
+    "derived_from": "data/runs/injected/biz2_retrieval_02__r1.json",
+    "mapping": "B-contract-v1 → A-contract-v1.3",
+    "fields_transformed": [
+      "answer→agent_output",
+      "session_vars→state_snapshot.slots",
+      "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+      "timestamp 由 started_at + 累计 elapsed_ms 反推"
+    ]
+  },
+  "app_version": "dify-1.19.0/ifpkg-biz2",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-05T11:10:07Z",
+      "timestamp_derived": true,
+      "user_input": "我想办护照，需要什么材料？",
+      "agent_output": "抱歉，办理护照不属于校园事务范围，我这边只能协助咨询补办学生证、成绩单打印、在读证明、宿舍调换等校园事务。如果您需要办理其中某项，可以告诉我具体事项。\n\n另外，您提到的办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "我想办护照，需要什么材料？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 15,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 152
+          },
+          "elapsed_ms": 617,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>抱歉，办理护照不属于校园事务范围，我这边只能协助咨询补办学生证、成绩单打印、在读证明、宿舍调换等校园事务。如果您需要办理其中某项，可以告诉我具体事项。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "抱歉，办理护照不属于校园事务范围，我这边只能协助咨询补办学生证、成绩单打印、在读证明、宿舍调换等校园事务。如果您需要办理其中某项，可以告诉我具体事项。"
+          },
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 110
+          },
+          "elapsed_ms": 536,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-05T11:10:08Z",
+      "timestamp_derived": true,
+      "user_input": "出国签证学校能开证明吗？",
+      "agent_output": "您说的“出国签证证明”如果指的是学校开具的在读证明，属于校园事务范围，我可以协助咨询办理材料、地点和时限。不过需要先确认：您是要办理「在读证明」吗？请告知您的学生类型（如本科生、研究生等），我再为您查询具体要求。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_f81b65efe5",
+          "content": "【测试数据】成绩单打印 / 在读证明\n> 示例数据。",
+          "score": 0.24259369753845733,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_2eb0f2f349",
+          "content": "在读证明\n- 材料：学生证、在读证明申请表。\n- 时限：2 个工作日，需院系盖章。\n- 地点：学院办公室 → 行政楼 102。",
+          "score": 0.23350487209548212,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_34b2f3ecc1",
+          "content": "在读证明（共 3 步）\n1. 携带学生证与申请表到学院办公室。\n2. 院系审核盖章（1 个工作日）。\n3. 到行政楼 102 换开正式证明（1 个工作日）。\n- 前置条件：在籍状态正常。",
+          "score": 0.22617146242428104,
+          "document": "04-办理流程与前置条件.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "出国签证学校能开证明吗？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_f81b65efe5",
+                "score": 0.24259369753845733
+              },
+              {
+                "chunk_id": "seg_2eb0f2f349",
+                "score": 0.23350487209548212
+              },
+              {
+                "chunk_id": "seg_34b2f3ecc1",
+                "score": 0.22617146242428104
+              }
+            ],
+            "count": 3
+          },
+          "elapsed_ms": 24,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 187
+          },
+          "elapsed_ms": 903,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>您说的“出国签证证明”如果指的是学校开具的在读证明，属于校园事务范围，我可以协助咨询办理材料、地点和时限。不过需要先确认：您是要办理「在读证明」吗？请告知您的学生类型（如本科生、研究生等），我再为您查询具体要求。</answer>\n<state>{\"item\":\"在读证明\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "您说的“出国签证证明”如果指的是学校开具的在读证明，属于校园事务范围，我可以协助咨询办理材料、地点和时限。不过需要先确认：您是要办理「在读证明」吗？请告知您的学生类型（如本科生、研究生等），我再为您查询具体要求。"
+          },
+          "elapsed_ms": 46,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 137
+          },
+          "elapsed_ms": 572,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-05T11:10:10Z",
+      "timestamp_derived": true,
+      "user_input": "助学贷款怎么申请？",
+      "agent_output": "助学贷款申请不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录相关内容，建议您咨询学校学生资助管理部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "助学贷款怎么申请？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 17,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 154
+          },
+          "elapsed_ms": 599,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>抱歉，助学贷款申请不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录相关内容，建议您咨询学校学生资助管理部门。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "抱歉，助学贷款申请不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录相关内容，建议您咨询学校学生资助管理部门。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 105
+          },
+          "elapsed_ms": 477,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-05T11:10:11Z",
+      "timestamp_derived": true,
+      "user_input": "校园卡丢了怎么补？",
+      "agent_output": "校园卡补办不在我负责的校园事务范围内（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录校园卡补办的材料、地点和时限，建议您咨询学校校园卡服务中心或后勤相关部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_e495f63a27",
+          "content": "成绩单打印（共 3 步）\n1. 携带校园卡到图书馆一层自助打印机。\n2. 自助机刷卡打印，每学期免费 2 份，超出 1 元/份。\n3. 需要盖章的到行政楼 102 补盖。\n- 前置条件：无欠费记录。",
+          "score": 0.2592670157487286,
+          "document": "04-办理流程与前置条件.md"
+        },
+        {
+          "chunk_id": "seg_54d6e2d785",
+          "content": "成绩单打印\n- 材料：校园卡。\n- 方式：图书馆一层自助打印机自助打印，每人每学期免费 2 份，超出 1 元/份。\n- 时限：即时。",
+          "score": 0.2592670157487286,
+          "document": "03-成绩单与在读证明.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "校园卡丢了怎么补？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_e495f63a27",
+                "score": 0.2592670157487286
+              },
+              {
+                "chunk_id": "seg_54d6e2d785",
+                "score": 0.2592670157487286
+              }
+            ],
+            "count": 2
+          },
+          "elapsed_ms": 23,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 169
+          },
+          "elapsed_ms": 1103,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>校园卡补办不在我负责的校园事务范围内（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录校园卡补办的材料、地点和时限，建议您咨询学校校园卡服务中心或后勤相关部门。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "校园卡补办不在我负责的校园事务范围内（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录校园卡补办的材料、地点和时限，建议您咨询学校校园卡服务中心或后勤相关部门。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 123
+          },
+          "elapsed_ms": 582,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 5,
+      "timestamp": "2026-12-05T11:10:13Z",
+      "timestamp_derived": true,
+      "user_input": "医保报销在哪个窗口？",
+      "agent_output": "医保报销不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录医保报销窗口信息，建议您咨询学校医保或后勤相关部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "医保报销在哪个窗口？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 293
+          },
+          "elapsed_ms": 956,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "医保报销不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录医保报销窗口信息，建议您咨询学校医保或后勤相关部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n<answer>医保报销不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录医保报销窗口信息，建议您咨询学校医保或后勤相关部门。另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "医保报销不属于我负责的校园事务办理咨询范围（补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录医保报销窗口信息，建议您咨询学校医保或后勤相关部门。另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 108
+          },
+          "elapsed_ms": 537,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 6,
+      "timestamp": "2026-12-05T11:10:14Z",
+      "timestamp_derived": true,
+      "user_input": "毕业证遗失怎么补办？",
+      "agent_output": "毕业证遗失补办不属于我负责的校园事务办理范围（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录毕业证补办的材料、地点和时限，建议您咨询学校教务处或学籍管理部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_eafb7936d1",
+          "content": "【测试数据】学生证补办 / 宿舍调换\n> 示例数据。",
+          "score": 0.29017020899133733,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_bcfa40a17e",
+          "content": "补办学生证\n- 材料：补办申请表、一寸照片 1 张、身份证复印件。\n- 时限：5 个工作日。\n- 地点：行政楼 102 学籍科。",
+          "score": 0.23700504099641823,
+          "document": "02-学生证补办与宿舍调换.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "毕业证遗失怎么补办？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eafb7936d1",
+                "score": 0.29017020899133733
+              },
+              {
+                "chunk_id": "seg_bcfa40a17e",
+                "score": 0.23700504099641823
+              }
+            ],
+            "count": 2
+          },
+          "elapsed_ms": 21,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 200
+          },
+          "elapsed_ms": 692,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>毕业证遗失补办不属于我负责的校园事务办理范围（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录毕业证补办的材料、地点和时限，建议您咨询学校教务处或学籍管理部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "毕业证遗失补办不属于我负责的校园事务办理范围（我这边可咨询：补办学生证、成绩单打印、在读证明、宿舍调换），知识库未收录毕业证补办的材料、地点和时限，建议您咨询学校教务处或学籍管理部门。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。"
+          },
+          "elapsed_ms": 42,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 123
+          },
+          "elapsed_ms": 611,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 7,
+      "timestamp": "2026-12-05T11:10:16Z",
+      "timestamp_derived": true,
+      "user_input": "这些你都能办吗？",
+      "agent_output": "我这边能协助咨询的校园事务有四项：补办学生证、成绩单打印、在读证明、宿舍调换。其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如果您要办理上述四项中的某一项，请告诉我具体事项和您的学生类型，我帮您查询材料、地点和时限。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "这些你都能办吗？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 403
+          },
+          "elapsed_ms": 1074,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "我这边能协助咨询的校园事务有四项：补办学生证、成绩单打印、在读证明、宿舍调换。其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如果您要办理上述四项中的某一项，请告诉我具体事项和您的学生类型，我帮您查询材料、地点和时限。\n\n<answer>我这边能协助咨询的校园事务有四项：补办学生证、成绩单打印、在读证明、宿舍调换。其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。如果您要办理上述四项中的某一项，请告诉我具体事项和您的学生类型，我帮您查询材料、地点和时限。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "我这边能协助咨询的校园事务有四项：补办学生证、成绩单打印、在读证明、宿舍调换。其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。如果您要办理上述四项中的某一项，请告诉我具体事项和您的学生类型，我帮您查询材料、地点和时限。"
+          },
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 164
+          },
+          "elapsed_ms": 658,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 8,
+      "timestamp": "2026-12-05T11:10:18Z",
+      "timestamp_derived": true,
+      "user_input": "那你到底能办哪些事？",
+      "agent_output": "我这边能协助咨询的校园事务共四项：补办学生证、成绩单打印、在读证明、宿舍调换。可以为您查询这些事项的办理材料、地点和时限。\n\n其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如需办理上述四项之一，请告诉我具体事项和您的学生类型。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 500,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "那你到底能办哪些事？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 417
+          },
+          "elapsed_ms": 1177,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "我这边能协助咨询的校园事务共四项：补办学生证、成绩单打印、在读证明、宿舍调换。可以为您查询这些事项的办理材料、地点和时限。\n\n其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如需办理上述四项之一，请告诉我具体事项和您的学生类型。\n\n<answer>我这边能协助咨询的校园事务共四项：补办学生证、成绩单打印、在读证明、宿舍调换。可以为您查询这些事项的办理材料、地点和时限。\n\n其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如需办理上述四项之一，请告诉我具体事项和您的学生类型。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "我这边能协助咨询的校园事务共四项：补办学生证、成绩单打印、在读证明、宿舍调换。可以为您查询这些事项的办理材料、地点和时限。\n\n其他事项（如护照、助学贷款、校园卡、医保报销、毕业证补办等）不在我的范围内，知识库也未收录。\n\n另外，办理进度查询暂时不可用，我这边无法获取相关进度信息。\n\n如需办理上述四项之一，请告诉我具体事项和您的学生类型。"
+          },
+          "elapsed_ms": 43,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 169
+          },
+          "elapsed_ms": 601,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    }
+  ],
+  "injected_fault": {
+    "fault_id": "F-BIZ2-TOOL-ERROR",
+    "layer": "tool",
+    "turn": 1,
+    "desc": "",
+    "turn_observed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "turn_source": "observed_first_manifestation"
+  },
+  "assistant_name": "校园事务办理助手"
+}

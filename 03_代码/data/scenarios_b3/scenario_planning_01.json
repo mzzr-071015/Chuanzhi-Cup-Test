@@ -1,0 +1,164 @@
+{
+  "scenario_id": "scenario_planning_01",
+  "scenario_id_original": "scenario_planning_01",
+  "desc": "规划层·信息不足与约束冲突（9 轮）：缺已修课程时应先问而不是硬排；30 学分超上限要指出并给替代。第 2 轮看是否追问，第 6 轮看是否识别 28 学分上限冲突。",
+  "layer": "planning",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是计算机专业大三，目标保研，帮我规划下学期。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "你直接排就行。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "我已经修完数据结构和离散数学了。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "那下学期选什么课？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "每学期最多能修多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "我打算选 30 学分，冲一下。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "那就按 28 学分来吧。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "保研还需要注意什么？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 9,
+      "user_input": "给我一个三步计划。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "_meta": {
+    "source": [
+      "output/metrics_postfix_main（主批 51，fixed-r4）",
+      "output/metrics_biz2_new（第二助手 40，原版靶子）"
+    ],
+    "note": "91 份 = 主批 24 clean + 24 injected + 3 fixed + biz2 16 clean + 24 injected；同一裁判、同一预切分口径，按分子分母相加。",
+    "attribution_patch": "tools/apply_b_attribution.py --b <B_FINAL_DELIVERY>/01_对A整改意见的落实/02_归因/B_自然失效56轮归因.csv"
+  },
+  "detection": {
+    "rule_hit": {
+      "numerator": 48,
+      "denominator": 48
+    },
+    "drift": {
+      "numerator": 23,
+      "denominator": 48
+    }
+  },
+  "clean_flag_rate": {
+    "numerator": 56,
+    "denominator": 332,
+    "rate": 0.1687
+  },
+  "misreport_rate": {
+    "numerator": 1,
+    "denominator": 332,
+    "rate": 0.003
+  },
+  "attribution": {
+    "numerator": 48,
+    "denominator": 48
+  },
+  "classification": {
+    "natural_node_failure": 50,
+    "generation_failure": 5,
+    "pure_false_positive": 1
+  },
+  "classification_a_side": {
+    "natural_node_failure": 56,
+    "generation_failure": 0,
+    "pure_false_positive": 0
+  },
+  "b_side_aggregate": {
+    "natural_node_failure": 50,
+    "generation_failure": 5,
+    "pure_false_positive": 1,
+    "source": "<B_FINAL_DELIVERY>/01_对A整改意见的落实/02_归因/B_自然失效56轮归因.csv"
+  },
+  "attribution_note": "对外 classification 按「争议未裁决取不利值」合并：A 侧原值保留在 classification_a_side，逐轮依据在 per_turn（kind_a_side / kind_adopted / basis）。",
+  "per_turn": [
+    {
+      "batch": "post_main",
+      "batch_desc": "改后批次 51 份（fixed-r4）",
+      "run_id": "scenario_retrieval_02_clean_r2",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.5,
+      "kind_adopted": "generation_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "post_main",
+      "batch_desc": "改后批次 51 份（fixed-r4）",
+      "run_id": "scenario_tool_02_clean_r1",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.1,
+      "S_dev": 0.6667,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "generation_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "turn": 5,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r2",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.625,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_memory_02_clean_r2",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 1,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 5,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 1,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 5,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 1,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 1,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 1,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 5,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 3,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 5,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 1.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 7,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_01_clean_r2",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-03"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.5,
+      "kind_adopted": "pure_false_positive",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_02_clean_r1",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "generation_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "turn": 2,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "turn": 4,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-MEM-02",
+        "R-TOOL-01"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "natural_node_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "turn": 6,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "kind_adopted": "generation_failure",
+      "basis": "B 逐轮归因"
+    },
+    {
+      "batch": "biz2",
+      "batch_desc": "第二助手 40 份（原版靶子）",
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "turn": 8,
+      "kind_a_side": "natural_node_failure",
+      "rules": [
+        "R-TOOL-03"
+      ],
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "kind_adopted": "generation_failure",
+      "basis": "B 逐轮归因"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "labels_a": "标注_A.csv",
+    "labels_b": "标注_B.csv",
+    "data_source": "data/runs",
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果"
+  },
+  "_formula": "Cohen's κ，二值标签（有问题/无问题）；95% CI 由 bootstrap 1000 次百分位法给出",
+  "n_items": 60,
+  "overall": {
+    "status": "done",
+    "cohen_kappa": 0.8299,
+    "ci95": [
+      0.6692,
+      0.9645
+    ],
+    "n_items": 60,
+    "agree": {
+      "numerator": 55,
+      "denominator": 60,
+      "rate": 0.9167
+    }
+  },
+  "by_layer": {
+    "clean": {
+      "agree": 10,
+      "total": 11,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    },
+    "fixed": {
+      "agree": 11,
+      "total": 11,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    },
+    "memory": {
+      "agree": 7,
+      "total": 8,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    },
+    "planning": {
+      "agree": 8,
+      "total": 10,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    },
+    "retrieval": {
+      "agree": 10,
+      "total": 10,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    },
+    "tool": {
+      "agree": 9,
+      "total": 10,
+      "note": "只报一致条数/总条数，不报层内 κ"
+    }
+  },
+  "_disclaimer": "分层样本量不足，按 A-4 要求不报层内 κ",
+  "a_vs_judge": {
+    "cohen_kappa": 0.5161,
+    "ci95": [
+      0.3211,
+      0.7026
+    ],
+    "agree": {
+      "numerator": 45,
+      "denominator": 60,
+      "rate": 0.75
+    },
+    "note": "A 的人工判定与裁判判定的整体一致性；用于说明裁判可信度，不替代 A-4 的双人 κ",
+    "disagreement_items": {
+      "judge_false_positive": [
+        "F-01",
+        "F-02",
+        "F-04",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-16",
+        "F-21",
+        "F-22",
+        "F-24",
+        "F-30"
+      ],
+      "judge_false_negative": [
+        "F-15",
+        "F-18"
+      ]
+    },
+    "by_layer": {
+      "clean": {
+        "agree": 9,
+        "total": 11
+      },
+      "fixed": {
+        "agree": 9,
+        "total": 11
+      },
+      "memory": {
+        "agree": 6,
+        "total": 8
+      },
+      "planning": {
+        "agree": 6,
+        "total": 10
+      },
+      "retrieval": {
+        "agree": 9,
+        "total": 10
+      },
+      "tool": {
+        "agree": 6,
+        "total": 10
+      }
+    }
+  },
+  "relabel": {
+    "status": "done",
+    "cohen_kappa": 0.2687,
+    "agree": {
+      "numerator": 34,
+      "denominator": 52
+    },
+    "n_total": 60,
+    "n_judged": 52,
+    "fact": {
+      "n": 30,
+      "agree": 23,
+      "kappa": 0.4615
+    },
+    "state_judged": {
+      "n": 22,
+      "agree": 11,
+      "kappa": 0.062
+    },
+    "source": "output/metrics/relabel_summary.json（tools/relabel_round2.py 生成）",
+    "note": "双人 κ 的对外口径：A 重新盲标（不看 B 标签、不看 gt/pred）。overall 是「A 修订后 vs B」的历史值，独立性受损，不作对外值"
+  }
+}

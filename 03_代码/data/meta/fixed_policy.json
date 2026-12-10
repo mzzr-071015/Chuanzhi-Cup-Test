@@ -1,0 +1,16 @@
+{
+  "_purpose": "修复验证（A-P4-2 / B-P4-3）的判定规则，先定规则再看结果，避免事后挑好看的阈值",
+  "applies_to": "data/runs/fixed/ 下的 3 份复跑记录",
+  "same_batch": true,
+  "rules": {
+    "R1_same_scenario": "必须与修复前用同一个 scenario_id、同一批轮次、同一 judge 版本（deepseek-chat, temperature=0）",
+    "R2_same_turns": "只比较修复前 injected 与修复后 fixed 的同名轮次，不跨轮比较",
+    "R3_jdi_drop": "JDI 降幅 ≥ 50% 视为修复有效；降幅 < 50% 记为「部分有效」，不写成「已修复」",
+    "R4_turn_clear": "注入轮（或故障显现轮）的 F_dev 必须回落到 θ_f=0.5 以下，否则即使 JDI 下降也判「未修复」",
+    "R5_no_threshold_touch": "评测侧权重、阈值、样本一律不得为修复而调整；调整过则本次验证作废",
+    "R6_residual_layer": "修复后若四层归因仍在同一层报异常，必须如实写「后果已兜住、底层缺陷仍在」，不得删改归因结果"
+  },
+  "output_fields": ["缺陷ID", "剧本", "改了哪个节点", "修复前 JDI", "修复后 JDI", "降幅", "漂移轮次 前→后", "残余归因", "判定"],
+  "verdict_enum": ["修复有效", "部分有效", "未修复", "无法判定"],
+  "note": "降幅按 (前-后)/前 计算，保留 4 位小数；前值取同一剧本 injected 三次运行的均值，后值取 fixed 一次运行。"
+}

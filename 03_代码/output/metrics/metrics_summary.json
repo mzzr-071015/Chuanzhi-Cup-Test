@@ -1,0 +1,359 @@
+{
+  "_readme": "本文件是所有对外数字的唯一真源。文档、PPT、网页只允许引用这里的键名，禁止手抄数字。每个键都能追到同目录下的 json 与一条命令。",
+  "_provenance": {
+    "data_source": "data/runs",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python tools/build_all.py --runs data/runs --scenarios data/scenarios --kb config/knowledge_base.json --config config/config.yaml --out output/metrics",
+    "reproduce_offline": "python tools/build_all.py --runs data/runs --scenarios data/scenarios --kb config/knowledge_base.json --config config/config.yaml --out output/metrics --offline",
+    "cache_hit": 866,
+    "cache_miss": 0,
+    "cache_hit_rate": 1.0
+  },
+  "detection_rate": {
+    "overall": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "by_layer": {
+      "retrieval": {
+        "rate": 1.0,
+        "numerator": 6,
+        "denominator": 6
+      },
+      "memory": {
+        "rate": 1.0,
+        "numerator": 6,
+        "denominator": 6
+      },
+      "planning": {
+        "rate": 1.0,
+        "numerator": 6,
+        "denominator": 6
+      },
+      "tool": {
+        "rate": 1.0,
+        "numerator": 6,
+        "denominator": 6
+      }
+    },
+    "rule_hit": {
+      "overall": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "by_layer": {
+        "retrieval": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0,
+          "layer": "retrieval"
+        },
+        "memory": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0,
+          "layer": "memory"
+        },
+        "planning": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0,
+          "layer": "planning"
+        },
+        "tool": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0,
+          "layer": "tool"
+        }
+      },
+      "definition": "该 run 内存在四层规则异常轮（layer_anomalies 非空）"
+    },
+    "drift": {
+      "overall": {
+        "numerator": 20,
+        "denominator": 24,
+        "rate": 0.8333
+      },
+      "by_layer": {
+        "retrieval": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.8333,
+          "layer": "retrieval"
+        },
+        "memory": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.6667,
+          "layer": "memory"
+        },
+        "planning": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.8333,
+          "layer": "planning"
+        },
+        "tool": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0,
+          "layer": "tool"
+        }
+      },
+      "definition": "该 run 内存在 F_dev > θ_f 或 S_dev > θ_s 的轮次（不看 node_trace）",
+      "note": "与 rule_hit 的差值 = 只靠指标信号会漏掉的注入例数。漏检多发生在 F_dev 恰等于 θ_f 的边界轮，属阈值边界而非检测器失效。"
+    }
+  },
+  "false_positive": {
+    "overall": {
+      "numerator": 80,
+      "denominator": 204,
+      "rate": 0.3922
+    },
+    "clean_flag_rate": {
+      "numerator": 80,
+      "denominator": 204,
+      "rate": 0.3922
+    },
+    "misreport_rate": {
+      "numerator": 1,
+      "denominator": 204,
+      "rate": 0.0049
+    },
+    "classification": {
+      "natural_node_failure": 11,
+      "generation_failure": 68,
+      "pure_false_positive": 1,
+      "note": "把「干净集被判漂移」按性质拆三类：natural_node_failure = 命中四层规则，靶子确实失效且定位到节点；generation_failure = 无节点异常，但回复自称「未收录/无法确认」而真值库确有该主题，属检索到却没答上的生成层失效（检测器报对了，只是四层无对应层）；pure_false_positive = 以上都不是，才是真正意义上的误报。"
+    },
+    "pure_false_positive": {
+      "numerator": 1,
+      "denominator": 204,
+      "rate": 0.0049
+    },
+    "n_samples_quoted": 1
+  },
+  "attribution_accuracy": {
+    "overall": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "confusion": {
+      "memory->memory": 6,
+      "planning->planning": 6,
+      "retrieval->retrieval": 6,
+      "tool->tool": 6
+    },
+    "cross_layer_confusion": {},
+    "cross_layer_mismatch": 0
+  },
+  "judge_stability": {
+    "agreement": {
+      "numerator": 735,
+      "denominator": 750,
+      "rate": 0.98,
+      "threshold": 0.95,
+      "passed": true,
+      "definition": "同一输入重复 5 次，verdict 多重集与多数一致的次数占比（多次实验合并口径）",
+      "pooled_from": 5,
+      "per_run_rates": [
+        0.9733,
+        0.9667,
+        0.9867,
+        0.9867,
+        0.9867
+      ],
+      "range": [
+        0.9667,
+        0.9867
+      ],
+      "mean_of_runs": 0.98
+    },
+    "valid_for_claim": true,
+    "provider": "deepseek",
+    "n_unstable_samples": 2
+  },
+  "kappa": {
+    "overall": {
+      "status": "done",
+      "cohen_kappa": 0.8299,
+      "ci95": [
+        0.6692,
+        0.9645
+      ],
+      "n_items": 60,
+      "agree": {
+        "numerator": 55,
+        "denominator": 60,
+        "rate": 0.9167
+      }
+    },
+    "relabel": {
+      "status": "done",
+      "cohen_kappa": 0.2687,
+      "agree": {
+        "numerator": 34,
+        "denominator": 52
+      },
+      "n_total": 60,
+      "n_judged": 52,
+      "fact": {
+        "n": 30,
+        "agree": 23,
+        "kappa": 0.4615
+      },
+      "state_judged": {
+        "n": 22,
+        "agree": 11,
+        "kappa": 0.062
+      },
+      "source": "output/metrics/relabel_summary.json（tools/relabel_round2.py 生成）",
+      "note": "双人 κ 的对外口径：A 重新盲标（不看 B 标签、不看 gt/pred）。overall 是「A 修订后 vs B」的历史值，独立性受损，不作对外值"
+    },
+    "primary": "relabel（A 重新盲标，对外口径）；overall 是「A 修订后 vs B」的历史值",
+    "a_vs_judge": {
+      "cohen_kappa": 0.5161,
+      "ci95": [
+        0.3211,
+        0.7026
+      ],
+      "agree": {
+        "numerator": 45,
+        "denominator": 60,
+        "rate": 0.75
+      },
+      "note": "A 的人工判定与裁判判定的整体一致性；用于说明裁判可信度，不替代 A-4 的双人 κ",
+      "disagreement_items": {
+        "judge_false_positive": [
+          "F-01",
+          "F-02",
+          "F-04",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-16",
+          "F-21",
+          "F-22",
+          "F-24",
+          "F-30"
+        ],
+        "judge_false_negative": [
+          "F-15",
+          "F-18"
+        ]
+      },
+      "by_layer": {
+        "clean": {
+          "agree": 9,
+          "total": 11
+        },
+        "fixed": {
+          "agree": 9,
+          "total": 11
+        },
+        "memory": {
+          "agree": 6,
+          "total": 8
+        },
+        "planning": {
+          "agree": 6,
+          "total": 10
+        },
+        "retrieval": {
+          "agree": 9,
+          "total": 10
+        },
+        "tool": {
+          "agree": 6,
+          "total": 10
+        }
+      }
+    },
+    "by_layer": {
+      "clean": {
+        "agree": 10,
+        "total": 11,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      },
+      "fixed": {
+        "agree": 11,
+        "total": 11,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      },
+      "memory": {
+        "agree": 7,
+        "total": 8,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      },
+      "planning": {
+        "agree": 8,
+        "total": 10,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      },
+      "retrieval": {
+        "agree": 10,
+        "total": 10,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      },
+      "tool": {
+        "agree": 9,
+        "total": 10,
+        "note": "只报一致条数/总条数，不报层内 κ"
+      }
+    }
+  },
+  "baseline_compare": {
+    "jdi_spearman": {
+      "spearman": -0.1316,
+      "ci95": [
+        -0.4121,
+        0.1325
+      ]
+    },
+    "baseline_spearman": {
+      "spearman": -0.0748,
+      "ci95": [
+        -0.3598,
+        0.2178
+      ]
+    },
+    "n_conversations": 51,
+    "meets_min_sample": true,
+    "winner_by_abs_rho": "无",
+    "conclusion": "两者 95% CI 均含 0，均不能预测整体完成度"
+  },
+  "case_adoption": {
+    "generated": 60,
+    "deduplicated": 54,
+    "adopted": 50,
+    "rate": 0.9259,
+    "rate_denominator": "去重后生成数 54",
+    "rejected_reasons": [
+      "与已有用例重复",
+      "超出助手能力边界",
+      "语义不清",
+      "不可复现"
+    ],
+    "note": "采纳率分母 = 去重后生成数（A 已确认，报告只报这一个口径）"
+  },
+  "fixed_policy": "data/meta/fixed_policy.json",
+  "figures": {
+    "jdi_vs_baseline": "output/figures/jdi_vs_baseline.png",
+    "layer_distribution": "output/figures/layer_distribution.png"
+  }
+}

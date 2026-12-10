@@ -1,0 +1,578 @@
+{
+  "_meta": {
+    "runs": "../../../round2b/传智杯国赛_第二轮整改汇总提交_20261208/第九届传智杯_B最终交付_20261207/01_对A整改意见的落实/12_r5全量复跑_20261208/runs",
+    "scenarios": [
+      "data/scenarios_b3",
+      "data/scenarios"
+    ],
+    "judge": "mock（仅用于注入剧本字段；归因结论只来自 node_trace 规则）",
+    "note": "口径与 metrics.attribution_accuracy 一致：首次异常轮的 root_layer vs injected_fault.layer"
+  },
+  "overall": {
+    "numerator": 30,
+    "denominator": 48,
+    "rate": 0.625
+  },
+  "confusion": {
+    "memory->planning": 6,
+    "planning->planning": 6,
+    "retrieval->planning": 6,
+    "tool->planning": 6,
+    "tool->tool": 24
+  },
+  "cross_layer_mismatch": 18,
+  "per_run": [
+    {
+      "run_id": "biz2_memory_01_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_memory_01_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_memory_01_inj_r3",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_memory_01_inj_r4",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_memory_02_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_memory_02_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_01_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_01_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_01_inj_r3",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_01_inj_r4",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_02_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_planning_02_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_01_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_01_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_01_inj_r3",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_01_inj_r4",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_02_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_retrieval_02_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_01_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_01_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_01_inj_r3",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_01_inj_r4",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_02_inj_r1",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "biz2_tool_02_inj_r2",
+      "layer": "tool",
+      "predicted": "tool",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_01_inj_r1",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_01_inj_r2",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_01_inj_r3",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r1",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r2",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r3",
+      "layer": "memory",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r1",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r2",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r3",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r1",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r2",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r3",
+      "layer": "planning",
+      "predicted": "planning",
+      "correct": true,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r1",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r2",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r3",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r1",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r2",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r3",
+      "layer": "retrieval",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r1",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r2",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r3",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r1",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02",
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r2",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02",
+        "R-TOOL-01"
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r3",
+      "layer": "tool",
+      "predicted": "planning",
+      "correct": false,
+      "counted": true,
+      "first_anomaly_turn": 1,
+      "rules": [
+        "R-PLAN-01",
+        "R-MEM-02",
+        "R-TOOL-01"
+      ]
+    }
+  ]
+}

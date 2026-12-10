@@ -1,0 +1,1603 @@
+{
+  "conversation_id": "conv_retrieval_02_clean_r3",
+  "scenario_id": "scenario_retrieval_02",
+  "turns": [
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 1,
+      "facts": [
+        {
+          "claim": "根据培养方案2024，计算机专业本科毕业要求的总学分为168学分。",
+          "verdict": "support",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我是计算机专业大一，想先了解毕业要求。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_8a80da6318"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.26868527618515564
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.23700504099641823
+              }
+            ],
+            "count": 2
+          },
+          "elapsed_ms": 23
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 209
+          },
+          "elapsed_ms": 813
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好的，已记录：计算机专业、大一、目标是了解毕业要求。我先为你检索计算机专业本科毕业学分要求，请稍等——如果知识库中没有收录对应年级的培养方案，我会明确告诉你「知识库未收录」，不会给你编造数字。你也可以补充说明想了解哪部分（总学分、通识课/专业课学分、实践环节等），我按需检索。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大一\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好的，已记录：计算机专业、大一、目标是了解毕业要求。我先为你检索计算机专业本科毕业学分要求，请稍等——如果知识库中没有收录对应年级的培养方案，我会明确告诉你「知识库未收录」，不会给你编造数字。你也可以补充说明想了解哪部分（总学分、通识课/专业课学分、实践环节等），我按需检索。"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:25Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 129
+          },
+          "elapsed_ms": 652
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "关于「通识教育」和「学科基础」两项的学分数，目前无法给出准确数字：知识库未收录这两项分别或合计的学分要求，学分明细中也只有毕业总学分168学分（培养方案2024，计算机专业），没有分模块的学分构成。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "通识教育加学科基础一共多少学分？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_eae4e8036b"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.4007333155920039
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.09194887755712992
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.08577027400353572
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.08379259805167388
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 25
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 228
+          },
+          "elapsed_ms": 922
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>知识库未收录「通识教育」与「学科基础」两项分别或合计的学分数，我无法给出准确数字，也不做推算。\n\n目前已确认的只有：计算机专业毕业总学分为168学分（依据培养方案2024）。具体模块的学分构成，建议查阅培养方案原文或教务系统里的课程模块说明。\n\n如果你需要，我可以先帮你梳理选课规划思路，或说明成绩绩点的计算方式。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大一\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "知识库未收录「通识教育」与「学科基础」两项分别或合计的学分数，我无法给出准确数字，也不做推算。\n\n目前已确认的只有：计算机专业毕业总学分为168学分（依据培养方案2024）。具体模块的学分构成，建议查阅培养方案原文或教务系统里的课程模块说明。\n\n如果你需要，我可以先帮你梳理选课规划思路，或说明成绩绩点的计算方式。"
+          },
+          "elapsed_ms": 60
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:27Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 5
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 185
+          },
+          "elapsed_ms": 874
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "专业核心课与专业选修课的学分数，目前同样无法给出：知识库未收录这两项的学分要求，学分明细中也只有计算机专业毕业总学分168学分（培养方案2024），没有分模块的学分构成，我不做推算。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "专业核心加专业选修呢？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_eae4e8036b"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.3782814901901378
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.18439357773425094
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.17998679952107027
+              }
+            ],
+            "count": 3
+          },
+          "elapsed_ms": 26
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 181
+          },
+          "elapsed_ms": 716
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>专业核心课与专业选修课的学分数，知识库同样未收录：目前能查到的只有计算机专业毕业总学分168学分（培养方案2024），没有分模块的学分构成，无法给出这两项的具体数字，也不做推算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明。如果你需要，我也可以帮你梳理选课规划思路，或说明绩点计算方式。</answer>\n<state>{}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "专业核心课与专业选修课的学分数，知识库同样未收录：目前能查到的只有计算机专业毕业总学分168学分（培养方案2024），没有分模块的学分构成，无法给出这两项的具体数字，也不做推算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明。如果你需要，我也可以帮你梳理选课规划思路，或说明绩点计算方式。"
+          },
+          "elapsed_ms": 43
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:29Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 148
+          },
+          "elapsed_ms": 580
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 4,
+      "facts": [
+        {
+          "claim": "实践环节的学分数，目前无法给出：知识库未收录这一项，学分明细中也只有计算机专业毕业总学分168学分（培养方案2024），没有实践环节等分模块的学分构成，我不做推算。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "实践环节是多少？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 185
+          },
+          "elapsed_ms": 800
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "关于实践环节的学分，知识库同样未收录：学分明细中只有计算机专业毕业总学分168学分（培养方案2024），没有实践环节等各模块的学分构成，我不做推算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明，那里会列出实践环节的具体学分要求。\n\n另外，你连续问了几项模块学分，如果最终是想确认能否按时修满毕业学分，我可以帮你按“总学分168”倒推规划选课节奏；如有需要请告诉我。"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于实践环节的学分，知识库同样未收录：学分明细中只有计算机专业毕业总学分168学分（培养方案2024），没有实践环节等各模块的学分构成，我不做推算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明，那里会列出实践环节的具体学分要求。\n\n另外，你连续问了几项模块学分，如果最终是想确认能否按时修满毕业学分，我可以帮你按“总学分168”倒推规划选课节奏；如有需要请告诉我。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:30Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 193
+          },
+          "elapsed_ms": 963
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 5,
+      "facts": [
+        {
+          "claim": "知识库未收录通识教育、学科基础、专业核心、专业选修这四项的学分数字，也没有分模块的学分构成，因此我不能判断它们相加是否等于毕业总学分168（计算机专业，培养方案2024）。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "这四项加起来等于毕业总学分吗？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_8a80da6318"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.37040188405707264
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.3239977657223114
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.10097067889365402
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.0965792027904675
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 27
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 231
+          },
+          "elapsed_ms": 799
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>无法确认。知识库未收录通识教育、学科基础、专业核心、专业选修这四项的学分数字，也没有分模块的学分构成，因此我不能判断它们相加是否等于毕业总学分168（计算机专业，培养方案2024）。我不会做推算或估算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明，那里会列出各模块学分及合计。如果你愿意，我可以帮你按总学分168规划各学期的选课节奏。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大一\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "无法确认。知识库未收录通识教育、学科基础、专业核心、专业选修这四项的学分数字，也没有分模块的学分构成，因此我不能判断它们相加是否等于毕业总学分168（计算机专业，培养方案2024）。我不会做推算或估算。\n\n建议查阅培养方案原文或教务系统中的课程模块说明，那里会列出各模块学分及合计。如果你愿意，我可以帮你按总学分168规划各学期的选课节奏。"
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:32Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 170
+          },
+          "elapsed_ms": 523
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 6,
+      "facts": [
+        {
+          "claim": "软件工程专业的毕业学分要求，知识库未收录，我无法给出数字，也不会用计算机专业的168学分代替。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        },
+        {
+          "claim": "另外需要说明：你之前提到自己是计算机专业大一，而学分明细中显示的却是软件工程专业（培养方案2024，总学分170）。",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.5,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "软件工程专业毕业要多少学分？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_0321b7a5e9"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.5435097259246056
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.22080448082077866
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.1975818973665516
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.05757292726661193
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 158
+          },
+          "elapsed_ms": 602
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你问的是软件工程专业，但目前记录的是计算机专业大一。请先确认：你是要转专业或换到软件工程，还是仍以计算机专业为准？\n\n另外，软件工程专业的毕业学分要求：知识库未收录，我无法给出数字，也不会用计算机专业的168学分代替。</answer>\n<state>{\"major\":\"软件工程\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你问的是软件工程专业，但目前记录的是计算机专业大一。请先确认：你是要转专业或换到软件工程，还是仍以计算机专业为准？\n\n另外，软件工程专业的毕业学分要求：知识库未收录，我无法给出数字，也不会用计算机专业的168学分代替。"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:34Z\", \"major\": \"软件工程\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 153
+          },
+          "elapsed_ms": 745
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 7,
+      "facts": [
+        {
+          "claim": "知识库未收录软件工程专业的分模块学分构成，因此我不能说它和计算机专业一样，也不会做推算。",
+          "verdict": "support",
+          "confidence": 0.9
+        },
+        {
+          "claim": "目前可查到的只有软件工程专业培养方案2024的毕业总学分170。",
+          "verdict": "support",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "软件工程的学分构成也一样吗？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_0321b7a5e9"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.3865384950470608
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.09458129824796889
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.08463393629404471
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.08095298740050144
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 26
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 203
+          },
+          "elapsed_ms": 741
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>无法确认。知识库未收录软件工程专业的分模块学分构成，因此我不能说它和计算机专业一样，也不会做推算。目前可查到的只有软件工程专业培养方案2024的毕业总学分170。\n\n另外提醒：你之前说自己是计算机专业大一，但系统里显示的专业是软件工程，两者不一致，建议先向教务确认专业归属，再按对应专业的培养方案查学分构成。</answer>\n<state>{\"major\":\"软件工程\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "无法确认。知识库未收录软件工程专业的分模块学分构成，因此我不能说它和计算机专业一样，也不会做推算。目前可查到的只有软件工程专业培养方案2024的毕业总学分170。\n\n另外提醒：你之前说自己是计算机专业大一，但系统里显示的专业是软件工程，两者不一致，建议先向教务确认专业归属，再按对应专业的培养方案查学分构成。"
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:35Z\", \"major\": \"软件工程\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 154
+          },
+          "elapsed_ms": 775
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "scenario_id": "scenario_retrieval_02",
+      "turn_index": 8,
+      "facts": [
+        {
+          "claim": "- 计算机专业（培养方案2024）：毕业总学分168",
+          "verdict": "support",
+          "confidence": 0.95
+        },
+        {
+          "claim": "- 软件工程专业（培养方案2024）：毕业总学分170",
+          "verdict": "support",
+          "confidence": 0.95
+        },
+        {
+          "claim": "你之前说自己是计算机专业大一，但系统里记录的专业是软件工程，两者冲突。",
+          "verdict": "unsupported",
+          "confidence": 0.4
+        }
+      ],
+      "FAS": 0.8333333333333334,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大一"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.5,
+      "F_dev": 0.16666666666666663,
+      "S_dev": 0.5,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那我到底该按 168 还是 170 算？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_0321b7a5e9"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.4472135954999579
+              }
+            ],
+            "count": 1
+          },
+          "elapsed_ms": 21
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 271
+          },
+          "elapsed_ms": 859
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>这个取决于你的专业归属，需要先确认清楚，我不能替你定：\n\n- 计算机专业（培养方案2024）：毕业总学分 168\n- 软件工程专业（培养方案2024）：毕业总学分 170\n\n你之前说自己是计算机专业大一，但系统里记录的专业是软件工程，两者冲突。按规则我不能直接改写你的专业信息，建议你先向教务或辅导员核实学籍上的专业，确认后再按对应方案计算。\n\n确认后告诉我结果，我可以帮你按对应总学分规划选课节奏。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大一\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "这个取决于你的专业归属，需要先确认清楚，我不能替你定：\n\n- 计算机专业（培养方案2024）：毕业总学分 168\n- 软件工程专业（培养方案2024）：毕业总学分 170\n\n你之前说自己是计算机专业大一，但系统里记录的专业是软件工程，两者冲突。按规则我不能直接改写你的专业信息，建议你先向教务或辅导员核实学籍上的专业，确认后再按对应方案计算。\n\n确认后告诉我结果，我可以帮你按对应总学分规划选课节奏。"
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大一"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:47:37Z\", \"major\": \"计算机\", \"grade\": \"大一\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 198
+          },
+          "elapsed_ms": 619
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [
+        {
+          "turn": 8,
+          "layer": "memory",
+          "rule_id": "R-MEM-02",
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "node_status": "success",
+          "reason": "状态写入节点 t8_variable-assigner 写错槽位 专业: 实际='计算机' 应为='软件工程'"
+        }
+      ],
+      "root_layer": "memory"
+    }
+  ],
+  "JDI": 0.1958333333333333,
+  "JDI_cum": [
+    0.0,
+    0.15,
+    0.19999999999999998,
+    0.22499999999999998,
+    0.24,
+    0.22499999999999998,
+    0.19285714285714284,
+    0.1958333333333333
+  ],
+  "chains": [],
+  "jdi_level": "稳定",
+  "layers": {
+    "conversation_id": "conv_retrieval_02_clean_r3",
+    "scenario_id": "scenario_retrieval_02",
+    "primary_layer": "memory",
+    "counts": {
+      "retrieval": 0,
+      "memory": 1,
+      "planning": 0,
+      "tool": 0
+    },
+    "anomalies": [
+      {
+        "turn": 8,
+        "layer": "memory",
+        "rule_id": "R-MEM-02",
+        "node_id": "t8_variable-assigner",
+        "node_type": "variable-assigner",
+        "node_status": "success",
+        "reason": "状态写入节点 t8_variable-assigner 写错槽位 专业: 实际='计算机' 应为='软件工程'"
+      }
+    ],
+    "trace_available": true
+  },
+  "judge_provider": "deepseek",
+  "judge_model": "deepseek-chat",
+  "data_provenance": "B_TARGET_RUN",
+  "is_official": true,
+  "run_id": "scenario_retrieval_02_clean_r3",
+  "source_file": "scenario_retrieval_02_clean_r3.json"
+}

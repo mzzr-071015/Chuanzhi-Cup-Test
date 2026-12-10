@@ -1,0 +1,1 @@
+{"generated": 60, "deduplicated": 54, "adopted": 50, "rate": 0.9259, "rate_denominator": "去重后生成数 54", "rejected_reasons": ["与已有用例重复", "超出助手能力边界", "语义不清", "不可复现"]}

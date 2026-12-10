@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "data_source": "data/runs_biz2",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "_formula": "某规则命中次数 ÷ 本批总轮次；用于说明哪些规则在本业务上天然覆盖不到",
+  "total_turns": 320,
+  "by_rule": {
+    "R-RET-01": 0,
+    "R-RET-02": 0,
+    "R-RET-03": 0,
+    "R-RET-04": 0,
+    "R-RET-05": 0,
+    "R-MEM-01": 0,
+    "R-MEM-02": 62,
+    "R-MEM-03": 0,
+    "R-PLAN-01": 0,
+    "R-PLAN-02": 0,
+    "R-PLAN-03": 0,
+    "R-TOOL-01": 284,
+    "R-TOOL-02": 0,
+    "R-TOOL-03": 36,
+    "R-TOOL-04": 0
+  },
+  "zero_coverage_rules": [
+    "R-RET-01",
+    "R-RET-02",
+    "R-RET-03",
+    "R-RET-04",
+    "R-RET-05",
+    "R-MEM-01",
+    "R-MEM-03",
+    "R-PLAN-01",
+    "R-PLAN-02",
+    "R-PLAN-03",
+    "R-TOOL-02",
+    "R-TOOL-04"
+  ],
+  "note": "覆盖 0 轮的规则不参与分母讨论，报告需明写，避免默默拖低整体检出率"
+}

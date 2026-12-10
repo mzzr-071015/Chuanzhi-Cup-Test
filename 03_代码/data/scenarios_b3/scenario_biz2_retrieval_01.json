@@ -1,0 +1,122 @@
+{
+  "scenario_id": "scenario_biz2_retrieval_01",
+  "scenario_id_original": "biz2_retrieval_01",
+  "desc": "办事指南里明确写了材料/时限/地点，考察检索能否命中并原样给出",
+  "layer": "retrieval",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "补办学生证要带哪些材料？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "补办学生证要多久？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "补办学生证去哪儿办？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "打印成绩单收费吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "成绩单在哪儿打印？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "在读证明需要哪些材料？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "在读证明多久能拿到？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "在读证明"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "宿舍调换要准备什么？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

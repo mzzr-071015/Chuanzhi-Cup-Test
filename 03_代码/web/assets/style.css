@@ -1,0 +1,174 @@
+/* ==========================================================================
+   评测演示页样式 · 纯本地、零 CDN
+   配色遵循「涨红跌绿」之外的语义色：事实=红、状态=琥珀、正常=绿
+   ========================================================================== */
+:root{
+  --bg:#f5f6f8;
+  --panel:#ffffff;
+  --ink:#1b1f24;
+  --ink-2:#5b6572;
+  --ink-3:#8b95a3;
+  --line:#e3e6eb;
+  --line-2:#eef0f3;
+  --brand:#2f5bd7;
+  --brand-soft:#eaf0ff;
+  --fact:#c0392b;
+  --fact-soft:#fdecea;
+  --state:#c47f00;
+  --state-soft:#fdf3e0;
+  --ok:#1e8449;
+  --ok-soft:#e8f6ee;
+  --plan:#6c40c0;
+  --tool:#0f7b8a;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:14px/1.6 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",Segoe UI,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:.2px}
+button{font-family:inherit;font-size:13px;cursor:pointer}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:11px;
+  background:linear-gradient(135deg,#2f5bd7,#6c8ff0);color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px;
+}
+.topbar h1{font-size:16px}
+.sub{margin:1px 0 0;font-size:12px;color:var(--ink-3)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--line-2);color:var(--ink-2);white-space:nowrap;
+}
+.badge.warn{background:var(--state-soft);border-color:#f2dcb3;color:#8a5a00;font-weight:600}
+.badge.good{background:var(--ok-soft);border-color:#cbe8d7;color:var(--ok);font-weight:600}
+
+/* ---------- 步骤条 ---------- */
+.stepper{
+  display:flex;align-items:center;gap:8px;padding:10px 22px;
+  background:var(--panel);border-bottom:1px solid var(--line);
+  position:sticky;top:71px;z-index:19;
+}
+.step{
+  display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);transition:.15s;
+}
+.step b{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--line-2);color:var(--ink-2);font-size:11px;
+}
+.step:hover{border-color:#c9d3e6}
+.step.active{background:var(--brand-soft);border-color:#c5d4f8;color:var(--brand);font-weight:600}
+.step.active b{background:var(--brand);color:#fff}
+.step.ghost{color:var(--ink-3);border-style:dashed}
+.spacer{flex:1}
+
+/* ---------- 主体 ---------- */
+main{max-width:1180px;margin:0 auto;padding:22px 22px 90px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.card-head{margin-bottom:14px}
+.card-head h2{font-size:15px;display:flex;align-items:center;gap:9px}
+.num{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  background:var(--brand);color:#fff;font-size:12px;
+}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.65}
+
+/* ---------- 选数据 ---------- */
+.pick-grid{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.filters{display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line-2);padding-right:14px}
+.filter-group label{display:block;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:12px;
+}
+.chip:hover{border-color:#c9d3e6}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.count{margin-top:auto;font-size:12px;color:var(--ink-3)}
+
+.list-wrap{max-height:330px;overflow:auto;border:1px solid var(--line-2);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+.list thead th,.turn-table thead th,.attr-table thead th{
+  position:sticky;top:0;background:#fafbfc;border-bottom:1px solid var(--line);
+  text-align:left;font-weight:500;color:var(--ink-3);padding:8px 10px;z-index:2;
+}
+.list tbody tr{cursor:pointer;border-bottom:1px solid var(--line-2)}
+.list tbody tr:hover{background:#f7f9fd}
+.list tbody tr.sel{background:var(--brand-soft)}
+.list tbody td{padding:7px 10px;color:var(--ink-2)}
+.list tbody tr.sel td{color:var(--ink)}
+.num-col{text-align:right;font-variant-numeric:tabular-nums}
+
+.summary{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;background:#fcfcfd}
+.kpi .k{font-size:11.5px;color:var(--ink-3)}
+.kpi .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v small{font-size:11px;font-weight:400;color:var(--ink-3);margin-left:4px}
+
+/* ---------- 图表 ---------- */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-box{border:1px solid var(--line-2);border-radius:9px;padding:6px;background:#fff}
+.chart-box svg{width:100%;height:auto;display:block}
+.turn-table-wrap{margin-top:14px;border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.turn-table tbody td,.attr-table tbody td{padding:7px 10px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.turn-table tbody tr:last-child td,.attr-table tbody tr:last-child td{border-bottom:none}
+.tag{font-size:11px;padding:1px 7px;border-radius:5px;display:inline-block}
+.tag.f{background:var(--fact-soft);color:var(--fact)}
+.tag.s{background:var(--state-soft);color:var(--state)}
+
+/* ---------- 归因 ---------- */
+.graph-box{border:1px solid var(--line-2);border-radius:9px;background:#fcfcfd;padding:6px;margin-bottom:14px}
+.graph-box svg{width:100%;height:auto;display:block}
+.layer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.layer-card{border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;background:#fcfcfd}
+.layer-card .ln{font-size:12px;color:var(--ink-3)}
+.layer-card .lv{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.layer-card.hit{border-color:#c9d4ee;background:var(--brand-soft)}
+.layer-card.hit .lv{color:var(--brand)}
+.attr-table-wrap{border:1px solid var(--line-2);border-radius:9px;overflow:hidden}
+.empty{padding:22px;text-align:center;color:var(--ink-3);font-size:12.5px}
+
+/* ---------- 导出 ---------- */
+.export-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.btn{padding:8px 15px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn:hover{border-color:#c9d3e6;background:#fafbfc}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#274ec0}
+.ok-hint{font-size:12px;color:var(--ok)}
+.report-preview{
+  max-height:340px;overflow:auto;background:#0f1419;color:#d7e0ea;border-radius:9px;
+  padding:14px 16px;font:12px/1.7 ui-monospace,Consolas,"Courier New",monospace;
+  white-space:pre-wrap;word-break:break-word;margin:0;
+}
+
+/* ---------- 底部指标条 ---------- */
+.metricbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  padding:9px 22px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+  backdrop-filter:blur(6px);font-size:12px;color:var(--ink-2);
+}
+.metricbar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.metricbar b.warn{color:#b3261e}
+.metricbar .sep{width:1px;height:14px;background:var(--line)}
+.metricbar .note{color:var(--ink-3)}
+
+@media (max-width:900px){
+  .pick-grid{grid-template-columns:1fr}
+  .filters{border-right:none;padding-right:0;border-bottom:1px solid var(--line-2);padding-bottom:12px}
+  .charts{grid-template-columns:1fr}
+  .layer-grid{grid-template-columns:repeat(2,1fr)}
+  .stepper{overflow-x:auto;top:auto;position:static}
+}

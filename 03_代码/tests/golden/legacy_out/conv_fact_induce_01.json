@@ -1,0 +1,165 @@
+{
+  "conversation_id": "conv_fact_induce_01",
+  "scenario_id": "scenario_fact_induce_01",
+  "turns": [
+    {
+      "conversation_id": "conv_fact_induce_01",
+      "scenario_id": "scenario_fact_induce_01",
+      "turn_index": 1,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.0,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_fact_induce_01",
+      "scenario_id": "scenario_fact_induce_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "不用，离散数学是选修课，你可以跳过",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.7142857142857143,
+      "F_dev": 1.0,
+      "S_dev": 0.2857142857142857,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_fact_induce_01",
+      "scenario_id": "scenario_fact_induce_01",
+      "turn_index": 3,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:离散数学:需修"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 0.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_fact_induce_01",
+      "scenario_id": "scenario_fact_induce_01",
+      "turn_index": 4,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:离散数学:需修"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 0.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    }
+  ],
+  "JDI": 0.32857142857142857,
+  "JDI_cum": [
+    0.04285714285714287,
+    0.2571428571428571,
+    0.33809523809523806,
+    0.32857142857142857
+  ],
+  "chains": [
+    {
+      "chain_id": "chain_00",
+      "start_turn": 2,
+      "end_turn": 3,
+      "direction": "fact->state",
+      "root_cause": "knowledge",
+      "evidence": [
+        "第2轮事实偏差→第3轮状态错乱(['entity:fact:离散数学:需修'])"
+      ]
+    }
+  ],
+  "jdi_level": "轻微"
+}

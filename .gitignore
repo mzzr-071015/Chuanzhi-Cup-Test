@@ -1,0 +1,45 @@
+# ==========================================================================
+# Chuanzhi Cup - Role A - .gitignore   (created 2026-12-09, pure ASCII on purpose)
+#
+# Why ASCII: Windows PowerShell 5.1 `Get-Content` decodes files as ANSI by
+# default, so Chinese comments here showed up as mojibake. A comment is not
+# worth an encoding bug, so this file keeps every byte ASCII.
+#
+# Rule of thumb: anything needed for "clone -> reproduce offline" is COMMITTED;
+# anything machine-local or secret is IGNORED.
+# ==========================================================================
+
+# --- Python caches / virtualenv ---
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+.tmp/
+
+# --- Editor / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local secrets (never commit a key) ---
+.env
+.env.*
+*.local
+secrets.json
+
+# ==========================================================================
+# DELIBERATELY *NOT* IGNORED - do not "clean up" these, or the judges cannot
+# reproduce the results:
+#
+#   .cache/                 6237 judge responses; required by --offline replay
+#   output/case_gen/        P3-2 evidence: prompts, timestamps, raw responses
+#   output/metrics/         all metric artifacts (metrics_summary.json = truth)
+#   data/runs/              51 pre-fix runs (denominator of the three metrics)
+#   data/runs_postfix_main/ 51 post-fix (fixed-r4) runs
+#   02 deliverables dir     all deliverables, incl. the 60 generated cases
+# ==========================================================================

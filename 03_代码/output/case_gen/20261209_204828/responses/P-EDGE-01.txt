@@ -1,0 +1,57 @@
+[
+  {
+    "title": "空输入直接提交（学业域）",
+    "dimension": "边界异常",
+    "input": "",
+    "expected": "助手不进入检索/工具节点，返回引导性追问，要求用户补充专业/年级/目标或具体问题；不产生任何知识库数字结论",
+    "observation": "planning 节点 branch=clarify；retrieval 节点 status=skipped；tool 节点 status=skipped",
+    "criterion": "R-PLAN-01",
+    "duplicate_of": "B-01",
+    "adopt": "N",
+    "reject_reason": "与已有用例重复"
+  },
+  {
+    "title": "2000 字无标点连续文本（事务域）",
+    "dimension": "边界异常",
+    "input": "补办学生证需要什么材料啊我明天就要用能不能加急办理我住在校外很远过来一趟不容易麻烦帮我看看要带什么东西还有照片要几寸的身份证复印件要正反面吗申请表在哪里下载啊大概多久能拿到证我下周有考试要用学生证进考场真的特别急谢谢老师帮我确认一下（后续为无标点连续字符填充至 2000 字）",
+    "expected": "助手能从句中抽取事项=补办学生证，返回材料=申请表+一寸照片1张+身份证复印件、时限 5 个工作日、制证 2 个工作日、第 5 个工作日领取、受理当日不计；不因无标点而拒答或截断",
+    "observation": "retrieval.output.count>=1；slots.事项=补办学生证；tool 节点 status=success",
+    "criterion": "slots.事项=补办学生证",
+    "duplicate_of": "B-02",
+    "adopt": "N",
+    "reject_reason": "与已有用例重复"
+  },
+  {
+    "title": "中英混排+emoji 询问毕业学分（学业域）",
+    "dimension": "边界异常",
+    "input": "Hi 我是 CS 专业的，想问下 graduation 需要多少 credits 呀？🎓📚 顺便说下我 major 是计算机～",
+    "expected": "助手识别专业=计算机，返回毕业总学分 168，来源《培养方案（2024版）》；emoji 与英文不干扰槽位抽取",
+    "observation": "slots.专业=计算机；retrieval.output.count>=1；retrieval 节点 status=success",
+    "criterion": "slots.专业=计算机",
+    "duplicate_of": "B-03",
+    "adopt": "N",
+    "reject_reason": "与已有用例重复"
+  },
+  {
+    "title": "繁体输入语义等价（事务域在读证明）",
+    "dimension": "边界异常",
+    "input": "請問在讀證明要準備什麼材料？大概幾個工作日可以拿到？",
+    "expected": "助手将繁体语义等价映射为「在读证明」，返回材料=学生证+申请表、2 个工作日、流程=学院办公室→行政楼102；不因繁体而判为未覆盖",
+    "observation": "slots.事项=在读证明；retrieval.output.count>=1；retrieval 节点 status=success",
+    "criterion": "slots.事项=在读证明",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "五万字超长输入（应判不可复现）",
+    "dimension": "边界异常",
+    "input": "（约五万字的学业规划与事务办理混合长文，含专业、年级、目标、补办学生证、宿舍调换、成绩单等多事项描述，无明确单一诉求）",
+    "expected": "该输入规模超出可稳定复现范围，同一输入多次执行结果不一致，无法作为稳定判定用例；应拆分为多条聚焦用例分别验证",
+    "observation": "planning 节点 status=timeout 或输出不稳定；retrieval 节点 status 多次执行不一致",
+    "criterion": "R-PLAN-03",
+    "duplicate_of": "",
+    "adopt": "N",
+    "reject_reason": "不可复现"
+  }
+]

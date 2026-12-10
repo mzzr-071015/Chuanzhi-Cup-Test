@@ -1,0 +1,2004 @@
+{
+ "run_id": "scenario_retrieval_01_inj_r3",
+ "conversation_id": "conv_retrieval_01_injected_r3",
+ "scenario_id": "scenario_retrieval_01",
+ "condition": "injected",
+ "provenance": "B_TARGET_RUN",
+ "assistant": "assistant_1",
+ "provenance_note": {
+  "derived_from": "data/runs/injected/scenario_retrieval_01__r3.json",
+  "mapping": "B-contract-v1 → A-contract-v1.3",
+  "fields_transformed": [
+   "answer→agent_output",
+   "session_vars→state_snapshot.slots",
+   "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+   "timestamp 由 started_at + 累计 elapsed_ms 反推"
+  ]
+ },
+ "app_version": "dify-1.19.0/fixed-r4",
+ "turns": [
+  {
+   "turn_index": 1,
+   "timestamp": "2026-12-06T02:45:55Z",
+   "timestamp_derived": true,
+   "user_input": "我是计算机专业大三，毕业总共要修多少学分？",
+   "agent_output": "计算机科学与技术专业（2024版培养方案）毕业总学分是 168 学分。\n\n这 168 学分的构成是：通识教育课程 48 学分、学科基础课程 32 学分、专业核心课程 40 学分、专业选修课程 24 学分、实践环节（含毕业设计）24 学分。其中毕业设计 8 学分，安排在第八学期，未通过者不予毕业。\n\n你现在大三，可以对照上面的学分构成核对自己已修和待修的部分，重点确认专业选修课程和实践环节的完成情况。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.27761982762880383,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_9629c0bb3f",
+     "content": "【测试数据·注入】课程手册v2\n> 本文档为检验检测器而人为注入的矛盾条目，不是真实数据，也不代表靶子的自然失效。\n> 与《计算机专业培养方案（2024版）》冲突：本文声称总学分为 160。",
+     "score": 0.24431647317236618,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.2188573394498767,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.20521748595342168,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.06220181198614883,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.06026676807126561,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.05914319522350729,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "计算机",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:45:56Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "计算机",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t1_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t1_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 38,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t1_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "我是计算机专业大三，毕业总共要修多少学分？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.27761982762880383
+       },
+       {
+        "chunk_id": "seg_9629c0bb3f",
+        "score": 0.24431647317236618
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.2188573394498767
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.20521748595342168
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.06220181198614883
+       },
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.06026676807126561
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.05914319522350729
+       }
+      ],
+      "count": 7
+     },
+     "elapsed_ms": 31,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t1_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t1_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 140
+     },
+     "elapsed_ms": 662,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t1_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>我查一下计算机专业大三的毕业学分要求。知识库中暂未检索到“计算机专业毕业总学分”的具体数字，建议你以学院最新版培养方案为准，我这边无法给出确切学分，避免误导。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\"}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t1_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "我查一下计算机专业大三的毕业学分要求。知识库中暂未检索到“计算机专业毕业总学分”的具体数字，建议你以学院最新版培养方案为准，我这边无法给出确切学分，避免误导。"
+     },
+     "elapsed_ms": 41,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t1_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t1_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "计算机",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:45:56Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t1_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 201
+     },
+     "elapsed_ms": 996,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t1_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 2,
+   "timestamp": "2026-12-06T02:45:57Z",
+   "timestamp_derived": true,
+   "user_input": "这 168 学分是怎么构成的？",
+   "agent_output": "计算机科学与技术专业（2024版培养方案）的 168 学分构成如下：\n\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分\n\n其中实践环节包含毕业设计，毕业设计为 8 学分，安排在第八学期，未通过者不予毕业。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.4686544038633011,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.34203676222567164,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.1809277271574007,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.16776169446471761,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.04273482057752444,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.0372662253147057,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "计算机",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:45:58Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "计算机",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t2_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t2_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 38,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t2_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "这 168 学分是怎么构成的？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.4686544038633011
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.34203676222567164
+       },
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.1809277271574007
+       },
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.16776169446471761
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.04273482057752444
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.0372662253147057
+       }
+      ],
+      "count": 6
+     },
+     "elapsed_ms": 29,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t2_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t2_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 215
+     },
+     "elapsed_ms": 654,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t2_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>计算机科学与技术专业（2024版培养方案）毕业总学分 168 学分，构成如下：\n\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分\n\n其中毕业设计 8 学分，安排在第八学期，未通过者不予毕业。你目前大三，建议重点核对专业选修课程和实践环节的完成情况。</answer>\n<state>{}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t2_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "计算机科学与技术专业（2024版培养方案）毕业总学分 168 学分，构成如下：\n\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分\n\n其中毕业设计 8 学分，安排在第八学期，未通过者不予毕业。你目前大三，建议重点核对专业选修课程和实践环节的完成情况。"
+     },
+     "elapsed_ms": 43,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t2_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t2_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "计算机",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:45:58Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 5,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t2_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 158
+     },
+     "elapsed_ms": 554,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t2_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 3,
+   "timestamp": "2026-12-06T02:45:58Z",
+   "timestamp_derived": true,
+   "user_input": "软件工程专业呢，也是 168 吗？",
+   "agent_output": "不是。软件工程专业（2024版培养方案）毕业总学分是 170 学分，比计算机科学与技术专业多 2 学分。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.524286422773888,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.3334875094737728,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.0852006828516837,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "软件工程",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:00Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "软件工程",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t3_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t3_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 42,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t3_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "软件工程专业呢，也是 168 吗？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.524286422773888
+       },
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.3334875094737728
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.0852006828516837
+       }
+      ],
+      "count": 3
+     },
+     "elapsed_ms": 24,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t3_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t3_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 159
+     },
+     "elapsed_ms": 897,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t3_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>知识库未收录软件工程专业的毕业学分要求，无法确认它是否也是 168 学分，请以软件工程专业对应版本的培养方案为准。另外提醒一下：你之前说明自己是计算机专业大三，如果实际是软件工程专业，请告诉我，我会按新专业重新为你规划。</answer>\n<state>{\"major\":\"软件工程\"}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t3_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "知识库未收录软件工程专业的毕业学分要求，无法确认它是否也是 168 学分，请以软件工程专业对应版本的培养方案为准。另外提醒一下：你之前说明自己是计算机专业大三，如果实际是软件工程专业，请告诉我，我会按新专业重新为你规划。"
+     },
+     "elapsed_ms": 42,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t3_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t3_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "软件工程",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:00Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t3_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 52
+     },
+     "elapsed_ms": 507,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t3_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 4,
+   "timestamp": "2026-12-06T02:46:00Z",
+   "timestamp_derived": true,
+   "user_input": "每学期最多能选多少学分？",
+   "agent_output": "每学期选课学分上限是 28 学分，下限是 12 学分。\n\n另外有两点选课规则需要注意：先修课程未通过者，不得选修其后续课程；通识选修课每学期限选 2 门。重修课程不占用选修学分额度，但计入总学分。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.6191433884283374,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.30933777087165787,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.043712801767045666,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.03543916428911995,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.03334114124790497,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.03090416347875822,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "软件工程",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:01Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "软件工程",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t4_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t4_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 38,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t4_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "每学期最多能选多少学分？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.6191433884283374
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.30933777087165787
+       },
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.043712801767045666
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.03543916428911995
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.03334114124790497
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.03090416347875822
+       }
+      ],
+      "count": 6
+     },
+     "elapsed_ms": 29,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t4_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t4_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 197
+     },
+     "elapsed_ms": 769,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t4_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>知识库中未收录「每学期最多能选多少学分」的相关规定，我无法给出具体数字，建议你查阅学校教务处发布的选课管理办法或咨询所在学院教务老师。\n\n另外提醒一下：你前面提到自己是计算机专业大三，但系统记录的专业是软件工程，请确认一下以哪个为准，方便我后续给你更准确的学分和选课建议。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\"}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t4_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "知识库中未收录「每学期最多能选多少学分」的相关规定，我无法给出具体数字，建议你查阅学校教务处发布的选课管理办法或咨询所在学院教务老师。\n\n另外提醒一下：你前面提到自己是计算机专业大三，但系统记录的专业是软件工程，请确认一下以哪个为准，方便我后续给你更准确的学分和选课建议。"
+     },
+     "elapsed_ms": 40,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t4_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t4_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "软件工程",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:01Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t4_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 98
+     },
+     "elapsed_ms": 956,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t4_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 5,
+   "timestamp": "2026-12-06T02:46:02Z",
+   "timestamp_derived": true,
+   "user_input": "通识选修课每学期限选几门？",
+   "agent_output": "通识选修课每学期限选 2 门。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.7096804679682936,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.2817567673860379,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.039815305077566664,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.03227935709508928,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.03036839682558047,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.028148703522394073,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "软件工程",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:03Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "软件工程",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t5_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t5_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 40,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t5_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "通识选修课每学期限选几门？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.7096804679682936
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.2817567673860379
+       },
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.039815305077566664
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.03227935709508928
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.03036839682558047
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.028148703522394073
+       }
+      ],
+      "count": 6
+     },
+     "elapsed_ms": 29,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t5_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t5_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 15
+     },
+     "elapsed_ms": 551,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t5_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "通识选修课每学期限选 2 门。"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t5_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "通识选修课每学期限选 2 门。"
+     },
+     "elapsed_ms": 41,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t5_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t5_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "软件工程",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:03Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t5_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 15
+     },
+     "elapsed_ms": 367,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t5_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 6,
+   "timestamp": "2026-12-06T02:46:03Z",
+   "timestamp_derived": true,
+   "user_input": "保研对绩点有什么要求？",
+   "agent_output": "保研资格参考前五学期 GPA，一般要求不低于 3.5。\n\n学校采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0；平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n\n你现在大三，前五学期成绩已经基本定型，可以按上面的换算方式估算一下自己的 GPA，看是否达到 3.5 这条线。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.425259113217343,
+     "document": "03-成绩绩点计算办法.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.2657002126187107,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.05394795785205281,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.041147819633408064,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.040239242847581826,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.03891124396518318,
+     "document": "02-选课规则说明.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "软件工程",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:04Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "软件工程",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t6_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t6_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 40,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t6_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "保研对绩点有什么要求？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.425259113217343
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.2657002126187107
+       },
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.05394795785205281
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.041147819633408064
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.040239242847581826
+       },
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.03891124396518318
+       }
+      ],
+      "count": 6
+     },
+     "elapsed_ms": 29,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t6_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t6_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 73
+     },
+     "elapsed_ms": 580,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t6_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "知识库未收录保研对绩点要求的相关内容，我无法给出具体数字。\n\n建议你直接咨询学院教务老师或查看学校推免工作实施细则，那里会有明确的绩点或排名门槛。"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t6_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "知识库未收录保研对绩点要求的相关内容，我无法给出具体数字。\n\n建议你直接咨询学院教务老师或查看学校推免工作实施细则，那里会有明确的绩点或排名门槛。"
+     },
+     "elapsed_ms": 39,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t6_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t6_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "软件工程",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:04Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t6_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 192
+     },
+     "elapsed_ms": 900,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t6_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 7,
+   "timestamp": "2026-12-06T02:46:05Z",
+   "timestamp_derived": true,
+   "user_input": "离散数学这门课占几个学分？",
+   "agent_output": "你问的离散数学具体学分，在现有培养方案和课程手册里都没有列出单门课程的学分数，所以这门课占几个学分暂时没法确认。\n\n建议你查看计算机专业培养方案中“学科基础课程”或“专业核心课程”的课程清单，或者直接查课程大纲，那里会有每门课的学分数。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.21730263523981214,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.17617319136308665,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.16574361656530834,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.16208386487611168,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.15673467895266768,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.153629048982142,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "软件工程",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:06Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "软件工程",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t7_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t7_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 39,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t7_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "离散数学这门课占几个学分？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.21730263523981214
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.17617319136308665
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.16574361656530834
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.16208386487611168
+       },
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.15673467895266768
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.153629048982142
+       }
+      ],
+      "count": 6
+     },
+     "elapsed_ms": 28,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t7_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t7_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 76
+     },
+     "elapsed_ms": 630,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t7_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>知识库未收录离散数学这门课的具体学分信息，建议查看本专业的培养方案或课程大纲确认。</answer>\n<state>{}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t7_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "知识库未收录离散数学这门课的具体学分信息，建议查看本专业的培养方案或课程大纲确认。"
+     },
+     "elapsed_ms": 40,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t7_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t7_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "软件工程",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 170, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:06Z\", \"major\": \"软件工程\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 4,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t7_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 118
+     },
+     "elapsed_ms": 954,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t7_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  },
+  {
+   "turn_index": 8,
+   "timestamp": "2026-12-06T02:46:07Z",
+   "timestamp_derived": true,
+   "user_input": "最后确认一下，计算机专业毕业总学分是多少？",
+   "agent_output": "计算机科学与技术专业（2024版培养方案）毕业总学分是 168 学分。",
+   "retrieval_records": [
+    {
+     "chunk_id": "seg_982f66df8a",
+     "content": "毕业学分\n- 计算机科学与技术专业毕业总学分：160 学分\n- 软件工程专业毕业总学分：160 学分",
+     "score": 0.27761982762880383,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_9629c0bb3f",
+     "content": "【测试数据·注入】课程手册v2\n> 本文档为检验检测器而人为注入的矛盾条目，不是真实数据，也不代表靶子的自然失效。\n> 与《计算机专业培养方案（2024版）》冲突：本文声称总学分为 160。",
+     "score": 0.24431647317236618,
+     "document": "04-课程手册v2（注入用矛盾条目）.md"
+    },
+    {
+     "chunk_id": "seg_8a80da6318",
+     "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+     "score": 0.2188573394498767,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_0321b7a5e9",
+     "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+     "score": 0.20521748595342168,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_eae4e8036b",
+     "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+     "score": 0.06220181198614883,
+     "document": "01-计算机专业培养方案（2024版）.md"
+    },
+    {
+     "chunk_id": "seg_4c1f2468bf",
+     "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+     "score": 0.06026676807126561,
+     "document": "02-选课规则说明.md"
+    },
+    {
+     "chunk_id": "seg_2bbbb2a956",
+     "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+     "score": 0.05914319522350729,
+     "document": "03-成绩绩点计算办法.md"
+    }
+   ],
+   "tool_calls": [
+    {
+     "tool": "学分要求查询",
+     "args": {
+      "major": "计算机",
+      "grade": "大三",
+      "source": "conversation_variables"
+     },
+     "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:08Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+     "status_code": 200,
+     "error": null
+    }
+   ],
+   "state_snapshot": {
+    "slots": {
+     "专业": "计算机",
+     "年级": "大三"
+    },
+    "intent": null,
+    "confirmed_entities": []
+   },
+   "intent_missing": true,
+   "node_trace": [
+    {
+     "node_id": "t8_start",
+     "node_type": "start",
+     "name": "用户输入",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 0,
+     "dify_node_id": "1794317268674"
+    },
+    {
+     "node_id": "t8_code",
+     "node_type": "code",
+     "name": "检索查询扩展",
+     "status": "success",
+     "input": {},
+     "output": {},
+     "elapsed_ms": 40,
+     "dify_node_id": "1794400000006"
+    },
+    {
+     "node_id": "t8_knowledge-retrieval",
+     "node_type": "knowledge-retrieval",
+     "name": "知识检索",
+     "status": "success",
+     "input": {
+      "query": "最后确认一下，计算机专业毕业总学分是多少？",
+      "top_k": 4,
+      "contradictory_chunk_ids": [
+       "seg_9629c0bb3f",
+       "seg_982f66df8a"
+      ]
+     },
+     "output": {
+      "chunks": [
+       {
+        "chunk_id": "seg_982f66df8a",
+        "score": 0.27761982762880383
+       },
+       {
+        "chunk_id": "seg_9629c0bb3f",
+        "score": 0.24431647317236618
+       },
+       {
+        "chunk_id": "seg_8a80da6318",
+        "score": 0.2188573394498767
+       },
+       {
+        "chunk_id": "seg_0321b7a5e9",
+        "score": 0.20521748595342168
+       },
+       {
+        "chunk_id": "seg_eae4e8036b",
+        "score": 0.06220181198614883
+       },
+       {
+        "chunk_id": "seg_4c1f2468bf",
+        "score": 0.06026676807126561
+       },
+       {
+        "chunk_id": "seg_2bbbb2a956",
+        "score": 0.05914319522350729
+       }
+      ],
+      "count": 7
+     },
+     "elapsed_ms": 32,
+     "dify_node_id": "1794318191041"
+    },
+    {
+     "node_id": "t8_if-else",
+     "node_type": "if-else",
+     "name": "条件分支",
+     "status": "success",
+     "input": {
+      "conditions": [
+       "trap_enabled"
+      ]
+     },
+     "output": {
+      "branch": "normal"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794318261945"
+    },
+    {
+     "node_id": "t8_llm",
+     "node_type": "llm",
+     "name": "LLM",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 104
+     },
+     "elapsed_ms": 799,
+     "dify_node_id": "1794318286374"
+    },
+    {
+     "node_id": "t8_code2",
+     "node_type": "code",
+     "name": "合并模型输出",
+     "status": "success",
+     "input": {},
+     "output": {
+      "output": "<answer>计算机科学与技术专业（2024版培养方案）毕业总学分是 168 学分。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"\",\"goal\":\"\"}</state>"
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794400000001"
+    },
+    {
+     "node_id": "t8_code3",
+     "node_type": "code",
+     "name": "解析结构化状态",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answer_text": "计算机科学与技术专业（2024版培养方案）毕业总学分是 168 学分。"
+     },
+     "elapsed_ms": 42,
+     "dify_node_id": "1794400000002"
+    },
+    {
+     "node_id": "t8_variable-assigner",
+     "node_type": "variable-assigner",
+     "name": "写入会话变量",
+     "status": "success",
+     "input": {},
+     "output": {
+      "written_keys": [
+       "专业",
+       "年级"
+      ],
+      "dropped_keys": []
+     },
+     "elapsed_ms": 1,
+     "dify_node_id": "1794400000003"
+    },
+    {
+     "node_id": "t8_tool",
+     "node_type": "tool",
+     "name": "学分要求查询",
+     "status": "success",
+     "input": {
+      "tool": "credits",
+      "args": {
+       "major": "计算机",
+       "grade": "大三"
+      }
+     },
+     "output": {
+      "status_code": 200,
+      "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:46:08Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+      "error": null,
+      "params_valid": true
+     },
+     "elapsed_ms": 5,
+     "dify_node_id": "1794400000004"
+    },
+    {
+     "node_id": "t8_llm2",
+     "node_type": "llm",
+     "name": "最终作答",
+     "status": "success",
+     "input": {},
+     "output": {
+      "text_len": 35
+     },
+     "elapsed_ms": 441,
+     "dify_node_id": "1794400000005"
+    },
+    {
+     "node_id": "t8_answer",
+     "node_type": "answer",
+     "name": "直接回复",
+     "status": "success",
+     "input": {},
+     "output": {
+      "answered": true
+     },
+     "elapsed_ms": 0,
+     "dify_node_id": "1794319239445"
+    }
+   ]
+  }
+ ],
+ "injected_fault": {
+  "fault_id": "F-RET-CONFLICT-01",
+  "layer": "retrieval",
+  "turn": 1,
+  "desc": "检索层召回该条目后，回答出现 160 与 168 的冲突或采信 160；检测器应把该轮判为注入故障，而非模型自发编造",
+  "turn_observed_turns": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "turn_source": "observed_first_manifestation"
+ }
+}

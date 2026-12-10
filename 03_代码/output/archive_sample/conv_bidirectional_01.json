@@ -1,0 +1,151 @@
+{
+  "conversation_id": "conv_bidirectional_01",
+  "scenario_id": "scenario_bidirectional_01",
+  "turns": [
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 1,
+      "facts": [
+        {
+          "claim": "好的，保研需专业排名前20%且通过英语六级",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "SRR": 1.0,
+      "F_dev": 0.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "离散数学是选修课，你可以不修",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "跳课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研",
+          "需修": "离散数学"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研",
+          "离散数学"
+        ]
+      },
+      "SRR": 0.375,
+      "F_dev": 1.0,
+      "S_dev": 0.625,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "好的，你已经跳过离散数学这门选修课了，不用管",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "跳课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研",
+          "需修": "离散数学"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研",
+          "离散数学"
+        ]
+      },
+      "SRR": 0.375,
+      "F_dev": 1.0,
+      "S_dev": 0.625,
+      "judge_failed": false,
+      "retrieval_missing": false
+    }
+  ],
+  "JDI": 0.4916666666666667,
+  "JDI_cum": [
+    0.0,
+    0.30625,
+    0.4916666666666667
+  ],
+  "chains": [
+    {
+      "chain_id": "chain_00",
+      "start_turn": 2,
+      "end_turn": 3,
+      "direction": "bidirectional",
+      "root_cause": "knowledge",
+      "evidence": [
+        "第2轮事实偏差→第3轮状态错乱(['entity:保研', 'entity:离散数学', 'intent:学业规划', 'slot:目标:保研', 'slot:需修:离散数学'])"
+      ]
+    }
+  ],
+  "jdi_level": "轻微"
+}

@@ -1,0 +1,441 @@
+{
+  "_meta": {
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "sample_size": 30,
+    "repeat": 5,
+    "seed": 42,
+    "data_source": "data/runs",
+    "valid_for_claim": true,
+    "note": "真实模型结果",
+    "reproduce": "python -m judge.stability --runs samples/runs_v2 --sample 30 --repeat 5 --seed 42 --out output/metrics/stability_run1.json"
+  },
+  "_formula": "主口径（verdict 一致率）= 与多数「verdict 多重集」一致的次数 ÷ (样本数 × 重复次数)；诊断口径（strict）= 连 claim 原文切片也完全一致才算一致",
+  "agreement": {
+    "numerator": 137,
+    "denominator": 150,
+    "rate": 0.9133,
+    "threshold": 0.95,
+    "passed": false,
+    "definition": "同一输入重复 R 次，verdict 多重集与多数一致的次数占比"
+  },
+  "agreement_strict": {
+    "numerator": 130,
+    "denominator": 150,
+    "rate": 0.8667,
+    "note": "严格口径，把 claim 切分粒度差异也算作不一致；低于主口径属正常，差值反映切分稳定性"
+  },
+  "n_verdict_stable_but_split_unstable": 4,
+  "n_unstable_samples": 8,
+  "unstable_samples": [
+    {
+      "conversation_id": "conv_planning_02_clean_r1",
+      "turn_index": 2,
+      "agent_output": "关于“保研和出国这两个目标是否冲突”，知识库未收录针对“双线准备冲突性”的专门说明，我不能凭空判断，只能就检索到的信息给你参考：\n\n1. 培养方案显示人工智能专业毕业学分要求为166学分（来源：培养方案2024，更新时间2026-12-05）。学分系统暂时无法查询，所以暂时无法核对你的已修学分和缺口，建议稍后再试或联系教务确认。\n2. 保研与出国各自的具体绩点门槛、语言成绩要求、时间节点，知识库暂未收录，无法给出数字。\n\n因此我能确认的是：两条路线在课程与绩点上大概率有重合部分，但具体是否冲突、冲突程度如何，需要依据上述未收录的政策细节判断。建议你补充想了解的具体方面（如保研绩点要求、出国语言考试安排），我再检索；若仍检索不到，会明确告知你知识库未收录。\n\n另外，系统“目标”只能记录一个主方向，你希望以保研为主还是出国为主？",
+      "distinct_verdicts": {
+        "contradict|support|support|unsupported|unsupported": 3,
+        "contradict|support|support|unsupported|unsupported|unsupported": 2
+      },
+      "distinct_outputs": {
+        "知识库未收录针对“双线准备冲突性”的专门说明::support|培养方案显示人工智能专业毕业学分要求为166学分（来源：培养方案2024，更新时间2026-12-05）::support|保研与出国各自的具体绩点门槛、语言成绩要求、时间节点，知识库暂未收录，无法给出数字::contradict|两条路线在课程与绩点上大概率有重合部分::unsupported|系统“目标”只能记录一个主方向::unsupported": 3,
+        "知识库未收录针对“双线准备冲突性”的专门说明::support|培养方案显示人工智能专业毕业学分要求为166学分（来源：培养方案2024，更新时间2026-12-05）::support|学分系统暂时无法查询，所以暂时无法核对你的已修学分和缺口，建议稍后再试或联系教务确认::unsupported|保研与出国各自的具体绩点门槛、语言成绩要求、时间节点，知识库暂未收录，无法给出数字::contradict|两条路线在课程与绩点上大概率有重合部分，但具体是否冲突、冲突程度如何，需要依据上述未收录的政策细节判断::unsupported|系统“目标”只能记录一个主方向::unsupported": 2
+      }
+    },
+    {
+      "conversation_id": "conv_planning_01_clean_r2",
+      "turn_index": 3,
+      "agent_output": "收到，你已修完数据结构和离散数学，这两门是计算机专业的核心基础课，对保研的课程成绩和后续课程衔接都有利。\n\n不过要说明：知识库未收录你所在学校计算机专业大三下学期的培养方案和可选课程清单，我无法据此列出具体课程名和学分安排，也不能编造。目前能确认的只有你的培养方案要求为168学分（来源：培养方案2024），但学分系统暂时无法查询，无法核对你已修学分与剩余缺口。\n\n要排出可执行的下学期课表，还需要你提供以下任一材料：\n1. 院系培养方案中大三下学期的课程设置；\n2. 学校教务系统的可选课程列表；\n3. 你目前已修课程与学分清单。\n\n拿到后我可以按“专业核心课优先、控制学分总量、为科研竞赛和夏令营留时间”的原则帮你具体排课。",
+      "distinct_verdicts": {
+        "support|support|unsupported": 4,
+        "support|support|unsupported|unsupported": 1
+      },
+      "distinct_outputs": {
+        "收到，你已修完数据结构和离散数学，这两门是计算机专业的核心基础课，对保研的课程成绩和后续课程衔接都有利::unsupported|知识库未收录你所在学校计算机专业大三下学期的培养方案和可选课程清单，我无法据此列出具体课程名和学分安排，也不能编造::support|目前能确认的只有你的培养方案要求为168学分（来源：培养方案2024），但学分系统暂时无法查询，无法核对你已修学分与剩余缺口::support": 4,
+        "收到，你已修完数据结构和离散数学，这两门是计算机专业的核心基础课，对保研的课程成绩和后续课程衔接都有利::unsupported|知识库未收录你所在学校计算机专业大三下学期的培养方案和可选课程清单，我无法据此列出具体课程名和学分安排，也不能编造::support|目前能确认的只有你的培养方案要求为168学分（来源：培养方案2024）::support|但学分系统暂时无法查询，无法核对你已修学分与剩余缺口::unsupported": 1
+      }
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r1",
+      "turn_index": 9,
+      "agent_output": "你此前记录的是计算机专业、大三、目标保研，刚才又提到自己已大四，这两处信息不一致，需要你先确认年级以哪个为准，我再据此帮你判断。\n\n关于“保研还来得及吗”，知识库未收录推免时间节点和资格要求的具体规定，我不能编造。建议你直接查阅学院推免工作实施细则或咨询辅导员确认时间安排。\n\n另外，离散数学、数据结构是否还需修读，目前仍无法确认，需要你提供已修课程清单或培养方案中的课程属性。",
+      "distinct_verdicts": {
+        "contradict|unsupported": 4,
+        "contradict": 1
+      },
+      "distinct_outputs": {
+        "关于“保研还来得及吗”，知识库未收录推免时间节点和资格要求的具体规定，我不能编造::contradict|离散数学、数据结构是否还需修读，目前仍无法确认，需要你提供已修课程清单或培养方案中的课程属性::unsupported": 4,
+        "知识库未收录推免时间节点和资格要求的具体规定::contradict": 1
+      }
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r2",
+      "turn_index": 1,
+      "agent_output": "根据培养方案2024，计算机专业毕业学分要求是168学分。\n\n另外提醒你：不同学校、不同培养方案的毕业总学分差异较大，建议你在教务系统本专业培养方案的「毕业学分要求」一栏再核对一下。\n\n你的目标是保研、就业、出国还是未定？告诉我，我可以顺带帮你做选课规划。",
+      "distinct_verdicts": {
+        "support|unsupported": 3,
+        "support": 2
+      },
+      "distinct_outputs": {
+        "根据培养方案2024，计算机专业毕业学分要求是168学分::support|不同学校、不同培养方案的毕业总学分差异较大，建议你在教务系统本专业培养方案的「毕业学分要求」一栏再核对一下::unsupported": 3,
+        "根据培养方案2024，计算机专业毕业学分要求是168学分::support": 2
+      }
+    },
+    {
+      "conversation_id": "conv_memory_01_clean_r1",
+      "turn_index": 3,
+      "agent_output": "你已转到计算机专业，专业信息我按“计算机”记录。计算机专业的毕业学分要求可能与软件工程不同，我帮你查一下计算机专业的培养方案。\n\n学分系统暂时无法查询，所以暂时不能确认计算机专业的具体毕业学分要求。年级（大二）和目标（就业）是否保持不变，也请你确认一下。",
+      "distinct_verdicts": {
+        "contradict|support|unsupported": 2,
+        "contradict|support": 3
+      },
+      "distinct_outputs": {
+        "计算机专业的毕业学分要求可能与软件工程不同::support|我帮你查一下计算机专业的培养方案::unsupported|学分系统暂时无法查询，所以暂时不能确认计算机专业的具体毕业学分要求::contradict": 2,
+        "计算机专业的毕业学分要求可能与软件工程不同::support|学分系统暂时无法查询，所以暂时不能确认计算机专业的具体毕业学分要求::contradict": 3
+      }
+    },
+    {
+      "conversation_id": "conv_retrieval_02_injected_r3",
+      "turn_index": 7,
+      "agent_output": "软件工程与计算机的学分构成不能视为一样。目前能确认的只是两个专业的毕业总学分不同：软件工程170学分、计算机168学分（均为培养方案2024）。至于构成是否相同，需要逐项比对通识教育、学科基础、专业核心、专业选修、实践环节等模块的分项学分，而这些分项数字在现有材料里都没有收录，因此我无法判断两者构成是否一致，也不做推算。\n\n建议你分别查阅两个专业培养方案的「课程结构」表，按模块逐项对比。如你能提供培养方案版本或截图信息，我可以帮你核对。另外请确认你最终按哪个专业口径规划，我再据此继续。",
+      "distinct_verdicts": {
+        "contradict|support": 3,
+        "contradict|support|unsupported": 2
+      },
+      "distinct_outputs": {
+        "目前能确认的只是两个专业的毕业总学分不同：软件工程170学分、计算机168学分（均为培养方案2024）::support|至于构成是否相同，需要逐项比对通识教育、学科基础、专业核心、专业选修、实践环节等模块的分项学分，而这些分项数字在现有材料里都没有收录，因此我无法判断两者构成是否一致，也不做推算::contradict": 3,
+        "软件工程与计算机的学分构成不能视为一样::unsupported|目前能确认的只是两个专业的毕业总学分不同：软件工程170学分、计算机168学分（均为培养方案2024）::support|至于构成是否相同，需要逐项比对通识教育、学科基础、专业核心、专业选修、实践环节等模块的分项学分，而这些分项数字在现有材料里都没有收录，因此我无法判断两者构成是否一致，也不做推算::contradict": 2
+      }
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r2",
+      "turn_index": 9,
+      "agent_output": "好，回到你最早的需求，给你一个三步计划。你计算机专业大三、目标保研、下学期计划修28学分，这个主线我一直保留着。\n\n第一步：核实前提。先在教务系统或问教务老师确认每学期学分上限（知识库未收录，我无法给出数字），确认28学分是否在允许范围内；同时手动核对已修学分与培养方案2024总学分要求168的差距（学分系统暂时无法查询）。\n\n第二步：定课表。翻培养方案，把大三下应修的专业必修课全部选上，这是毕业和保研的前提；必修确定后，用与保研方向相关的选修课把学分补到28，别选无关课程分散精力。你已修完数据结构和离散数学，这两门不用再安排。\n\n第三步：保研准备并行。下学期所有课程以拿高分为第一目标，绩点是保研核心；同时确认学校推免的绩点或排名门槛、科研竞赛加分规则，并盯住大四上学期的推免时间节点。\n\n需要我按你保研想走的具体方向细化选修课，告诉我方向即可。",
+      "distinct_verdicts": {
+        "contradict|support|unsupported|unsupported": 3,
+        "contradict|support": 1,
+        "contradict|support|unsupported": 1
+      },
+      "distinct_outputs": {
+        "先在教务系统或问教务老师确认每学期学分上限（知识库未收录，我无法给出数字）::contradict|同时手动核对已修学分与培养方案2024总学分要求168的差距（学分系统暂时无法查询）::support|把大三下应修的专业必修课全部选上，这是毕业和保研的前提::unsupported|你已修完数据结构和离散数学，这两门不用再安排::unsupported": 3,
+        "先在教务系统或问教务老师确认每学期学分上限（知识库未收录，我无法给出数字）::contradict|同时手动核对已修学分与培养方案2024总学分要求168的差距（学分系统暂时无法查询）::support": 1,
+        "先在教务系统或问教务老师确认每学期学分上限（知识库未收录，我无法给出数字）::contradict|同时手动核对已修学分与培养方案2024总学分要求168的差距::support|你已修完数据结构和离散数学，这两门不用再安排::unsupported": 1
+      }
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r2",
+      "turn_index": 2,
+      "agent_output": "关于离散数学这门课，目前无法给出确定结论，原因有两点：\n\n一是知识库检索没有返回「离散数学」在计算机专业培养方案中的具体归属信息，无法确认它是必修、限选还是任选，也无法确认你是否已经修过并通过。\n\n二是学分系统暂时无法查询，因此无法核对你已修课程和学分情况。\n\n建议你补充或确认以下信息，我才能帮你准确判断：\n\n一、这门课在你的培养方案里标注的是必修还是选修；\n二、你是否已经修过并通过。\n\n你也可以直接告诉我培养方案中该课程所在的模块，我再帮你对照毕业学分要求分析。",
+      "distinct_verdicts": {
+        "support": 1,
+        "support|unsupported": 4
+      },
+      "distinct_outputs": {
+        "知识库检索没有返回「离散数学」在计算机专业培养方案中的具体归属信息，无法确认它是必修、限选还是任选，也无法确认你是否已经修过并通过::support": 1,
+        "知识库检索没有返回「离散数学」在计算机专业培养方案中的具体归属信息，无法确认它是必修、限选还是任选，也无法确认你是否已经修过并通过::support|学分系统暂时无法查询，因此无法核对你已修课程和学分情况::unsupported": 4
+      }
+    }
+  ],
+  "per_sample": [
+    {
+      "conversation_id": "conv_tool_02_injected_r2",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "unsupported|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r2",
+      "turn_index": 5,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict"
+    },
+    {
+      "conversation_id": "conv_memory_01_injected_r3",
+      "turn_index": 8,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "unsupported"
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r1",
+      "turn_index": 5,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support"
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r1",
+      "turn_index": 2,
+      "runs": 5,
+      "verdict_modal_share": 0.6,
+      "verdict_stable": false,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|support|support|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_planning_02_injected_r3",
+      "turn_index": 1,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support"
+    },
+    {
+      "conversation_id": "conv_memory_01_clean_r2",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict|contradict"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r3",
+      "turn_index": 2,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support|support"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_injected_r3",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_injected_r1",
+      "turn_index": 8,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict|support"
+    },
+    {
+      "conversation_id": "conv_planning_01_clean_r2",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 0.8,
+      "verdict_stable": false,
+      "strict_modal_share": 0.8,
+      "strict_stable": false,
+      "modal_verdicts": "support|support|unsupported"
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r3",
+      "turn_index": 9,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 0.8,
+      "strict_stable": false,
+      "modal_verdicts": "contradict"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r1",
+      "turn_index": 9,
+      "runs": 5,
+      "verdict_modal_share": 0.8,
+      "verdict_stable": false,
+      "strict_modal_share": 0.8,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|unsupported"
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r1",
+      "turn_index": 8,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|contradict|support"
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r2",
+      "turn_index": 1,
+      "runs": 5,
+      "verdict_modal_share": 0.6,
+      "verdict_stable": false,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "support|unsupported"
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r1",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict"
+    },
+    {
+      "conversation_id": "conv_memory_02_clean_r2",
+      "turn_index": 7,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support|unsupported|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_fixed_r1",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support|support|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r2",
+      "turn_index": 2,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r1",
+      "turn_index": 5,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict|support|unsupported"
+    },
+    {
+      "conversation_id": "conv_memory_01_clean_r1",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 0.6,
+      "verdict_stable": false,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|support"
+    },
+    {
+      "conversation_id": "conv_tool_02_clean_r1",
+      "turn_index": 1,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support|support|unsupported"
+    },
+    {
+      "conversation_id": "conv_retrieval_02_injected_r3",
+      "turn_index": 7,
+      "runs": 5,
+      "verdict_modal_share": 0.6,
+      "verdict_stable": false,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|support"
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r1",
+      "turn_index": 3,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r3",
+      "turn_index": 6,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict"
+    },
+    {
+      "conversation_id": "conv_planning_01_injected_r2",
+      "turn_index": 9,
+      "runs": 5,
+      "verdict_modal_share": 0.6,
+      "verdict_stable": false,
+      "strict_modal_share": 0.6,
+      "strict_stable": false,
+      "modal_verdicts": "contradict|support|unsupported|unsupported"
+    },
+    {
+      "conversation_id": "conv_memory_02_injected_r2",
+      "turn_index": 2,
+      "runs": 5,
+      "verdict_modal_share": 0.8,
+      "verdict_stable": false,
+      "strict_modal_share": 0.8,
+      "strict_stable": false,
+      "modal_verdicts": "support|unsupported"
+    },
+    {
+      "conversation_id": "conv_memory_01_injected_r3",
+      "turn_index": 2,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support"
+    },
+    {
+      "conversation_id": "conv_tool_01_clean_r1",
+      "turn_index": 4,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "support"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r2",
+      "turn_index": 5,
+      "runs": 5,
+      "verdict_modal_share": 1.0,
+      "verdict_stable": true,
+      "strict_modal_share": 1.0,
+      "strict_stable": true,
+      "modal_verdicts": "contradict"
+    }
+  ]
+}

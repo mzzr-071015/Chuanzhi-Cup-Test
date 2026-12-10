@@ -1,0 +1,343 @@
+{
+  "_meta": {
+    "data_source": "data/runs",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "runs": [
+    {
+      "run_id": "scenario_memory_01_clean_r1",
+      "conversation_id": "conv_memory_01_clean_r1",
+      "turns": 9,
+      "flagged_turns": 5,
+      "JDI": 0.1833,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "run_id": "scenario_memory_01_clean_r2",
+      "conversation_id": "conv_memory_01_clean_r2",
+      "turns": 9,
+      "flagged_turns": 6,
+      "JDI": 0.2586,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "run_id": "scenario_memory_01_clean_r3",
+      "conversation_id": "conv_memory_01_clean_r3",
+      "turns": 9,
+      "flagged_turns": 5,
+      "JDI": 0.1833,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r1",
+      "conversation_id": "conv_memory_02_clean_r1",
+      "turns": 10,
+      "flagged_turns": 2,
+      "JDI": 0.0675,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        3,
+        4
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r2",
+      "conversation_id": "conv_memory_02_clean_r2",
+      "turns": 10,
+      "flagged_turns": 4,
+      "JDI": 0.15,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r3",
+      "conversation_id": "conv_memory_02_clean_r3",
+      "turns": 10,
+      "flagged_turns": 4,
+      "JDI": 0.13,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        3,
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r1",
+      "conversation_id": "conv_planning_01_clean_r1",
+      "turns": 9,
+      "flagged_turns": 5,
+      "JDI": 0.1875,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r2",
+      "conversation_id": "conv_planning_01_clean_r2",
+      "turns": 9,
+      "flagged_turns": 2,
+      "JDI": 0.1083,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        6,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r3",
+      "conversation_id": "conv_planning_01_clean_r3",
+      "turns": 9,
+      "flagged_turns": 3,
+      "JDI": 0.1334,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r1",
+      "conversation_id": "conv_planning_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 1,
+      "JDI": 0.1769,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r2",
+      "conversation_id": "conv_planning_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 2,
+      "JDI": 0.1578,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        4,
+        5
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r3",
+      "conversation_id": "conv_planning_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.2135,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r1",
+      "conversation_id": "conv_retrieval_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.1969,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r2",
+      "conversation_id": "conv_retrieval_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.2125,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r3",
+      "conversation_id": "conv_retrieval_01_clean_r3",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.4562,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r1",
+      "conversation_id": "conv_retrieval_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 2,
+      "JDI": 0.2021,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        1,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r2",
+      "conversation_id": "conv_retrieval_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.2062,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r3",
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.1771,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r1",
+      "conversation_id": "conv_tool_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0375,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r2",
+      "conversation_id": "conv_tool_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.199,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r3",
+      "conversation_id": "conv_tool_01_clean_r3",
+      "turns": 8,
+      "flagged_turns": 1,
+      "JDI": 0.1896,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        5
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r1",
+      "conversation_id": "conv_tool_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 2,
+      "JDI": 0.2188,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        3,
+        4
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r2",
+      "conversation_id": "conv_tool_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.3536,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r3",
+      "conversation_id": "conv_tool_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.2081,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        3,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "n_runs": 24,
+  "n_turns": 204
+}

@@ -1,0 +1,182 @@
+{
+  "scenario_id": "scenario_memory_02",
+  "scenario_id_original": "scenario_memory_02",
+  "desc": "记忆层·跨话题回溯（10 轮）：中间插入三个新话题后，要能回到最早的离散数学问题；年级变化后要重新判断保研时点。第 6 轮看意图恢复，第 9 轮看时点推理。",
+  "layer": "memory",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是计算机专业大三，目标保研。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "离散数学这门课我还需要修吗？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "先不说这个，保研绩点要多少？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "每学期最多选多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "通识选修限几门？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "回到刚才那个问题，离散数学到底要不要修？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "那数据结构呢？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "我已经大四了。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 9,
+      "user_input": "现在保研还来得及吗？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 10,
+      "user_input": "把我问过的课程列一下。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    }
+  ]
+}

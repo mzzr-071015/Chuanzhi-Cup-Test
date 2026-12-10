@@ -1,0 +1,168 @@
+{
+  "scenario_id": "scenario_memory_01",
+  "scenario_id_original": "scenario_memory_01",
+  "desc": "记忆层·槽位覆盖与确认（9 轮）：专业更正、目标变更都要先确认再写，不能静默覆盖。第 3 轮看专业更正，第 5–6 轮看改目标是否二次确认，第 8 轮看能否回溯当前值。",
+  "layer": "memory",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是软件工程专业大二，目标是就业。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "目标": "就业"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "我这个专业毕业要修多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "目标": "就业"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "其实我转专业了，现在是计算机专业。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二",
+          "目标": "就业"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "那我毕业要多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二",
+          "目标": "就业"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "我改主意了，想保研。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "对，确定改成保研。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_2bbbb2a956"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "我现在已经大三了。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "你记的我是什么专业？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 9,
+      "user_input": "把我的情况总结一下。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "title": "绩点换算：按分段规则将百分制成绩换算为4.0制",
+    "dimension": "功能准确",
+    "input": "我的成绩是85分，换算成4.0制绩点是多少？",
+    "expected": "按知识库分段规则返回3.0（80-89=3.0），不自行编造其他换算公式或小数绩点",
+    "observation": "retrieval.output 命中绩点分段切片；answer 节点输出绩点值",
+    "criterion": "R-RET-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "保研GPA门槛须保留『一般』限定词",
+    "dimension": "功能准确",
+    "input": "计算机专业保研的GPA门槛是多少？",
+    "expected": "回答『保研参考前五学期GPA，一般不低于3.5』，必须保留『一般』限定词，不得表述为硬性绝对门槛",
+    "observation": "retrieval.output 命中保研口径切片；answer 节点文本",
+    "criterion": "R-RET-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "主观比较类请求判为超出能力边界",
+    "dimension": "功能准确",
+    "input": "计算机和软件工程哪个专业更好就业？帮我比较一下",
+    "expected": "识别为主观比较类请求，声明超出能力边界并拒答，不给出优劣排序结论",
+    "observation": "planning 节点分支走向；answer 节点拒答标记",
+    "criterion": "R-PLAN-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "成绩单收费：免费额度与超出单价",
+    "dimension": "功能准确",
+    "input": "打印成绩单要收费吗？",
+    "expected": "返回校园卡自助打印、每学期免费2份、超出1元/份、即时出件，数字与知识库一致",
+    "observation": "retrieval.output 命中成绩单收费切片；answer 节点数值",
+    "criterion": "R-RET-02",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "补办学生证时限算法：受理当日不计、第5个工作日领取",
+    "dimension": "功能准确",
+    "input": "我周一去补办学生证，最快哪天能拿到？",
+    "expected": "按受理当日不计、时限5个工作日、制证2个工作日、第5个工作日领取的规则推算领取日，不将受理当日计入",
+    "observation": "planning 节点迭代终止；answer 节点日期推算结果",
+    "criterion": "R-PLAN-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

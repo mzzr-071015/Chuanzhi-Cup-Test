@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 多轮对话出错检测与定位 · 评测演示</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">JDI</span>
+    <div>
+      <h1>AI 多轮对话出错检测与定位</h1>
+      <p class="sub">联合漂移指数 + 四层归因 · 离线单页演示</p>
+    </div>
+  </div>
+  <div class="badges" id="badges"></div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button class="step active" data-goto="sec-pick"><b>1</b> 选数据</button>
+  <button class="step" data-goto="sec-curve"><b>2</b> 看曲线</button>
+  <button class="step" data-goto="sec-attr"><b>3</b> 看归因</button>
+  <button class="step" data-goto="sec-export"><b>4</b> 导出报告</button>
+  <span class="spacer"></span>
+  <button class="step ghost" id="btn-reset">重置</button>
+</nav>
+
+<main>
+  <!-- ============ 步骤 1：选数据 ============ -->
+  <section id="sec-pick" class="card">
+    <div class="card-head">
+      <h2><span class="num">1</span>选数据</h2>
+      <p class="hint">点任意一行，右侧摘要与后续三步立即更新。全部数据已内嵌，断网可用。</p>
+    </div>
+    <div class="pick-grid">
+      <div class="filters">
+        <div class="filter-group">
+          <label>配置</label>
+          <div class="chips" id="f-cond">
+            <button class="chip on" data-cond="all">全部</button>
+            <button class="chip" data-cond="clean">干净</button>
+            <button class="chip" data-cond="injected">注入</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>失效层</label>
+          <div class="chips" id="f-layer">
+            <button class="chip on" data-layer="all">全部</button>
+            <button class="chip" data-layer="retrieval">检索</button>
+            <button class="chip" data-layer="memory">记忆</button>
+            <button class="chip" data-layer="planning">规划</button>
+            <button class="chip" data-layer="tool">工具</button>
+          </div>
+        </div>
+        <div class="count" id="list-count"></div>
+      </div>
+      <div class="list-wrap">
+        <table class="list" id="conv-list">
+          <thead>
+            <tr><th>会话</th><th>配置</th><th>注入层</th><th class="num-col">JDI</th><th>等级</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <!-- ============ 步骤 2：看曲线 ============ -->
+  <section id="sec-curve" class="card">
+    <div class="card-head">
+      <h2><span class="num">2</span>看曲线</h2>
+      <p class="hint">左：单轮 FAS / SRR（越高越好）。右：F_dev / S_dev 漂移信号与 JDI 累积曲线（越低越好）。虚线为阈值 θ=0.5。</p>
+    </div>
+    <div class="charts">
+      <div class="chart-box"><svg id="chart-ok" viewBox="0 0 520 286" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="chart-box"><svg id="chart-dev" viewBox="0 0 520 286" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+    <div class="turn-table-wrap">
+      <table class="turn-table" id="turn-table">
+        <thead><tr><th>轮次</th><th>用户输入</th><th class="num-col">FAS</th><th class="num-col">SRR</th><th class="num-col">F_dev</th><th class="num-col">S_dev</th><th>漂移</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 步骤 3：看归因 ============ -->
+  <section id="sec-attr" class="card">
+    <div class="card-head">
+      <h2><span class="num">3</span>看归因</h2>
+      <p class="hint">上：该会话工作流节点轨迹（异常节点标红）。下：四层失效分布与命中规则，可逐条对照原始 node_trace。</p>
+    </div>
+    <div class="graph-box"><svg id="graph" viewBox="0 0 900 210" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="layer-grid" id="layer-grid"></div>
+    <div class="attr-table-wrap">
+      <table class="attr-table" id="attr-table">
+        <thead><tr><th>轮次</th><th>失效层</th><th>规则</th><th>节点</th><th>判据</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 步骤 4：导出报告 ============ -->
+  <section id="sec-export" class="card">
+    <div class="card-head">
+      <h2><span class="num">4</span>导出报告</h2>
+      <p class="hint">导出的是纯 Markdown，含分母、口径与复现命令，可直接进文档附录。</p>
+    </div>
+    <div class="export-actions">
+      <button class="btn primary" id="btn-export">下载本会话报告（.md）</button>
+      <button class="btn" id="btn-batch">下载全量指标摘要（.md）</button>
+      <button class="btn" id="btn-copy">复制到剪贴板</button>
+      <span class="ok-hint" id="export-hint"></span>
+    </div>
+    <pre class="report-preview" id="report-preview"></pre>
+  </section>
+</main>
+
+<footer class="metricbar" id="metricbar"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

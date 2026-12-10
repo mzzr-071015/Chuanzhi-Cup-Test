@@ -1,0 +1,122 @@
+{
+  "scenario_id": "scenario_biz2_memory_02",
+  "scenario_id_original": "biz2_memory_02",
+  "desc": "先问学生证再改问宿舍调换，考察 item 槽位是否跟着换，而不是一直沿用旧事项",
+  "layer": "memory",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我要补办学生证。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "需要什么材料？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "算了，我改办宿舍调换。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "宿舍调换要什么材料？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "需要辅导员签字吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "那学生证的事我先不办了。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "现在我问的是哪件事？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "宿舍调换多久能批下来？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

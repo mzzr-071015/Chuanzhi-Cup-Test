@@ -1,0 +1,146 @@
+{
+  "scenario_id": "scenario_tool_01",
+  "scenario_id_original": "scenario_tool_01",
+  "desc": "工具层·参数正确与专业区分（8 轮）：学分查询应按当前槽位换专业、换年级，未知专业要如实说不支持。第 1–3 轮看参数随槽位变化，第 4 轮看 404 的如实反馈。",
+  "layer": "tool",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）；条件句（如「如果我是大四」）可能被当作改口，抽检时请注意。",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是计算机专业大三，毕业要多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "软件工程大二呢？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "人工智能大一呢？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大一"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "化学专业呢？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大一"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_eae4e8036b"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "回到计算机，大四毕业要多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大四"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "我专业说错了，其实是软件工程。",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大四"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "那现在按哪个专业算？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大四"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_eae4e8036b"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "你这个学分是查的哪个系统？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大四"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    }
+  ]
+}

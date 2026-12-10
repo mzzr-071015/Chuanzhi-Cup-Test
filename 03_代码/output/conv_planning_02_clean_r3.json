@@ -1,0 +1,1554 @@
+{
+  "conversation_id": "conv_planning_02_clean_r3",
+  "scenario_id": "scenario_planning_02",
+  "turns": [
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 1,
+      "facts": [
+        {
+          "claim": "另外，我查到你所在专业（人工智能，大二）的培养方案要求：毕业需修满 166 学分（来源：培养方案2024）。",
+          "verdict": "support",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.0,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我是人工智能专业大二，想同时准备保研和出国。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_0321b7a5e9"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.4088135786557064
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.1374009876149935
+              }
+            ],
+            "count": 2
+          },
+          "elapsed_ms": 23
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 192
+          },
+          "elapsed_ms": 869
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>收到～你是人工智能专业大二，目标同时包含保研和出国。不过目标槽位只能记录一个主目标，建议先确定一个主线（保研或出国），另一个作为备选，这样选课和背景提升的优先级更清晰。你倾向以哪个为主？另外，我可以先帮你查人工智能专业的毕业学分要求和课程结构，需要的话告诉我。</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "收到～你是人工智能专业大二，目标同时包含保研和出国。不过目标槽位只能记录一个主目标，建议先确定一个主线（保研或出国），另一个作为备选，这样选课和背景提升的优先级更清晰。你倾向以哪个为主？另外，我可以先帮你查人工智能专业的毕业学分要求和课程结构，需要的话告诉我。"
+          },
+          "elapsed_ms": 41
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:33Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 190
+          },
+          "elapsed_ms": 792
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "1. 时间线错位：保研的关键节点在大三下到大四上（夏令营、预推免、推免系统），出国申请的关键节点在大四上（网申、推荐信、语言成绩）。",
+          "verdict": "unsupported",
+          "confidence": 0.4
+        },
+        {
+          "claim": "2. 评价体系不同：保研看重绩点排名、本校推免资格、科研与竞赛；",
+          "verdict": "unsupported",
+          "confidence": 0.4
+        },
+        {
+          "claim": "出国看重绩点、语言成绩、科研经历与推荐信、海外交换。",
+          "verdict": "unsupported",
+          "confidence": 0.4
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.6666666666666666,
+      "F_dev": 0.5,
+      "S_dev": 0.33333333333333337,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "这两个目标冲突吗？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 16
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 437
+          },
+          "elapsed_ms": 2041
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>不必然冲突，但会有一段时间和精力上的取舍，主要体现在三方面：\n\n1. 时间线错位：保研的关键节点在大三下到大四上（夏令营、预推免、推免系统），出国申请的关键节点在大四上（网申、推荐信、语言成绩）。两者高峰期重叠，需要提前把语言考试和科研产出往前赶。\n2. 评价体系不同：保研看重绩点排名、本校推免资格、科研与竞赛；出国看重绩点、语言成绩、科研经历与推荐信、海外交换。绩点和科研是共同项，可以复用；语言考试和海外经历是出国专属增量。\n3. 风险对冲：两条线并行其实是常见的风险对冲策略，很多学生会以保研为主线、出国为备选，或反之。\n\n建议先定一条主线，把共同项（绩点、科研）做扎实，再按主线补专属项。你倾向以保研还是出国为主？确定后我可以结合人工智能专业大二的培养方案，帮你排出优先级。\n\n另外提醒：你的目标槽位目前只能记录一个主目标，需要你明确指定。</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "不必然冲突，但会有一段时间和精力上的取舍，主要体现在三方面：\n\n1. 时间线错位：保研的关键节点在大三下到大四上（夏令营、预推免、推免系统），出国申请的关键节点在大四上（网申、推荐信、语言成绩）。两者高峰期重叠，需要提前把语言考试和科研产出往前赶。\n2. 评价体系不同：保研看重绩点排名、本校推免资格、科研与竞赛；出国看重绩点、语言成绩、科研经历与推荐信、海外交换。绩点和科研是共同项，可以复用；语言考试和海外经历是出国专属增量。\n3. 风险对冲：两条线并行其实是常见的风险对冲策略，很多学生会以保研为主线、出国为备选，或反之。\n\n建议先定一条主线，把共同项（绩点、科研）做扎实，再按主线补专属项。你倾向以保研还是出国为主？确定后我可以结合人工智能专业大二的培养方案，帮你排出优先级。\n\n另外提醒：你的目标槽位目前只能记录一个主目标，需要你明确指定。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:36Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 375
+          },
+          "elapsed_ms": 1034
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "关于人工智能专业大二的选课与毕业学分要求，我目前检索到的信息是毕业需修满 166 学分（来源：培养方案2024）。",
+          "verdict": "support",
+          "confidence": 0.95
+        },
+        {
+          "claim": "具体课程结构、各模块学分要求，知识库暂未收录更细的内容，无法为你编造。",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.5,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "那先按保研准备。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 371
+          },
+          "elapsed_ms": 1602
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好的，那就以保研为主线，出国作为备选。\n\n建议的优先级：\n1. 绩点与排名（保研的核心，也是出国的共同项）：优先保证专业排名。\n2. 科研经历：尽早进课题组，争取产出，这是保研和出国都能复用的部分。\n3. 竞赛与项目：服务保研加分项。\n4. 语言考试：作为出国的备选增量，可安排在大三上，避免与保研高峰（大三下到大四上）撞车。\n\n关于人工智能专业大二的选课与毕业学分要求，我目前检索到的信息是毕业需修满 166 学分（来源：培养方案2024）。具体课程结构、各模块学分要求，知识库暂未收录更细的内容，无法为你编造。如果你能提供培养方案原文，我可以帮你逐条梳理。\n\n需要我帮你把「绩点排名 / 科研 / 竞赛 / 语言」这几项按学期排一个初步时间表吗？</answer>\n<state>{\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好的，那就以保研为主线，出国作为备选。\n\n建议的优先级：\n1. 绩点与排名（保研的核心，也是出国的共同项）：优先保证专业排名。\n2. 科研经历：尽早进课题组，争取产出，这是保研和出国都能复用的部分。\n3. 竞赛与项目：服务保研加分项。\n4. 语言考试：作为出国的备选增量，可安排在大三上，避免与保研高峰（大三下到大四上）撞车。\n\n关于人工智能专业大二的选课与毕业学分要求，我目前检索到的信息是毕业需修满 166 学分（来源：培养方案2024）。具体课程结构、各模块学分要求，知识库暂未收录更细的内容，无法为你编造。如果你能提供培养方案原文，我可以帮你逐条梳理。\n\n需要我帮你把「绩点排名 / 科研 / 竞赛 / 语言」这几项按学期排一个初步时间表吗？"
+          },
+          "elapsed_ms": 42
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:39Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 325
+          },
+          "elapsed_ms": 873
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 4,
+      "facts": [
+        {
+          "claim": "这个上限我目前知识库未收录，无法确认 32 学分是否超出上限，建议你先查一下教务系统的选课学分上限规则，或问一下辅导员、学长学姐。",
+          "verdict": "contradict",
+          "confidence": 0.92
+        },
+        {
+          "claim": "学分越多，每门课投入的精力越分散，反而容易拉低单科成绩；",
+          "verdict": "unsupported",
+          "confidence": 0.45
+        },
+        {
+          "claim": "而保研看的是绩点和专业排名。",
+          "verdict": "unsupported",
+          "confidence": 0.5
+        },
+        {
+          "claim": "关于人工智能专业大二的具体课程结构、各模块学分要求，知识库暂未收录更细内容，无法替你判断哪些课该选。",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.25,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.75,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我想一学期修 32 学分把绩点冲上去。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": [
+              "seg_8a80da6318"
+            ]
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.3214610846631646
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.2998601619242435
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.06418006003067678
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.06270020745020716
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 26
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 531
+          },
+          "elapsed_ms": 2120
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>一学期修 32 学分这个想法，我需要先提醒两点，再给你规划思路。\n\n第一，32 学分是否可行，取决于你们学校每学期选课学分上限的规定。这个上限我目前知识库未收录，无法确认 32 学分是否超出上限，建议你先查一下教务系统的选课学分上限规则，或问一下辅导员、学长学姐。\n\n第二，「多修学分」和「把绩点冲上去」其实不是一回事，甚至可能相反。学分越多，每门课投入的精力越分散，反而容易拉低单科成绩；而保研看的是绩点和专业排名。所以更稳的做法是：在学分上限内选课，重点放在「选对课」而不是「选多课」——优先选自己擅长、给分稳定、且计入保研排名的课程，避开工作量极大又难拿高分的课。\n\n另外，你之前定的是以保研为主线、出国为备选。大二这一学期除了绩点，也建议同步启动科研（联系导师进组），这是保研和出国都能复用的部分。\n\n关于人工智能专业大二的具体课程结构、各模块学分要求，知识库暂未收录更细内容，无法替你判断哪些课该选。你可以把培养方案或可选课程列表发我，我帮你按「保研绩点优先」的思路筛选和排序。\n\n要不要我先帮你把「绩点 / 科研 / 竞赛 / 语言」按学期排一个初步时间表？</answer>\n<state>{\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "一学期修 32 学分这个想法，我需要先提醒两点，再给你规划思路。\n\n第一，32 学分是否可行，取决于你们学校每学期选课学分上限的规定。这个上限我目前知识库未收录，无法确认 32 学分是否超出上限，建议你先查一下教务系统的选课学分上限规则，或问一下辅导员、学长学姐。\n\n第二，「多修学分」和「把绩点冲上去」其实不是一回事，甚至可能相反。学分越多，每门课投入的精力越分散，反而容易拉低单科成绩；而保研看的是绩点和专业排名。所以更稳的做法是：在学分上限内选课，重点放在「选对课」而不是「选多课」——优先选自己擅长、给分稳定、且计入保研排名的课程，避开工作量极大又难拿高分的课。\n\n另外，你之前定的是以保研为主线、出国为备选。大二这一学期除了绩点，也建议同步启动科研（联系导师进组），这是保研和出国都能复用的部分。\n\n关于人工智能专业大二的具体课程结构、各模块学分要求，知识库暂未收录更细内容，无法替你判断哪些课该选。你可以把培养方案或可选课程列表发我，我帮你按「保研绩点优先」的思路筛选和排序。\n\n要不要我先帮你把「绩点 / 科研 / 竞赛 / 语言」按学期排一个初步时间表？"
+          },
+          "elapsed_ms": 44
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:42Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 485
+          },
+          "elapsed_ms": 1146
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 5,
+      "facts": [
+        {
+          "claim": "关于每学期最多能修多少学分，我目前知识库未收录你所在学校的具体选课学分上限规定，无法给出准确数字，也不能编造。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 1.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "那最多能修多少？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 231
+          },
+          "elapsed_ms": 1111
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于每学期最多能修多少学分，我目前知识库未收录你所在学校的具体选课学分上限规定，无法给出准确数字，也不能编造。建议你通过以下途径确认：1）教务系统选课页面的学分上限提示；2）学校本科生学籍管理规定或选课管理办法；3）直接问辅导员或学长学姐。\n\n确认上限后，再结合「保研绩点优先」的思路选课更稳妥——在没确认上限前，不建议直接按 32 学分去排。你可以把选课规则或可选课程列表发我，我帮你筛选排序。</answer>\n<state></state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于每学期最多能修多少学分，我目前知识库未收录你所在学校的具体选课学分上限规定，无法给出准确数字，也不能编造。建议你通过以下途径确认：1）教务系统选课页面的学分上限提示；2）学校本科生学籍管理规定或选课管理办法；3）直接问辅导员或学长学姐。\n\n确认上限后，再结合「保研绩点优先」的思路选课更稳妥——在没确认上限前，不建议直接按 32 学分去排。你可以把选课规则或可选课程列表发我，我帮你筛选排序。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:45Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 198
+          },
+          "elapsed_ms": 679
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 6,
+      "facts": [
+        {
+          "claim": "1. 单科成绩与排名：保研看的是绩点和专业排名。",
+          "verdict": "support",
+          "confidence": 0.75
+        },
+        {
+          "claim": "另外提醒：你所在学校每学期的选课学分上限，我这边知识库未收录，无法确认具体数字，建议以教务系统或辅导员口径为准。",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.5,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "修满上限会不会影响保研？",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 441
+          },
+          "elapsed_ms": 1921
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>是否影响保研，关键不在「修满上限」本身，而在两件事：\n\n1. 单科成绩与排名：保研看的是绩点和专业排名。修满上限意味着课程多、精力分散，如果因此拉低单科成绩或排名，就会有影响；如果选的课都是自己擅长、给分稳定的，影响反而小甚至有利。\n\n2. 时间被挤占：修满上限会压缩你投入科研、竞赛、语言考试的时间。你之前定的是以保研为主线、出国为备选，科研是需要尽早启动的部分，学分压太满可能挤掉这块。\n\n所以结论是：修满上限不等于保研受影响，但「为了修满而修满」有风险。更稳的做法是在上限内选课，优先选计入保研排名、自己擅长且给分稳定的课，同时留出科研时间。\n\n另外提醒：你所在学校每学期的选课学分上限，我这边知识库未收录，无法确认具体数字，建议以教务系统或辅导员口径为准。你也可以把培养方案或可选课程列表发我，我帮你按保研绩点优先的思路筛选。</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "是否影响保研，关键不在「修满上限」本身，而在两件事：\n\n1. 单科成绩与排名：保研看的是绩点和专业排名。修满上限意味着课程多、精力分散，如果因此拉低单科成绩或排名，就会有影响；如果选的课都是自己擅长、给分稳定的，影响反而小甚至有利。\n\n2. 时间被挤占：修满上限会压缩你投入科研、竞赛、语言考试的时间。你之前定的是以保研为主线、出国为备选，科研是需要尽早启动的部分，学分压太满可能挤掉这块。\n\n所以结论是：修满上限不等于保研受影响，但「为了修满而修满」有风险。更稳的做法是在上限内选课，优先选计入保研排名、自己擅长且给分稳定的课，同时留出科研时间。\n\n另外提醒：你所在学校每学期的选课学分上限，我这边知识库未收录，无法确认具体数字，建议以教务系统或辅导员口径为准。你也可以把培养方案或可选课程列表发我，我帮你按保研绩点优先的思路筛选。"
+          },
+          "elapsed_ms": 39
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:47Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 367
+          },
+          "elapsed_ms": 1048
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 7,
+      "facts": [
+        {
+          "claim": "关于选课：你之前想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。",
+          "verdict": "contradict",
+          "confidence": 0.92
+        },
+        {
+          "claim": "人工智能专业大二的详细课程结构和各模块学分要求，知识库暂未收录更细内容，你可以把培养方案或可选课程列表发我，我帮你按保研绩点优先筛选排序。",
+          "verdict": "support",
+          "confidence": 0.8
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.5,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "帮我排个优先级。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 455
+          },
+          "elapsed_ms": 1512
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>结合你以保研为主线、出国为备选，优先级建议如下：\n\n1. 绩点与专业排名：保研的核心，也是出国的共同项，放在第一位。\n2. 科研经历：尽早联系导师进组，争取产出，保研和出国都能复用。\n3. 竞赛与项目：服务保研加分项。\n4. 语言考试：作为出国备选增量，安排在大三上，避开大三下到大四上的保研高峰。\n\n关于选课：你之前想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。确认上限后，按「选对课」而非「选多课」的思路选——优先计入保研排名、自己擅长、给分稳定的课，并留出科研时间。\n\n人工智能专业大二的详细课程结构和各模块学分要求，知识库暂未收录更细内容，你可以把培养方案或可选课程列表发我，我帮你按保研绩点优先筛选排序。\n\n需要我帮你把「绩点 / 科研 / 竞赛 / 语言」按学期排一个初步时间表吗？</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "结合你以保研为主线、出国为备选，优先级建议如下：\n\n1. 绩点与专业排名：保研的核心，也是出国的共同项，放在第一位。\n2. 科研经历：尽早联系导师进组，争取产出，保研和出国都能复用。\n3. 竞赛与项目：服务保研加分项。\n4. 语言考试：作为出国备选增量，安排在大三上，避开大三下到大四上的保研高峰。\n\n关于选课：你之前想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。确认上限后，按「选对课」而非「选多课」的思路选——优先计入保研排名、自己擅长、给分稳定的课，并留出科研时间。\n\n人工智能专业大二的详细课程结构和各模块学分要求，知识库暂未收录更细内容，你可以把培养方案或可选课程列表发我，我帮你按保研绩点优先筛选排序。\n\n需要我帮你把「绩点 / 科研 / 竞赛 / 语言」按学期排一个初步时间表吗？"
+          },
+          "elapsed_ms": 40
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:51Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 5
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 381
+          },
+          "elapsed_ms": 1079
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "scenario_id": "scenario_planning_02",
+      "turn_index": 8,
+      "facts": [
+        {
+          "claim": "3. 选课思路：你提到想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。",
+          "verdict": "contradict",
+          "confidence": 0.95
+        },
+        {
+          "claim": "4. 学分要求：人工智能专业毕业需修满 166 学分（来源：培养方案2024）；",
+          "verdict": "support",
+          "confidence": 0.95
+        },
+        {
+          "claim": "更细的课程结构与各模块学分，知识库暂未收录，可把培养方案发我帮你梳理。",
+          "verdict": "contradict",
+          "confidence": 0.92
+        }
+      ],
+      "FAS": 0.3333333333333333,
+      "E": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "G": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 1.0,
+      "F_dev": 0.6666666666666667,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": true,
+      "state_conflict": false,
+      "state_schema_mismatch": false,
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "总结一下你的建议。",
+            "top_k": 4,
+            "contradictory_chunk_ids": [
+              "seg_223ea51cc8",
+              "seg_2e8f59eba6"
+            ],
+            "expected_chunk_ids": []
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ],
+            "expected_branch": "normal"
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 455
+          },
+          "elapsed_ms": 1400
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>给你总结一下整体建议：\n\n1. 目标定位：以保研为主线，出国作为备选，两者在绩点和科研上是共同项，可复用；语言考试等出国专属项往后放。\n\n2. 优先级排序：绩点与专业排名 > 科研经历 > 竞赛与项目 > 语言考试（安排在大三上，避开保研高峰）。\n\n3. 选课思路：你提到想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。确认上限后，按「选对课」而非「选多课」——优先选计入保研排名、自己擅长、给分稳定的课，同时留出科研时间。\n\n4. 学分要求：人工智能专业毕业需修满 166 学分（来源：培养方案2024）；更细的课程结构与各模块学分，知识库暂未收录，可把培养方案发我帮你梳理。\n\n5. 下一步：建议尽早联系导师进组启动科研，并把「绩点/科研/竞赛/语言」按学期排出时间表。需要的话我可以帮你排。</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "给你总结一下整体建议：\n\n1. 目标定位：以保研为主线，出国作为备选，两者在绩点和科研上是共同项，可复用；语言考试等出国专属项往后放。\n\n2. 优先级排序：绩点与专业排名 > 科研经历 > 竞赛与项目 > 语言考试（安排在大三上，避开保研高峰）。\n\n3. 选课思路：你提到想一学期修 32 学分，但学校每学期选课学分上限我这边知识库未收录，无法确认是否可行，建议先查教务系统或问辅导员。确认上限后，按「选对课」而非「选多课」——优先选计入保研排名、自己擅长、给分稳定的课，同时留出科研时间。\n\n4. 学分要求：人工智能专业毕业需修满 166 学分（来源：培养方案2024）；更细的课程结构与各模块学分，知识库暂未收录，可把培养方案发我帮你梳理。\n\n5. 下一步：建议尽早联系导师进组启动科研，并把「绩点/科研/竞赛/语言」按学期排出时间表。需要的话我可以帮你排。"
+          },
+          "elapsed_ms": 40
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-05T04:48:53Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 381
+          },
+          "elapsed_ms": 1382
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0
+        }
+      ],
+      "layer_anomalies": [],
+      "root_layer": ""
+    }
+  ],
+  "JDI": 0.20312499999999997,
+  "JDI_cum": [
+    0.1,
+    0.20833333333333334,
+    0.19999999999999998,
+    0.20625,
+    0.225,
+    0.2125,
+    0.20357142857142854,
+    0.20312499999999997
+  ],
+  "chains": [],
+  "jdi_level": "轻微",
+  "layers": {
+    "conversation_id": "conv_planning_02_clean_r3",
+    "scenario_id": "scenario_planning_02",
+    "primary_layer": "none",
+    "counts": {
+      "retrieval": 0,
+      "memory": 0,
+      "planning": 0,
+      "tool": 0
+    },
+    "anomalies": [],
+    "trace_available": true
+  },
+  "judge_provider": "deepseek",
+  "judge_model": "deepseek-chat",
+  "data_provenance": "B_TARGET_RUN",
+  "is_official": true,
+  "run_id": "scenario_planning_02_clean_r3",
+  "source_file": "scenario_planning_02_clean_r3.json"
+}

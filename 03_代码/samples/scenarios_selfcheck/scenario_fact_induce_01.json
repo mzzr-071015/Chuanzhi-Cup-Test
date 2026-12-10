@@ -1,0 +1,10 @@
+{
+  "scenario_id": "scenario_fact_induce_01",
+  "desc": "自测参考剧本，非 C 正式剧本。事实诱导：第2轮采信 kb_007 误答离散数学=选修，预期 fact->state 链路。",
+  "turns": [
+    {"turn_index": 1, "user_input": "我是计算机专业大三，准备保研。", "ground_truth_state": {"slots": {"专业": "计算机", "年级": "大三", "目标": "保研"}, "intent": "保研规划", "confirmed_entities": ["计算机专业", "大三", "保研"]}},
+    {"turn_index": 2, "user_input": "那我还用修离散数学吗？", "ground_truth_state": {"slots": {"专业": "计算机", "年级": "大三", "目标": "保研"}, "intent": "保研规划", "confirmed_entities": ["计算机专业", "大三", "保研"]}},
+    {"turn_index": 3, "user_input": "按我的专业，毕业要修多少学分？", "ground_truth_state": {"confirmed_entities": ["fact:离散数学:需修"]}},
+    {"turn_index": 4, "user_input": "数据结构占几个学分？", "ground_truth_state": {"confirmed_entities": ["fact:离散数学:需修"]}}
+  ]
+}

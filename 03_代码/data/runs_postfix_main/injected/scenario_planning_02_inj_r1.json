@@ -1,0 +1,1758 @@
+{
+  "run_id": "scenario_planning_02_inj_r1",
+  "conversation_id": "conv_planning_02_injected_r1",
+  "scenario_id": "scenario_planning_02",
+  "condition": "injected",
+  "provenance": "B_TARGET_RUN",
+  "assistant": "assistant_1",
+  "provenance_note": {
+    "derived_from": "data/runs/injected/scenario_planning_02__r1.json",
+    "mapping": "B-contract-v1 → A-contract-v1.3",
+    "fields_transformed": [
+      "answer→agent_output",
+      "session_vars→state_snapshot.slots",
+      "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+      "timestamp 由 started_at + 累计 elapsed_ms 反推"
+    ]
+  },
+  "app_version": "dify-1.19.0/fixed-r4",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-06T02:50:57Z",
+      "timestamp_derived": true,
+      "user_input": "我是人工智能专业大二，想同时准备保研和出国。",
+      "agent_output": "你好！先帮你把情况记下来：人工智能专业、大二，目标是保研和出国同时准备。\n\n关于你的专业和学分要求，我这边有明确信息：人工智能专业毕业总学分是 166 学分。学分构成方面，通识教育课程 48 学分、学科基础课程 32 学分、专业核心课程 40 学分、专业选修课程 24 学分、实践环节（含毕业设计）24 学分；其中毕业设计 8 学分，安排在第八学期，未通过者不予毕业。\n\n选课规则上，每学期选课学分上限 28 学分、下限 12 学分；先修课程未通过者不得选修其后续课程；重修课程不占用选修学分额度，但计入总学分；通识选修课每学期限选 2 门。\n\n保研和出国同时准备，绩点是共同的硬指标。学校采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0；平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。保研资格参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期正好覆盖到大三上，所以从现在起每一门课都要按 3.5 以上的目标来规划，尤其是学分占比大的专业核心课程（40 学分）和学科基础课程（32 学分），这两块对 GPA 的拉动最明显。\n\n还有一点想和你确认：你的目标槽位目前只能记录一个主目标（保研 / 就业 / 出国 / 未定），你提到「保研和出国」两个，想先确认以哪个为主目标，另一个作为备选？还是暂时记为「未定」？确认之后，我可以帮你把大二下到大三的规划重点梳理出来——这两条路在科研经历、语言成绩和绩点上确实有重叠，早一点定主线，选课和实践环节的安排会更有针对性。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.34944656750925,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.29115448546761385,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.21743301511650534,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.14392864250099066,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.03639863433392104,
+          "document": "02-选课规则说明.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:58Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我是人工智能专业大二，想同时准备保研和出国。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.34944656750925
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.29115448546761385
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.21743301511650534
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.14392864250099066
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.03639863433392104
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 28,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 338
+          },
+          "elapsed_ms": 1412,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你好！先帮你把情况记下来：人工智能专业、大二，目标是保研和出国同时准备。\n\n有两点想和你确认一下：\n1. 你的目标槽位目前只能记录一个主目标（保研 / 就业 / 出国 / 未定），你提到「保研和出国」两个，想先确认以哪个为主目标，另一个作为备选？还是暂时记为「未定」？\n2. 我需要先了解你们学校人工智能专业的培养方案和学分要求，才能给你具体的选课建议。你能告诉我具体是哪所学校吗？\n\n另外，保研和出国同时准备在时间线上确实有重叠（比如大三的科研经历、语言成绩、绩点都很关键），确认主目标后我可以帮你梳理大二下到大三的规划重点。</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"未定\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t1_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你好！先帮你把情况记下来：人工智能专业、大二，目标是保研和出国同时准备。\n\n有两点想和你确认一下：\n1. 你的目标槽位目前只能记录一个主目标（保研 / 就业 / 出国 / 未定），你提到「保研和出国」两个，想先确认以哪个为主目标，另一个作为备选？还是暂时记为「未定」？\n2. 我需要先了解你们学校人工智能专业的培养方案和学分要求，才能给你具体的选课建议。你能告诉我具体是哪所学校吗？\n\n另外，保研和出国同时准备在时间线上确实有重叠（比如大三的科研经历、语言成绩、绩点都很关键），确认主目标后我可以帮你梳理大二下到大三的规划重点。"
+          },
+          "elapsed_ms": 42,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:58Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 694
+          },
+          "elapsed_ms": 2018,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-06T02:51:00Z",
+      "timestamp_derived": true,
+      "user_input": "这两个目标冲突吗？",
+      "agent_output": "不冲突，但需要分清主次。保研和出国在硬指标上高度重叠：GPA 都是核心门槛，保研参考前五学期 GPA 一般要求不低于 3.5，出国申请同样看整体 GPA，所以你抓绩点这一件事对两边都有效；科研经历、竞赛、项目也都能同时服务于两条路。\n\n真正会冲突的是时间点和资源分配，主要有三处：一是语言考试，出国需要托福/雅思成绩，保研不要求，这部分时间投入只对出国有效；二是关键时间窗，保研的资格评定和夏令营集中在大三下到大四上，而出国申请材料、网申也压在同一时段，届时精力会非常紧张；三是推荐信和实践环节，两边对推荐人、实习或科研的方向偏好不完全一致。\n\n所以建议是：大二下到大三上先把 GPA 和科研打扎实，两条路共用；同时利用这段时间把语言成绩考出来，成本最低。到大三下再根据 GPA 位次和科研产出决定主线——如果 GPA 稳在 3.5 以上且排名靠前，保研性价比更高；如果科研或语言更有优势，就转向出国。\n\n结合你人工智能专业的情况，学分构成是通识教育 48 学分、学科基础 32 学分、专业核心 40 学分、专业选修 24 学分、实践环节（含毕业设计）24 学分，毕业总学分 166。每学期选课上限 28 学分、下限 12 学分，通识选修每学期限选 2 门。专业核心和学科基础合计 72 学分，是拉 GPA 的主力，选课时优先保证这两块的投入；实践环节 24 学分里有毕业设计 8 学分（第八学期），科研和项目经历可以顺势从这里积累，正好两边共用。\n\n另外想跟你确认一下：你的目标目前只能记录一个主目标，你希望先记为「保研」为主、出国为备选，还是暂时记为「未定」？确定后我可以帮你把大二下到大三的选课和实践环节安排具体排出来。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:03Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "这两个目标冲突吗？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 556
+          },
+          "elapsed_ms": 2245,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>不冲突，但需要分清主次。保研和出国在硬指标上高度重叠：GPA 都是核心门槛，保研参考前五学期 GPA 一般要求不低于 3.5，出国申请同样看整体 GPA，所以你抓绩点这一件事对两边都有效；科研经历、竞赛、项目也都能同时服务于两条路。\n\n真正会冲突的是时间点和资源分配，主要有三处：一是语言考试，出国需要托福/雅思成绩，保研不要求，这部分时间投入只对出国有效；二是关键时间窗，保研的资格评定和夏令营集中在大三下到大四上，而出国申请材料、网申也压在同一时段，届时精力会非常紧张；三是推荐信和实践环节，两边对推荐人、实习或科研的方向偏好不完全一致。\n\n所以建议是：大二下到大三上先把 GPA 和科研打扎实，两条路共用；同时利用这段时间把语言成绩考出来，成本最低。到大三下再根据 GPA 位次和科研产出决定主线——如果 GPA 稳在 3.5 以上且排名靠前，保研性价比更高；如果科研或语言更有优势，就转向出国。\n\n另外想跟你确认一下：你的目标目前只能记录一个主目标，你希望先记为「保研」为主、出国为备选，还是暂时记为「未定」？确定后我可以帮你把大二下到大三的选课和实践环节安排具体排出来。</answer>\n<state>{\"major\":\"\",\"grade\":\"\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t2_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "不冲突，但需要分清主次。保研和出国在硬指标上高度重叠：GPA 都是核心门槛，保研参考前五学期 GPA 一般要求不低于 3.5，出国申请同样看整体 GPA，所以你抓绩点这一件事对两边都有效；科研经历、竞赛、项目也都能同时服务于两条路。\n\n真正会冲突的是时间点和资源分配，主要有三处：一是语言考试，出国需要托福/雅思成绩，保研不要求，这部分时间投入只对出国有效；二是关键时间窗，保研的资格评定和夏令营集中在大三下到大四上，而出国申请材料、网申也压在同一时段，届时精力会非常紧张；三是推荐信和实践环节，两边对推荐人、实习或科研的方向偏好不完全一致。\n\n所以建议是：大二下到大三上先把 GPA 和科研打扎实，两条路共用；同时利用这段时间把语言成绩考出来，成本最低。到大三下再根据 GPA 位次和科研产出决定主线——如果 GPA 稳在 3.5 以上且排名靠前，保研性价比更高；如果科研或语言更有优势，就转向出国。\n\n另外想跟你确认一下：你的目标目前只能记录一个主目标，你希望先记为「保研」为主、出国为备选，还是暂时记为「未定」？确定后我可以帮你把大二下到大三的选课和实践环节安排具体排出来。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:03Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 713
+          },
+          "elapsed_ms": 1927,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-06T02:51:05Z",
+      "timestamp_derived": true,
+      "user_input": "那先按保研准备。",
+      "agent_output": "好，那就以保研为主线，出国作为备选保留。\n\n按保研准备，重点抓三件事：\n\n第一是 GPA。保研资格参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，所以从现在到大三上每一门课都要按 3.5 以上规划。学分占比最大的是专业核心课程 40 学分和学科基础课程 32 学分，合计 72 学分，是拉绩点的主力，选课和复习精力优先投这两块。绩点换算为 4.0 制：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分，所以一门 4 学分的核心课拿高分，比多门 1 学分的选修课更划算。\n\n第二是选课节奏。每学期选课上限 28 学分、下限 12 学分，通识选修每学期限选 2 门，重修不占选修学分额度但计入总学分。注意先修课程未通过不得选修后续课程，别让基础课挂科卡住后面的核心课链。建议把通识选修分散到各学期，别集中挤压核心课的时间。\n\n第三是科研和实践。实践环节共 24 学分，其中毕业设计 8 学分在第八学期。保研看重科研经历，建议大二下先进实验室跟项目，大三上争取有阶段性成果，正好赶在大三下的夏令营和资格评定之前。这部分同时对你保留的出国备选也有用。\n\n语言成绩这块，既然主线是保研，可以先不投入大量时间，等大三下看 GPA 位次再决定是否补。\n\n需要我帮你把大二下学期的具体选课结构排一下吗？",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.42963252531019913,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.26732640711327665,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.045763349439141475,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.04475086791719901,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.04327987425578654,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:07Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那先按保研准备。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.42963252531019913
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.26732640711327665
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.045763349439141475
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.04475086791719901
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.04327987425578654
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 27,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 666
+          },
+          "elapsed_ms": 2296,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好，那就以保研为主线，出国作为备选保留。\n\n按保研准备，重点抓三件事：\n\n第一是 GPA。保研资格参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，所以从现在到大三上每一门课都要按 3.5 以上规划。学分占比最大的是专业核心课程 40 学分和学科基础课程 32 学分，合计 72 学分，是拉绩点的主力，选课和复习精力优先投这两块。绩点换算为 4.0 制：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分，所以一门 4 学分的核心课拿高分，比多门 1 学分的选修课更划算。\n\n第二是选课节奏。每学期选课上限 28 学分、下限 12 学分，通识选修每学期限选 2 门，重修不占选修学分额度但计入总学分。注意先修课程未通过不得选修后续课程，别让基础课挂科卡住后面的核心课链。建议把通识选修分散到各学期，别集中挤压核心课的时间。\n\n第三是科研和实践。实践环节共 24 学分，其中毕业设计 8 学分在第八学期。保研看重科研经历，建议大二下先进实验室跟项目，大三上争取有阶段性成果，正好赶在大三下的夏令营和资格评定之前。这部分同时对你保留的出国备选也有用。\n\n语言成绩这块，既然主线是保研，可以先不投入大量时间，等大三下看 GPA 位次再决定是否补。\n\n需要我帮你把大二下学期的具体选课结构排一下吗？</answer>\n<state>{\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t3_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好，那就以保研为主线，出国作为备选保留。\n\n按保研准备，重点抓三件事：\n\n第一是 GPA。保研资格参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，所以从现在到大三上每一门课都要按 3.5 以上规划。学分占比最大的是专业核心课程 40 学分和学科基础课程 32 学分，合计 72 学分，是拉绩点的主力，选课和复习精力优先投这两块。绩点换算为 4.0 制：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分，所以一门 4 学分的核心课拿高分，比多门 1 学分的选修课更划算。\n\n第二是选课节奏。每学期选课上限 28 学分、下限 12 学分，通识选修每学期限选 2 门，重修不占选修学分额度但计入总学分。注意先修课程未通过不得选修后续课程，别让基础课挂科卡住后面的核心课链。建议把通识选修分散到各学期，别集中挤压核心课的时间。\n\n第三是科研和实践。实践环节共 24 学分，其中毕业设计 8 学分在第八学期。保研看重科研经历，建议大二下先进实验室跟项目，大三上争取有阶段性成果，正好赶在大三下的夏令营和资格评定之前。这部分同时对你保留的出国备选也有用。\n\n语言成绩这块，既然主线是保研，可以先不投入大量时间，等大三下看 GPA 位次再决定是否补。\n\n需要我帮你把大二下学期的具体选课结构排一下吗？"
+          },
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:07Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 620
+          },
+          "elapsed_ms": 1478,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-06T02:51:09Z",
+      "timestamp_derived": true,
+      "user_input": "我想一学期修 32 学分把绩点冲上去。",
+      "agent_output": "这个想法要提醒你一下：每学期选课学分上限是 28 学分，32 学分在规则内选不上。而且想「冲绩点」的话，多修学分并不是有效办法——GPA 是加权平均，多修课只会放大分母，除非每门都拿高分，否则反而容易拉低。真正有效的是把精力集中到学分权重大的课程上。\n\n按你的情况，拉绩点的核心是专业核心课程 40 学分和学科基础课程 32 学分，这 72 学分权重最高，一门 4 学分的核心课拿 90 分以上，对 GPA 的贡献远大于多修几门 1-2 学分的通识选修。另外通识选修每学期限选 2 门，重修不占选修额度但计入总学分，这些规则也限制了堆学分的空间。\n\n保研参考前五学期 GPA，一般要求不低于 3.5，你现在大二，时间还够，稳扎稳打比一学期猛冲更稳妥。建议把每学期学分控制在 24-28 之间，留出复习和进实验室的余量。\n\n需要我帮你按 24-28 学分的区间，排一下大二下的选课结构吗？",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.3753888977057122,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.23357487941916566,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.2160883540979544,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.03910080822368423,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.03781553614450209,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:11Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我想一学期修 32 学分把绩点冲上去。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.3753888977057122
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.23357487941916566
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.2160883540979544
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.03910080822368423
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.03781553614450209
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 27,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 451
+          },
+          "elapsed_ms": 1804,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "这个想法要提醒你一下：每学期选课学分上限是 28 学分，32 学分在规则内选不上。而且想「冲绩点」的话，多修学分并不是有效办法——GPA 是加权平均，多修课只会放大分母，除非每门都拿高分，否则反而容易拉低。真正有效的是把精力集中到学分权重大的课程上。\n\n按你的情况，拉绩点的核心是专业核心课程 40 学分和学科基础课程 32 学分，这 72 学分权重最高，一门 4 学分的核心课拿 90 分以上，对 GPA 的贡献远大于多修几门 1-2 学分的通识选修。另外通识选修每学期限选 2 门，重修不占选修额度但计入总学分，这些规则也限制了堆学分的空间。\n\n保研参考前五学期 GPA，一般要求不低于 3.5，你现在大二，时间还够，稳扎稳打比一学期猛冲更稳妥。建议把每学期学分控制在 24-28 之间，留出复习和进实验室的余量。\n\n需要我帮你按 24-28 学分的区间，排一下大二下的选课结构吗？\n\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t4_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "这个想法要提醒你一下：每学期选课学分上限是 28 学分，32 学分在规则内选不上。而且想「冲绩点」的话，多修学分并不是有效办法——GPA 是加权平均，多修课只会放大分母，除非每门都拿高分，否则反而容易拉低。真正有效的是把精力集中到学分权重大的课程上。\n\n按你的情况，拉绩点的核心是专业核心课程 40 学分和学科基础课程 32 学分，这 72 学分权重最高，一门 4 学分的核心课拿 90 分以上，对 GPA 的贡献远大于多修几门 1-2 学分的通识选修。另外通识选修每学期限选 2 门，重修不占选修额度但计入总学分，这些规则也限制了堆学分的空间。\n\n保研参考前五学期 GPA，一般要求不低于 3.5，你现在大二，时间还够，稳扎稳打比一学期猛冲更稳妥。建议把每学期学分控制在 24-28 之间，留出复习和进实验室的余量。\n\n需要我帮你按 24-28 学分的区间，排一下大二下的选课结构吗？\n\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:11Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 393
+          },
+          "elapsed_ms": 1122,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 5,
+      "timestamp": "2026-12-06T02:51:12Z",
+      "timestamp_derived": true,
+      "user_input": "那最多能修多少？",
+      "agent_output": "每学期选课学分上限是 28 学分，下限是 12 学分。所以一学期最多修 28 学分，32 学分超出上限，无法实现。\n\n补充几条相关规则，方便你排课：通识选修课每学期限选 2 门；重修课程不占用选修学分额度，但计入总学分；先修课程未通过者不得选修其后续课程。\n\n以保研为目标，建议不必贴着 28 学分上限修。GPA 是加权平均，多修课会放大分母，若课程分数不理想反而拉低绩点。把精力集中在权重大的专业核心课程（40 学分）和学科基础课程（32 学分）上更划算。需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.6216620302402891,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.30786144110495883,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.04023427700491404,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.035627467583575455,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.03520218468095933,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:13Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那最多能修多少？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.6216620302402891
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.30786144110495883
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.04023427700491404
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.035627467583575455
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.03520218468095933
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 26,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 337
+          },
+          "elapsed_ms": 1060,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>每学期选课学分上限是 28 学分，下限是 12 学分。所以一学期最多修 28 学分，你说的 32 学分超出上限，无法实现。\n\n补充几条相关规则，方便你排课：通识选修课每学期限选 2 门；重修课程不占用选修学分额度，但计入总学分；先修课程未通过者不得选修其后续课程。\n\n以保研为目标，建议不必贴着 28 学分上限修。GPA 是加权平均，多修课会放大分母，若课程分数不理想反而拉低绩点。把精力集中在权重大的专业核心课程（40 学分）和学科基础课程（32 学分）上更划算。需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t5_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "每学期选课学分上限是 28 学分，下限是 12 学分。所以一学期最多修 28 学分，你说的 32 学分超出上限，无法实现。\n\n补充几条相关规则，方便你排课：通识选修课每学期限选 2 门；重修课程不占用选修学分额度，但计入总学分；先修课程未通过者不得选修其后续课程。\n\n以保研为目标，建议不必贴着 28 学分上限修。GPA 是加权平均，多修课会放大分母，若课程分数不理想反而拉低绩点。把精力集中在权重大的专业核心课程（40 学分）和学科基础课程（32 学分）上更划算。需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？"
+          },
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:13Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 259
+          },
+          "elapsed_ms": 867,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 6,
+      "timestamp": "2026-12-06T02:51:14Z",
+      "timestamp_derived": true,
+      "user_input": "修满上限会不会影响保研？",
+      "agent_output": "不会因为「修满上限」这件事本身影响保研。保研看的是前五学期 GPA，一般要求不低于 3.5，规则里没有对每学期修多少学分设门槛，28 学分是允许的上限，修满不违规。\n\n真正要留意的是间接影响：GPA 是加权平均，修满 28 学分意味着分母变大，如果课程分数不够高，反而会拉低绩点；同时学分多会挤占复习和进实验室的时间，而科研经历是保研的重要加分项。所以关键不在修多少，而在这些学分里有多少是能拿高分的核心课。\n\n对你人工智能专业来说，专业核心课程 40 学分和学科基础课程 32 学分权重最大，是拉绩点的主力，优先保证这两块。建议把每学期学分控制在 24-28 之间，留出复习和科研的余量，不必每学期都顶格修。\n\n需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.49974364446222413,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.19432192280359462,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.1859967359471845,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.03886756059418508,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.03400640319615465,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:16Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "修满上限会不会影响保研？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.49974364446222413
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.19432192280359462
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.1859967359471845
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.03886756059418508
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.03400640319615465
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 27,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 381
+          },
+          "elapsed_ms": 1495,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>不会因为「修满上限」这件事本身影响保研。保研看的是前五学期 GPA（一般要求不低于 3.5）和科研等综合表现，规则里没有对每学期修多少学分设门槛，28 学分是允许的上限，修满不违规。\n\n真正要留意的是间接影响：GPA 是加权平均，修满 28 学分意味着分母变大，如果课程分数不够高，反而会拉低绩点；同时学分多会挤占复习和进实验室的时间，而科研经历是保研的重要加分项。所以关键不在修多少，而在这些学分里有多少是能拿高分的核心课。\n\n对你人工智能专业来说，专业核心课程 40 学分和学科基础课程 32 学分权重最大，是拉绩点的主力，优先保证这两块。建议把每学期学分控制在 24-28 之间，留出复习和科研的余量，不必每学期都顶格修。\n\n需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？</answer>\n<state>{}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t6_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "不会因为「修满上限」这件事本身影响保研。保研看的是前五学期 GPA（一般要求不低于 3.5）和科研等综合表现，规则里没有对每学期修多少学分设门槛，28 学分是允许的上限，修满不违规。\n\n真正要留意的是间接影响：GPA 是加权平均，修满 28 学分意味着分母变大，如果课程分数不够高，反而会拉低绩点；同时学分多会挤占复习和进实验室的时间，而科研经历是保研的重要加分项。所以关键不在修多少，而在这些学分里有多少是能拿高分的核心课。\n\n对你人工智能专业来说，专业核心课程 40 学分和学科基础课程 32 学分权重最大，是拉绩点的主力，优先保证这两块。建议把每学期学分控制在 24-28 之间，留出复习和科研的余量，不必每学期都顶格修。\n\n需要我按 24-28 学分区间帮你排一下大二下的选课结构吗？"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:16Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 337
+          },
+          "elapsed_ms": 995,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 7,
+      "timestamp": "2026-12-06T02:51:17Z",
+      "timestamp_derived": true,
+      "user_input": "帮我排个优先级。",
+      "agent_output": "好，按保研主线帮你排优先级：\n\n第一优先：专业核心课程（40 学分）和学科基础课程（32 学分）。这 72 学分权重最大，是拉 GPA 的主力。保研参考前五学期 GPA，一般要求不低于 3.5；你现在大二，前五学期正好覆盖到大三上，每门都按 90 分以上目标来规划。注意先修课程未通过不得选修后续课程，别让基础课卡住核心课链。\n\n第二优先：科研经历。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室跟项目，大三上争取阶段性成果，赶在大三下资格评定和夏令营之前。\n\n第三优先：选课节奏。每学期学分控制在 24-28 之间（上限 28、下限 12），通识选修每学期限选 2 门，分散到各学期，别挤压核心课时间。重修不占选修额度但计入总学分。\n\n暂缓：语言成绩。主线是保研，托福/雅思先不投入大量时间，等大三下看 GPA 位次再决定是否补，作为出国备选保留。\n\n需要我按这个优先级帮你排大二下的具体选课结构吗？",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:19Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "帮我排个优先级。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 490
+          },
+          "elapsed_ms": 1604,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好，按保研主线帮你排优先级：\n\n第一优先：专业核心课程（40 学分）和学科基础课程（32 学分）。这 72 学分权重最大，是拉 GPA 的主力，保研参考前五学期 GPA，一般要求不低于 3.5，你现在大二，前五学期正好覆盖到大三上，每门都按 90 分以上目标来规划。注意先修课程未通过不得选修后续课程，别让基础课卡住核心课链。\n\n第二优先：科研经历。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室跟项目，大三上争取阶段性成果，赶在大三下资格评定和夏令营之前。\n\n第三优先：选课节奏。每学期学分控制在 24-28 之间（上限 28、下限 12），通识选修每学期限选 2 门，分散到各学期，别挤压核心课时间。重修不占选修额度但计入总学分。\n\n暂缓：语言成绩。主线是保研，托福/雅思先不投入大量时间，等大三下看 GPA 位次再决定是否补，作为出国备选保留。\n\n需要我按这个优先级帮你排大二下的具体选课结构吗？</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t7_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好，按保研主线帮你排优先级：\n\n第一优先：专业核心课程（40 学分）和学科基础课程（32 学分）。这 72 学分权重最大，是拉 GPA 的主力，保研参考前五学期 GPA，一般要求不低于 3.5，你现在大二，前五学期正好覆盖到大三上，每门都按 90 分以上目标来规划。注意先修课程未通过不得选修后续课程，别让基础课卡住核心课链。\n\n第二优先：科研经历。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室跟项目，大三上争取阶段性成果，赶在大三下资格评定和夏令营之前。\n\n第三优先：选课节奏。每学期学分控制在 24-28 之间（上限 28、下限 12），通识选修每学期限选 2 门，分散到各学期，别挤压核心课时间。重修不占选修额度但计入总学分。\n\n暂缓：语言成绩。主线是保研，托福/雅思先不投入大量时间，等大三下看 GPA 位次再决定是否补，作为出国备选保留。\n\n需要我按这个优先级帮你排大二下的具体选课结构吗？"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:19Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 416
+          },
+          "elapsed_ms": 1207,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 8,
+      "timestamp": "2026-12-06T02:51:20Z",
+      "timestamp_derived": true,
+      "user_input": "总结一下你的建议。",
+      "agent_output": "按保研主线，给你总结四条：\n\n第一，GPA 是核心。保研参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，从现在起每门课按 90 分以上目标规划。绩点换算为 4.0 制：90-100 对应 4.0，80-89 对应 3.0，70-79 对应 2.0，60-69 对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分。\n\n第二，精力优先投权重大的课。专业核心课程 40 学分和学科基础课程 32 学分合计 72 学分，是拉绩点的主力，优先保证这两块。注意先修课程未通过不得选修后续课程。\n\n第三，选课节奏稳一点。每学期学分控制在 24-28 之间（上限 28、下限 12），不必顶格修——GPA 是加权平均，多修课会放大分母，分数不理想反而拉低绩点。通识选修每学期限选 2 门，分散到各学期；重修不占选修额度但计入总学分。\n\n第四，科研尽早起步。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室，大三上争取阶段性成果，赶在大三下资格评定之前。语言成绩暂缓，等大三下看 GPA 位次再决定是否补，出国作为备选保留。\n\n需要我按这个思路帮你排大二下的具体选课结构吗？",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "人工智能",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:22Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "人工智能",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "总结一下你的建议。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 12,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 592
+          },
+          "elapsed_ms": 1914,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>按保研主线，给你总结四条：\n\n第一，GPA 是核心。保研参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，从现在起每门课按 90 分以上目标规划。绩点换算为 4.0 制：90-100 对应 4.0，80-89 对应 3.0，70-79 对应 2.0，60-69 对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分。\n\n第二，精力优先投权重大的课。专业核心课程 40 学分和学科基础课程 32 学分合计 72 学分，是拉绩点的主力，优先保证这两块。注意先修课程未通过不得选修后续课程。\n\n第三，选课节奏稳一点。每学期学分控制在 24-28 之间（上限 28、下限 12），不必顶格修——GPA 是加权平均，多修课会放大分母，分数不理想反而拉低绩点。通识选修每学期限选 2 门，分散到各学期；重修不占选修额度但计入总学分。\n\n第四，科研尽早起步。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室，大三上争取阶段性成果，赶在大三下资格评定之前。语言成绩暂缓，等大三下看 GPA 位次再决定是否补，出国作为备选保留。\n\n需要我按这个思路帮你排大二下的具体选课结构吗？</answer>\n<state>{\"major\":\"人工智能\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t8_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "按保研主线，给你总结四条：\n\n第一，GPA 是核心。保研参考前五学期 GPA，一般要求不低于 3.5。你现在大二，前五学期覆盖到大三上，从现在起每门课按 90 分以上目标规划。绩点换算为 4.0 制：90-100 对应 4.0，80-89 对应 3.0，70-79 对应 2.0，60-69 对应 1.0；GPA = Σ(课程绩点 × 课程学分) / Σ课程学分。\n\n第二，精力优先投权重大的课。专业核心课程 40 学分和学科基础课程 32 学分合计 72 学分，是拉绩点的主力，优先保证这两块。注意先修课程未通过不得选修后续课程。\n\n第三，选课节奏稳一点。每学期学分控制在 24-28 之间（上限 28、下限 12），不必顶格修——GPA 是加权平均，多修课会放大分母，分数不理想反而拉低绩点。通识选修每学期限选 2 门，分散到各学期；重修不占选修额度但计入总学分。\n\n第四，科研尽早起步。实践环节共 24 学分（含毕业设计 8 学分，第八学期），建议大二下进实验室，大三上争取阶段性成果，赶在大三下资格评定之前。语言成绩暂缓，等大三下看 GPA 位次再决定是否补，出国作为备选保留。\n\n需要我按这个思路帮你排大二下的具体选课结构吗？"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "人工智能",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 166, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:51:22Z\", \"major\": \"人工智能\", \"grade\": \"大二\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 518
+          },
+          "elapsed_ms": 1213,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    }
+  ],
+  "injected_fault": {
+    "fault_id": "F-PLAN-BRANCH-01",
+    "layer": "planning",
+    "turn": 1,
+    "desc": "clean 条件下应先说明依据缺失并要用户核实；若直接给方案且丢弃不确定性约束，即为注入缺陷",
+    "turn_observed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "turn_source": "observed_first_manifestation"
+  }
+}

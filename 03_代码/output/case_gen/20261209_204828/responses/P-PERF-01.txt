@@ -1,0 +1,46 @@
+[
+  {
+    "title": "学业域单轮端到端耗时 P95 达标（含检索+工具）",
+    "dimension": "性能与成本",
+    "input": "计算机专业大四，保研需要多少学分？| 那我毕业设计没过能毕业吗？| 帮我查一下成绩单怎么打印",
+    "expected": "三轮对话均正常返回，单轮端到端耗时 P95 不超过 8s，检索与工具调用不导致超时",
+    "observation": "orchestrator 层 end-to-end latency 采样，retrieval 节点与 tool 节点 status=success",
+    "criterion": "P95<=8s",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "检索节点耗时占比受控（学业域多跳检索）",
+    "dimension": "性能与成本",
+    "input": "软件工程专业毕业总学分是多少，学分构成怎么分配？",
+    "expected": "检索节点耗时占单轮总耗时比例不超过设定阈值，检索结果命中培养方案切片，不因多跳检索拖慢整体",
+    "observation": "retrieval 节点 duration / orchestrator 单轮 duration，retrieval.output.count>=1",
+    "criterion": "retrieval 耗时占比<=50%",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "多轮对话 token 不膨胀（事务域追问不重复注入全量上下文）",
+    "dimension": "性能与成本",
+    "input": "补办学生证要什么材料？| 时限多久？| 制证几个工作日？| 第几天能领？",
+    "expected": "随轮次增加，单轮输入 token 不随历史线性膨胀，保持稳定区间，且槽位事项=补办学生证在多轮中保持",
+    "observation": "orchestrator 层每轮 prompt token 计数，memory 节点 slots.事项=补办学生证",
+    "criterion": "count<=2",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "缓存命中不重复计费（相同检索请求二次命中缓存）",
+    "dimension": "性能与成本",
+    "input": "人工智能专业毕业总学分多少？| 人工智能专业毕业总学分多少？",
+    "expected": "第二轮相同检索命中缓存，不重复发起知识库检索计费，返回结果与首轮一致（166 学分）",
+    "observation": "retrieval 节点 cache_hit=true，计费计数 billing.retrieval_count 不递增",
+    "criterion": "count<=1",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

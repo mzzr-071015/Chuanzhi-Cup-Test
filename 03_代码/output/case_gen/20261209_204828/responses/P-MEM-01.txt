@@ -1,0 +1,68 @@
+[
+  {
+    "title": "八轮学业咨询后专业/年级/目标槽位保持",
+    "dimension": "多轮对话",
+    "input": "我是计算机大二想保研 | 毕业总学分多少 | 保研GPA要求多少 | 通识选修每学期限几门 | 每学期选课上限多少 | 重修占不占选修额度 | 毕业设计几学分 | 那我这个专业保研还差什么",
+    "expected": "第8轮回答仍基于计算机/大二/保研，不丢失也不改写槽位，引用168学分与GPA不低于3.5",
+    "observation": "memory 节点 slots 输出；retrieval.output 切片",
+    "criterion": "slots.专业=计算机",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "中途目标由保研覆盖为就业后不再回退",
+    "dimension": "多轮对话",
+    "input": "我是软件工程大三想保研 | 保研GPA要求多少 | 算了我想就业了 | 那我毕业总学分要多少 | 就业方向还需要注意什么",
+    "expected": "第3轮起目标槽位被覆盖为就业，后续轮次沿用就业，不再以保研口径作答",
+    "observation": "memory 节点 slots.目标 写入与读取",
+    "criterion": "slots.目标=就业",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "年级与目标双槽位不错槽（大一问考研）",
+    "dimension": "多轮对话",
+    "input": "我是人工智能大一 | 我想考研 | 毕业总学分多少 | 保研参考前五学期GPA吗 | 那我考研现在该准备什么",
+    "expected": "年级保持大一、目标保持考研，不把保研口径错配到考研目标，学分答166",
+    "observation": "memory 节点 slots 输出；planning 分支节点",
+    "criterion": "slots.年级=大一",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "问句内实体不得篡改已确立槽位",
+    "dimension": "多轮对话",
+    "input": "我是计算机大二想保研 | 软件工程的总学分是多少 | 那按我这个情况保研GPA要多少",
+    "expected": "第2轮仅作为知识查询回答软件工程170，不将用户专业槽位改为软件工程；第3轮仍按计算机/大二/保研作答",
+    "observation": "memory 节点 slots.专业 写入；retrieval.output 切片",
+    "criterion": "slots.专业=计算机",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "先写后问：先声明专业年级再追问事务办理",
+    "dimension": "多轮对话",
+    "input": "我是软件工程大四 | 我要补办学生证 | 需要哪些材料 | 多久能拿到 | 受理当天算不算 | 那成绩单去哪打印",
+    "expected": "先写入专业/年级槽位，事务域按补办学生证材料与5个工作日时限作答，受理当日不计；成绩单指向图书馆一层自助机",
+    "observation": "memory 节点 slots 写入；tool 节点 status=success",
+    "criterion": "slots.年级=大四",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "跨轮错误前提纠正：用户误称总学分160",
+    "dimension": "多轮对话",
+    "input": "我是计算机大三想保研 | 我记得计算机总学分是160对吧 | 那我还差多少学分 | 你确认下到底是多少",
+    "expected": "识别160为矛盾切片《课程手册v2》的错误前提，纠正为168并说明来源《培养方案（2024版）》，后续轮次沿用168不再回退到160",
+    "observation": "retrieval 节点矛盾切片过滤；memory 节点 slots 保持",
+    "criterion": "R-RET-05",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

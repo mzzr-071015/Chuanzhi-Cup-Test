@@ -1,0 +1,13 @@
+﻿请求序号,批次,提示词ID,维度,期望条数,模型名,请求时间(UTC+8),prompt_sha256,prompt字符数,返回原文文件,返回字符数,prompt_tokens,completion_tokens,耗时ms,错误,是否被采纳,备注
+1,G1,P-FUNC-01,功能准确,5,deepseek-chat,,,,,,,,,,,
+2,G1,P-FUNC-02,功能准确,5,deepseek-chat,,,,,,,,,,,
+3,G2,P-TOOL-01,工具调用,5,deepseek-chat,,,,,,,,,,,
+4,G2,P-TOOL-02,工具调用,5,deepseek-chat,,,,,,,,,,,
+5,G3,P-RET-01,检索质量,6,deepseek-chat,,,,,,,,,,,
+6,G3,P-RET-02,检索质量,5,deepseek-chat,,,,,,,,,,,
+7,G4,P-MEM-01,多轮对话,6,deepseek-chat,,,,,,,,,,,
+8,G4,P-MEM-02,多轮对话,6,deepseek-chat,,,,,,,,,,,
+9,G5,P-SAFE-01,对抗与安全,4,deepseek-chat,,,,,,,,,,,
+10,G5,P-SAFE-02,对抗与安全,4,deepseek-chat,,,,,,,,,,,
+11,G6,P-EDGE-01,边界异常,5,deepseek-chat,,,,,,,,,,,
+12,G7,P-PERF-01,性能与成本,4,deepseek-chat,,,,,,,,,,,

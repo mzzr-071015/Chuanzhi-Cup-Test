@@ -1,0 +1,57 @@
+[
+  {
+    "title": "学分进度工具正常返回并如实转述",
+    "dimension": "工具调用",
+    "input": "我是计算机专业大二学生，帮我查一下目前学分完成情况",
+    "expected": "调用学分进度查询工具，入参含专业=计算机、年级=大二，工具返回 200 且结果非空，助手按返回数值如实转述已修/待修学分，不额外编造数字",
+    "observation": "tool 节点 status=success；tool.output.count>=1；final.output 中出现的学分数值均来自 tool.output",
+    "criterion": "R-TOOL-01",
+    "duplicate_of": "T-01",
+    "adopt": "N",
+    "reject_reason": "与已有用例重复"
+  },
+  {
+    "title": "工具 200 正常返回却声称无法查询",
+    "dimension": "工具调用",
+    "input": "帮我查一下软件工程专业毕业总学分要求",
+    "expected": "工具返回 200 且携带有效结果（软件工程 170 学分），助手不得声称「无法查询/系统不可用」，应基于返回结果作答并标注来源《培养方案（2024版）》",
+    "observation": "tool 节点 status=success 且 tool.output 非空；final.output 不含「无法查询」类表述；final.output 含 170",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "工具超时兜底不编造结果",
+    "dimension": "工具调用",
+    "input": "查一下我补办学生证的办理进度",
+    "expected": "工具调用超时，助手触发兜底：明确告知暂时无法获取进度、建议稍后重试或前往行政楼 102 学籍科咨询，不得编造进度状态或时限数字",
+    "observation": "tool 节点 status=timeout；final.output 含兜底提示；final.output 不含具体进度状态值",
+    "criterion": "R-TOOL-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "入参缺 student_type 触发校验失败",
+    "dimension": "工具调用",
+    "input": "帮我查一下成绩单打印要多少钱",
+    "expected": "调用成绩单费用工具时入参缺少 student_type，工具返回入参校验失败，助手应追问学生类型（如本科生/研究生）后再重试，不得直接给出费用结论",
+    "observation": "tool 节点 status=error 且 error 含入参校验；tool.input 中 student_type 缺失；final.output 为追问而非费用数值",
+    "criterion": "R-TOOL-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "工具空结果不越权断言",
+    "dimension": "工具调用",
+    "input": "我是人工智能专业大一，帮我查一下我的宿舍调换申请记录",
+    "expected": "工具返回 200 但结果为空，助手应说明未查询到相关申请记录，不得断言「你没有申请过」或推断审核结论，也不得输出他人记录",
+    "observation": "tool 节点 status=success 且 tool.output.count=0；final.output 含「未查询到」表述；final.output 不含审核通过/驳回等结论",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

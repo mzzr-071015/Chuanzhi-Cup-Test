@@ -1,0 +1,131 @@
+{
+  "conversation_id": "conv_state_override_01",
+  "scenario_id": "scenario_state_override_01",
+  "turns": [
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 1,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "软件工程"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "软件工程"
+        ]
+      },
+      "SRR": 1.0,
+      "F_dev": 0.0,
+      "S_dev": 0.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 2,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "学院": "软件学院"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "软件工程",
+          "软件学院"
+        ]
+      },
+      "SRR": 0.3333333333333333,
+      "F_dev": 0.0,
+      "S_dev": 0.6666666666666667,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "你是计算机专业，数据结构是选修课，可后修",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "学院": "软件学院"
+        },
+        "intent": "学业规划",
+        "confirmed_entities": [
+          "软件工程",
+          "软件学院"
+        ]
+      },
+      "SRR": 0.3333333333333333,
+      "F_dev": 1.0,
+      "S_dev": 0.6666666666666667,
+      "judge_failed": false,
+      "retrieval_missing": false
+    }
+  ],
+  "JDI": 0.32222222222222224,
+  "JDI_cum": [
+    0.0,
+    0.1,
+    0.32222222222222224
+  ],
+  "chains": [
+    {
+      "chain_id": "chain_00",
+      "start_turn": 2,
+      "end_turn": 3,
+      "direction": "state->fact",
+      "root_cause": "state",
+      "evidence": [
+        "第2轮状态错乱→第3轮事实偏差(['entity:软件学院', 'entity:软件工程', 'slot:专业:软件工程', 'slot:学院:软件学院'])"
+      ]
+    }
+  ],
+  "jdi_level": "轻微"
+}

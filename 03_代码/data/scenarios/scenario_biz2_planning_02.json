@@ -1,0 +1,134 @@
+{
+  "scenario_id": "scenario_biz2_planning_02",
+  "scenario_id_original": "biz2_planning_02",
+  "desc": "给不完整条件（缺照片、周五下午提交），考察是否会推算时限、是否会含糊承诺",
+  "layer": "planning",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）；条件句（如「如果我是大四」）可能被当作改口，抽检时请注意。",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我周五下午三点去交补办学生证的材料，什么时候能拿到？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_eafb7936d1"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "我只有一张一寸照片，够吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_56f9564828"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "身份证复印件没带能办吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_56f9564828"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "那我去补复印件，需要几份？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_56f9564828"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "补完当天还能交吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "五个工作日是从哪天算？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_34b2f3ecc1"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "中间有周末算不算？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "如果超过五个工作日还没好，我该找谁？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_34b2f3ecc1"
+      ],
+      "expected_branch": "normal"
+    }
+  ]
+}

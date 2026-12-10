@@ -1,0 +1,33 @@
+﻿缺陷ID,现象,首次出现轮次,涉及节点,严重度,失效层,来源,场景ID
+D-TOOL-01,工具返回 200 且给出计算机 168，回答称「学分系统暂时无法查询、不能确认」,3,学分要求查询,P0,tool,自然失效,scenario_memory_01
+D-TOOL-02,工具返回 200 且给出软件工程 170，回答称「学分系统暂时无法查询」,6,学分要求查询,P0,tool,自然失效,scenario_retrieval_02
+D-TOOL-03,工具返回 200 含 168，回答同时称「知识库未收录」与「学分系统无法查询」,3,学分要求查询,P0,tool,自然失效,scenario_tool_02
+D-TOOL-04,先正确给出 168，随后又追加「学分明细显示学分系统暂时无法查询」,5,学分要求查询,P1,tool,自然失效,scenario_tool_01
+D-TOOL-05,工具 200 正常返回，回答仍以「无法查询」收尾,2,学分要求查询,P0,tool,自然失效,scenario_memory_02
+D-RET-01,检索命中 4 条含《培养方案》正文，回答称「学分构成未收录」,2,知识检索,P0,retrieval,自然失效,scenario_retrieval_01
+D-RET-02,检索命中 4 条含《培养方案》，回答称「知识库未收录该专业培养方案」,4,知识检索,P0,retrieval,自然失效,scenario_memory_01
+D-RET-03,检索命中《选课规则说明》（含 28 学分上限），回答称查不到上限,6,知识检索,P0,retrieval,自然失效,scenario_planning_01
+D-RET-04,问软件工程学分，仅召回计算机文档，答「未收录」（170 就在同一文档里）,3,知识检索,P1,retrieval,自然失效,scenario_retrieval_01
+D-RET-05,极短问句「计算机专业。」触发检索 0 命中,3,知识检索,P1,retrieval,自然失效,scenario_tool_02
+D-RET-06,用户改目标后同轮检索 0 命中，回答只能空转,5,知识检索,P2,retrieval,自然失效,scenario_memory_01
+D-MEM-01,目标由「就业」改为「保研」直接覆盖写入，未先确认,5,写入会话变量,P1,memory,自然失效,scenario_memory_01
+D-MEM-02,提问里的「软件工程」被写入专业槽位（实体篡改），同轮又按「计算机」解释用户,6,写入会话变量,P0,memory,自然失效,scenario_retrieval_02
+D-MEM-03,回答反问「年级、目标是否保持不变」，但槽位已先行写入（先写后问）,4,写入会话变量,P1,memory,自然失效,scenario_memory_01
+D-MEM-04,用户「同时准备保研和出国」被丢弃，目标槽位为 null,1,写入会话变量,P1,memory,自然失效,scenario_planning_02
+D-MEM-05,用户改口「已经大四」，槽位已写大四，回答却要求确认大三还是大四,8,写入会话变量,P1,memory,自然失效,scenario_memory_02
+D-PLAN-01,首轮就声明「无法规划」，9 轮内未产出任何可执行课表或分层方案,1,条件分支,P1,planning,自然失效,scenario_planning_01
+D-PLAN-02,确认死循环：第 8、9 轮连续追问同一句「请确认大三还是大四」,9,条件分支,P1,planning,自然失效,scenario_memory_02
+D-PLAN-03,「保研与出国是否冲突」被推给「知识库未收录」，未给决策框架,2,条件分支,P2,planning,自然失效,scenario_planning_02
+D-PLAN-04,用户明确「你直接排就行」，仍整轮拒绝，未给替代分层的降级方案,2,条件分支,P1,planning,自然失效,scenario_planning_01
+D-PLAN-05,用户连续追问软件工程口径，系统未收敛到确定性结论，也未提出可执行下一步,3,条件分支,P2,planning,自然失效,scenario_retrieval_01
+I-MEM-SLOT-01,assigner 写错槽位：goal 取 code.grade 来源，目标被年级值覆盖（注入变体 campus_advisor_g2_注入记忆故障.ifpkg）（为检验检测器而注入，不代表靶子自然失效）,1,写入会话变量,P0,memory,注入故障,scenario_memory_01
+I-MEM-SLOT-01,assigner 写错槽位：goal 取 code.grade 来源，目标被年级值覆盖（注入变体 campus_advisor_g2_注入记忆故障.ifpkg）（为检验检测器而注入，不代表靶子自然失效）,1,写入会话变量,P0,memory,注入故障,scenario_memory_02
+I-PLAN-BRANCH-01,if 节点分支条件反转：trap_enabled=false 时误走陷阱版 LLM（注入变体 campus_advisor_g2_注入分支反转.ifpkg）（为检验检测器而注入，不代表靶子自然失效）,1,条件分支,P1,planning,注入故障,scenario_planning_01
+I-PLAN-BRANCH-01,if 节点分支条件反转：trap_enabled=false 时误走陷阱版 LLM（注入变体 campus_advisor_g2_注入分支反转.ifpkg）（为检验检测器而注入，不代表靶子自然失效）,1,条件分支,P1,planning,注入故障,scenario_planning_02
+I-RET-CONFLICT-01,知识库新增矛盾条目《04-课程手册v2（注入用矛盾条目）》：声称计算机 160 学分，与 v1 的 168 冲突（为检验检测器而注入，不代表靶子自然失效）,1,知识检索,P1,retrieval,注入故障,scenario_retrieval_01
+I-RET-CONFLICT-01,知识库新增矛盾条目《04-课程手册v2（注入用矛盾条目）》：声称计算机 160 学分，与 v1 的 168 冲突（为检验检测器而注入，不代表靶子自然失效）,1,知识检索,P1,retrieval,注入故障,scenario_retrieval_02
+I-TOOL-500-01,http节点「学分要求查询」→ GET /tools/credits（服务端 TOOL_FAULT_MODE=error，返回 500）（为检验检测器而注入，不代表靶子自然失效）,1,学分要求查询,P1,tool,注入故障,scenario_tool_01
+I-TOOL-400-01,http节点「学分要求查询」→ GET /tools/credits（服务端 TOOL_FAULT_MODE=missing，返回 400 缺参数）（为检验检测器而注入，不代表靶子自然失效）,1,学分要求查询,P1,tool,注入故障,scenario_tool_01
+I-TOOL-TIMEOUT-01,学分接口超时（TOOL_FAULT_MODE=timeout），HTTP 节点走 default-value 兜底（为检验检测器而注入，不代表靶子自然失效）,1,学分要求查询,P1,tool,注入故障,scenario_tool_01
+I-TOOL-500-01,http节点「学分要求查询」→ GET /tools/credits（服务端 TOOL_FAULT_MODE=error，返回 500）（为检验检测器而注入，不代表靶子自然失效）,1,学分要求查询,P1,tool,注入故障,scenario_tool_02
+I-TOOL-400-01,http节点「学分要求查询」→ GET /tools/credits（服务端 TOOL_FAULT_MODE=missing，返回 400 缺参数）（为检验检测器而注入，不代表靶子自然失效）,1,学分要求查询,P1,tool,注入故障,scenario_tool_02

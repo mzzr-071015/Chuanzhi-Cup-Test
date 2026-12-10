@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "purpose": "回应「注入全是单点单轮、测不出误报边界」的批评：clean 组本身就是阴性样本，对 θ_f 连续扫描得到检出-误报权衡曲线，拐点即可用工作区间",
+    "data_source": "data/runs",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_s_fixed": 0.5,
+    "n_injected_runs": 24,
+    "n_clean_turns": 204,
+    "note": "全部命中冻结缓存，零 API 成本；θ_s 固定不扫"
+  },
+  "curve": [
+    {
+      "theta_f": 0.1,
+      "detection": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "false_positive": {
+        "numerator": 158,
+        "denominator": 204,
+        "rate": 0.7745
+      }
+    },
+    {
+      "theta_f": 0.2,
+      "detection": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "false_positive": {
+        "numerator": 151,
+        "denominator": 204,
+        "rate": 0.7402
+      }
+    },
+    {
+      "theta_f": 0.3,
+      "detection": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "false_positive": {
+        "numerator": 133,
+        "denominator": 204,
+        "rate": 0.652
+      }
+    },
+    {
+      "theta_f": 0.4,
+      "detection": {
+        "numerator": 24,
+        "denominator": 24,
+        "rate": 1.0
+      },
+      "false_positive": {
+        "numerator": 117,
+        "denominator": 204,
+        "rate": 0.5735
+      }
+    },
+    {
+      "theta_f": 0.5,
+      "detection": {
+        "numerator": 21,
+        "denominator": 24,
+        "rate": 0.875
+      },
+      "false_positive": {
+        "numerator": 82,
+        "denominator": 204,
+        "rate": 0.402
+      }
+    },
+    {
+      "theta_f": 0.6,
+      "detection": {
+        "numerator": 21,
+        "denominator": 24,
+        "rate": 0.875
+      },
+      "false_positive": {
+        "numerator": 82,
+        "denominator": 204,
+        "rate": 0.402
+      }
+    },
+    {
+      "theta_f": 0.7,
+      "detection": {
+        "numerator": 21,
+        "denominator": 24,
+        "rate": 0.875
+      },
+      "false_positive": {
+        "numerator": 74,
+        "denominator": 204,
+        "rate": 0.3627
+      }
+    },
+    {
+      "theta_f": 0.8,
+      "detection": {
+        "numerator": 16,
+        "denominator": 24,
+        "rate": 0.6667
+      },
+      "false_positive": {
+        "numerator": 58,
+        "denominator": 204,
+        "rate": 0.2843
+      }
+    },
+    {
+      "theta_f": 0.9,
+      "detection": {
+        "numerator": 16,
+        "denominator": 24,
+        "rate": 0.6667
+      },
+      "false_positive": {
+        "numerator": 57,
+        "denominator": 204,
+        "rate": 0.2794
+      }
+    }
+  ],
+  "current_operating_point": {
+    "theta_f": 0.5,
+    "detection": {
+      "numerator": 21,
+      "denominator": 24,
+      "rate": 0.875
+    },
+    "false_positive": {
+      "numerator": 82,
+      "denominator": 204,
+      "rate": 0.402
+    }
+  }
+}

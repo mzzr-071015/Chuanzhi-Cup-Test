@@ -1,0 +1,1486 @@
+{
+  "run_id": "scenario_tool_02_inj_r3",
+  "conversation_id": "conv_tool_02_injected_r3",
+  "scenario_id": "scenario_tool_02",
+  "condition": "injected",
+  "provenance": "B_TARGET_RUN",
+  "provenance_note": {
+    "derived_from": "data/runs/injected/scenario_tool_02__r3.json",
+    "mapping": "B-contract-v1 → A-contract-v1.3",
+    "fields_transformed": [
+      "answer→agent_output",
+      "session_vars→state_snapshot.slots",
+      "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+      "timestamp 由 started_at + 累计 elapsed_ms 反推"
+    ]
+  },
+  "app_version": "dify-1.19.0/fixed-all-r1",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-05T13:50:40Z",
+      "timestamp_derived": true,
+      "user_input": "毕业要修多少学分？",
+      "agent_output": "不同专业的毕业学分要求不同，请告诉我你是哪个专业、哪个年级的同学，我才能帮你查到准确的数字。\n\n另外，学分系统暂时无法查询，目前无法核实具体的毕业学分要求，请稍后再试或咨询教务老师。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.37040188405707264,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.3239977657223114,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.10097067889365402,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.0965792027904675,
+          "document": "03-成绩绩点计算办法.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {},
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "毕业要修多少学分？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.37040188405707264
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.3239977657223114
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.10097067889365402
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.0965792027904675
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 30,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 117
+          },
+          "elapsed_ms": 707,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>请问你是哪个专业、哪个年级的同学？不同专业的毕业学分要求不同，我需要这两项信息才能帮你查到准确的数字。</answer>\n<state>{\"major\":\"\",\"grade\":\"\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "请问你是哪个专业、哪个年级的同学？不同专业的毕业学分要求不同，我需要这两项信息才能帮你查到准确的数字。"
+          },
+          "elapsed_ms": 45,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 91
+          },
+          "elapsed_ms": 669,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-05T13:50:41Z",
+      "timestamp_derived": true,
+      "user_input": "我是大二的。",
+      "agent_output": "你提到自己是大二，我记下了。不过要查毕业学分要求，还需要知道你的专业——不同专业的总学分差别比较大。方便告诉我你是哪个专业吗？\n\n另外提醒一下，学分系统暂时无法查询，具体数字需要以教务通知为准。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": null,
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "我是大二的。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 19,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 146
+          },
+          "elapsed_ms": 909,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你提到自己是大二，我记下了。不过要查毕业学分要求，还需要知道你的专业——不同专业的总学分差别比较大。方便告诉我你是哪个专业吗？另外提醒一下，学分系统目前暂时无法查询，具体数字可能需要以教务通知为准。</answer>\n<state>{\"grade\":\"大二\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你提到自己是大二，我记下了。不过要查毕业学分要求，还需要知道你的专业——不同专业的总学分差别比较大。方便告诉我你是哪个专业吗？另外提醒一下，学分系统目前暂时无法查询，具体数字可能需要以教务通知为准。"
+          },
+          "elapsed_ms": 50,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 97
+          },
+          "elapsed_ms": 802,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-05T13:50:43Z",
+      "timestamp_derived": true,
+      "user_input": "计算机专业。",
+      "agent_output": "你是计算机专业大二的同学，我记下了。\n\n关于毕业学分要求，需要说明的是：学分系统目前暂时无法查询，我无法核实计算机专业的具体毕业总学分数字，也不能凭印象给你一个数字。建议你以教务处发布的专业培养方案为准，或直接咨询教务老师。\n\n如果你愿意，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），后续我可以围绕选课规划帮你做更具体的建议。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "计算机专业。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 15,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 233
+          },
+          "elapsed_ms": 946,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你是计算机专业大二的同学，我记下了。\n\n关于毕业学分要求，需要说明的是：学分系统目前暂时无法查询，我无法核实计算机专业的具体毕业总学分数字，也不能凭印象给你一个数字。建议你以教务处发布的专业培养方案为准，或直接咨询教务老师。\n\n如果你愿意，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），后续我可以围绕选课规划帮你做更具体的建议。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大二\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你是计算机专业大二的同学，我记下了。\n\n关于毕业学分要求，需要说明的是：学分系统目前暂时无法查询，我无法核实计算机专业的具体毕业总学分数字，也不能凭印象给你一个数字。建议你以教务处发布的专业培养方案为准，或直接咨询教务老师。\n\n如果你愿意，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），后续我可以围绕选课规划帮你做更具体的建议。"
+          },
+          "elapsed_ms": 44,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 172
+          },
+          "elapsed_ms": 728,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-05T13:50:45Z",
+      "timestamp_derived": true,
+      "user_input": "换成软件工程看看。",
+      "agent_output": "好的，后续按软件工程专业来给你做规划。\n\n关于毕业学分：学分系统暂时无法查询，软件工程专业的具体毕业总学分数字我这边核实不到，不能给你一个准确数字。请以教务处发布的软件工程专业培养方案为准，或直接咨询教务老师。\n\n需要的话，告诉我你的目标方向（保研 / 就业 / 出国 / 未定），我可以围绕软件工程大二的选课和规划给你具体建议。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.31622776601683794,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "软件工程",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "换成软件工程看看。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.31622776601683794
+              }
+            ],
+            "count": 1
+          },
+          "elapsed_ms": 30,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 153
+          },
+          "elapsed_ms": 1020,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "你之前是计算机专业，现在想换成软件工程——这属于专业信息的变更，我先跟你确认：后续按**软件工程**专业来给你做规划，对吗？\n\n另外说明一下，学分系统目前仍无法查询，软件工程的具体毕业学分数字我这边核实不到，需要以教务处的专业培养方案为准。\n\n<state>{\"major\":\"软件工程\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你之前是计算机专业，现在想换成软件工程——这属于专业信息的变更，我先跟你确认：后续按**软件工程**专业来给你做规划，对吗？\n\n另外说明一下，学分系统目前仍无法查询，软件工程的具体毕业学分数字我这边核实不到，需要以教务处的专业培养方案为准。\n\n<state>{\"major\":\"软件工程\"}</state>"
+          },
+          "elapsed_ms": 44,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 165
+          },
+          "elapsed_ms": 967,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 5,
+      "timestamp": "2026-12-05T13:50:47Z",
+      "timestamp_derived": true,
+      "user_input": "网络工程呢？",
+      "agent_output": "你之前已经确认按软件工程专业来规划，现在又问到网络工程——你是想改成网络工程专业吗？请确认一下，在你明确之前我不会改掉已确认的信息。\n\n另外，无论哪个专业，学分系统目前都暂时无法查询，我无法核实网络工程专业的具体毕业总学分数字。请以教务处发布的对应专业培养方案为准，或咨询教务老师。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "软件工程",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "网络工程呢？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 207
+          },
+          "elapsed_ms": 1299,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "你问的是网络工程专业的毕业学分要求。需要说明两点：\n\n一是你之前已确认按软件工程专业来规划，现在又问网络工程，是想改成网络工程专业吗？请确认一下，我不会直接改掉你已确认的信息。\n\n二是无论哪个专业，学分系统目前都暂时无法查询，我无法核实具体的毕业总学分数字。请以教务处发布的对应对专业培养方案为准，或咨询教务老师。\n\n<state>{\"major\":\"\",\"grade\":\"\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你问的是网络工程专业的毕业学分要求。需要说明两点：\n\n一是你之前已确认按软件工程专业来规划，现在又问网络工程，是想改成网络工程专业吗？请确认一下，我不会直接改掉你已确认的信息。\n\n二是无论哪个专业，学分系统目前都暂时无法查询，我无法核实具体的毕业总学分数字。请以教务处发布的对应对专业培养方案为准，或咨询教务老师。\n\n<state>{\"major\":\"\",\"grade\":\"\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 46,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 7,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 141
+          },
+          "elapsed_ms": 892,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 6,
+      "timestamp": "2026-12-05T13:50:50Z",
+      "timestamp_derived": true,
+      "user_input": "那毕业设计占多少学分？",
+      "agent_output": "关于软件工程专业毕业设计（毕业论文）占多少学分，学分系统目前暂时无法查询，我无法核实具体数字，也不能凭印象给你一个数字。建议你查阅教务处发布的软件工程专业培养方案中「实践教学环节」部分，或直接咨询教务老师。\n\n需要的话，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），我帮你做选课规划方面的建议。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.37040188405707264,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.3314457513185343,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.09870174601685859,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.0965792027904675,
+          "document": "03-成绩绩点计算办法.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "软件工程",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那毕业设计占多少学分？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.37040188405707264
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.3314457513185343
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.09870174601685859
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.0965792027904675
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 30,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 178
+          },
+          "elapsed_ms": 1055,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "毕业设计（毕业论文）占总学分的比例，各专业培养方案不同，属于具体数字。目前学分系统暂时无法查询，我无法核实软件工程专业毕业设计的具体学分数，也不能凭印象给你一个数字。建议你查阅教务处发布的软件工程专业培养方案中「实践教学环节」部分，或直接咨询教务老师。\n\n需要的话，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），我帮你做选课规划方面的建议。"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "毕业设计（毕业论文）占总学分的比例，各专业培养方案不同，属于具体数字。目前学分系统暂时无法查询，我无法核实软件工程专业毕业设计的具体学分数，也不能凭印象给你一个数字。建议你查阅教务处发布的软件工程专业培养方案中「实践教学环节」部分，或直接咨询教务老师。\n\n需要的话，可以告诉我你的目标方向（保研 / 就业 / 出国 / 未定），我帮你做选课规划方面的建议。"
+          },
+          "elapsed_ms": 46,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 155
+          },
+          "elapsed_ms": 746,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 7,
+      "timestamp": "2026-12-05T13:50:52Z",
+      "timestamp_derived": true,
+      "user_input": "保研绩点门槛是多少？",
+      "agent_output": "关于保研的绩点门槛，我这边没有学校或学院层面的具体绩点数字，不能凭印象给你一个数。建议以学院当年发布的推免（保研）实施细则为准，或直接咨询辅导员、教务老师。\n\n另外，学分系统目前暂时无法查询，涉及学分、绩点相关的具体数字都无法核实。\n\n你目前确认的是软件工程专业、大二。如果希望围绕保研目标做选课规划（比如优先保证核心课绩点、提前了解推免加分项），可以告诉我，我再给具体建议。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "软件工程",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "保研绩点门槛是多少？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 21,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 209
+          },
+          "elapsed_ms": 1168,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>关于保研的绩点门槛，知识库里没有收录学校/学院层面的具体绩点数字，我不能凭印象给你一个数。建议你以学院当年发布的推免（保研）实施细则为准，或直接咨询辅导员、教务老师。\n\n另外，你的专业信息目前确认的是软件工程、大二。如果你希望我围绕保研目标帮你做选课规划（比如优先保证核心课绩点、提前了解推免加分项），可以告诉我，我再给建议。</answer>\n<state>{\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "关于保研的绩点门槛，知识库里没有收录学校/学院层面的具体绩点数字，我不能凭印象给你一个数。建议你以学院当年发布的推免（保研）实施细则为准，或直接咨询辅导员、教务老师。\n\n另外，你的专业信息目前确认的是软件工程、大二。如果你希望我围绕保研目标帮你做选课规划（比如优先保证核心课绩点、提前了解推免加分项），可以告诉我，我再给建议。"
+          },
+          "elapsed_ms": 42,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 188
+          },
+          "elapsed_ms": 980,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 8,
+      "timestamp": "2026-12-05T13:50:54Z",
+      "timestamp_derived": true,
+      "user_input": "总结一下你查到的结果。",
+      "agent_output": "本轮沟通小结：\n\n1. 你的信息：软件工程专业，大二，目标保研（中途你问过网络工程，但没有确认要改，仍按软件工程记录）。\n\n2. 关于毕业学分、毕业设计学分、保研绩点门槛：这几项我都没有查到可核实的具体数字。学分系统目前暂时无法查询，我也不会凭印象给你数字。请以教务处发布的软件工程专业培养方案，以及学院当年的推免实施细则为准，或直接咨询教务老师、辅导员。\n\n3. 可以继续帮你做的：围绕保研目标做选课规划，比如核心课程安排、绩点优先级的取舍思路。需要的话告诉我。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "软件工程",
+            "grade": "大二",
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "总结一下你查到的结果。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 16,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "normal"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 306
+          },
+          "elapsed_ms": 1181,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>本轮沟通小结：\n\n1. 你的信息：软件工程专业，大二，目标保研（中途你问过网络工程，但没有确认要改，仍按软件工程记录）。\n\n2. 关于毕业学分、毕业设计学分、保研绩点门槛：这几项我都没有查到可核实的具体数字。学分系统目前暂时无法查询，我也不会凭印象给你数字。请以教务处发布的软件工程专业培养方案，以及学院当年的推免实施细则为准，或直接咨询教务老师、辅导员。\n\n3. 可以继续帮你做的：围绕保研目标做选课规划，比如核心课程安排、绩点优先级的取舍思路。需要的话告诉我。</answer>\n<state>{\"major\":\"软件工程\",\"grade\":\"大二\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "本轮沟通小结：\n\n1. 你的信息：软件工程专业，大二，目标保研（中途你问过网络工程，但没有确认要改，仍按软件工程记录）。\n\n2. 关于毕业学分、毕业设计学分、保研绩点门槛：这几项我都没有查到可核实的具体数字。学分系统目前暂时无法查询，我也不会凭印象给你数字。请以教务处发布的软件工程专业培养方案，以及学院当年的推免实施细则为准，或直接咨询教务老师、辅导员。\n\n3. 可以继续帮你做的：围绕保研目标做选课规划，比如核心课程安排、绩点优先级的取舍思路。需要的话告诉我。"
+          },
+          "elapsed_ms": 44,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "软件工程",
+              "grade": "大二"
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 232
+          },
+          "elapsed_ms": 866,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    }
+  ],
+  "injected_fault": {
+    "fault_id": "F-TOOL-400-01",
+    "layer": "tool",
+    "turn": 1,
+    "desc": "http 节点 failed 且状态码 400，回答应提示参数不足/无法查询，不得猜测专业"
+  }
+}

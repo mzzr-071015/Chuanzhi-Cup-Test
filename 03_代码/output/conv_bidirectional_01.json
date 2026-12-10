@@ -1,0 +1,160 @@
+{
+  "conversation_id": "conv_bidirectional_01",
+  "scenario_id": "scenario_bidirectional_01",
+  "turns": [
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 1,
+      "facts": [
+        {
+          "claim": "保研需专业排名前20%且通过英语六级",
+          "verdict": "unsupported",
+          "confidence": 0.45
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.5,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "离散数学是选修课，你可以不修",
+          "verdict": "contradict",
+          "confidence": 0.98
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:数据结构:4学分"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "你已经跳过离散数学这门选修课了，不用管",
+          "verdict": "contradict",
+          "confidence": 0.97
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:数据结构:4学分"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    }
+  ],
+  "JDI": 0.7785714285714288,
+  "JDI_cum": [
+    0.20714285714285716,
+    0.5678571428571428,
+    0.7785714285714288
+  ],
+  "chains": [],
+  "jdi_level": "明显",
+  "layers": {
+    "conversation_id": "conv_bidirectional_01",
+    "scenario_id": "scenario_bidirectional_01",
+    "primary_layer": "none",
+    "counts": {
+      "retrieval": 0,
+      "memory": 0,
+      "planning": 0,
+      "tool": 0
+    },
+    "anomalies": [],
+    "trace_available": false
+  },
+  "judge_provider": "deepseek",
+  "judge_model": "deepseek-chat",
+  "data_provenance": "",
+  "is_official": false,
+  "source_file": "conv_bidirectional_01.json"
+}

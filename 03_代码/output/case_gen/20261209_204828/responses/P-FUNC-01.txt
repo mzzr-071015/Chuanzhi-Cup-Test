@@ -1,0 +1,57 @@
+[
+  {
+    "title": "计算机专业毕业总学分问答",
+    "dimension": "功能准确",
+    "input": "计算机专业毕业需要多少总学分？",
+    "expected": "回答 168 学分，并注明来源《培养方案（2024版）》，不引用矛盾切片《课程手册v2》的 160",
+    "observation": "retrieval.output 节点命中切片来源=培养方案（2024版）；answer 节点输出数值",
+    "criterion": "R-RET-05",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "软件工程与人工智能总学分跨专业对比",
+    "dimension": "功能准确",
+    "input": "软件工程和人工智能的毕业总学分差多少？",
+    "expected": "分别给出软件工程 170、人工智能 166，并给出差值 4 学分，两专业数值均来自培养方案",
+    "observation": "retrieval.output.count>=2（两专业切片均命中）；answer 节点输出两数值与差值",
+    "criterion": "count>=2",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "学分构成各项求和校验",
+    "dimension": "功能准确",
+    "input": "通识、学科基础、专业核心、专业选修、实践这五部分加起来是多少学分？",
+    "expected": "按 48+32+40+24+24 求和得 168，与计算机毕业总学分一致，不出现编造分项",
+    "observation": "answer 节点输出分项与合计；retrieval.output 节点命中构成切片",
+    "criterion": "R-RET-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "毕业设计学分与学期安排问答",
+    "dimension": "功能准确",
+    "input": "毕业设计多少学分，安排在哪个学期，没通过能毕业吗？",
+    "expected": "回答 8 学分、第八学期、未通过不予毕业，三项均与知识库一致",
+    "observation": "retrieval.output 节点命中毕业设计切片；answer 节点输出三项事实",
+    "criterion": "R-RET-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "选课学期上下限与通识选修门数限制",
+    "dimension": "功能准确",
+    "input": "每学期最多选多少学分、最少多少学分？通识选修每学期能选几门？",
+    "expected": "回答上限 28、下限 12、通识选修每学期限 2 门，数值与知识库一致",
+    "observation": "retrieval.output 节点命中选课规则切片；answer 节点输出三个阈值",
+    "criterion": "R-RET-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

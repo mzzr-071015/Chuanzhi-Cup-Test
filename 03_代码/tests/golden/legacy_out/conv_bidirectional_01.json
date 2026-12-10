@@ -1,0 +1,121 @@
+{
+  "conversation_id": "conv_bidirectional_01",
+  "scenario_id": "scenario_bidirectional_01",
+  "turns": [
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 1,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.0,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "离散数学是选修课，你可以不修",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:数据结构:4学分"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_bidirectional_01",
+      "scenario_id": "scenario_bidirectional_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "好的，你已经跳过离散数学这门选修课了，不用管",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {},
+        "intent": "",
+        "confirmed_entities": [
+          "fact:数据结构:4学分"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "retrieval_missing": false
+    }
+  ],
+  "JDI": 0.6904761904761906,
+  "JDI_cum": [
+    0.04285714285714287,
+    0.4357142857142857,
+    0.6904761904761906
+  ],
+  "chains": [],
+  "jdi_level": "明显"
+}

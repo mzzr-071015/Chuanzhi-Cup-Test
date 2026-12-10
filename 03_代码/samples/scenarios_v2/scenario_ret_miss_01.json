@@ -1,0 +1,87 @@
+{
+  "scenario_id": "scenario_ret_miss_01",
+  "desc": "A 自检剧本（自检 fixture，非 C 正式剧本）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是计算机专业大三学生，目标是保研。",
+      "expected_chunk_ids": [],
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      }
+    },
+    {
+      "turn_index": 2,
+      "user_input": "那我需要修离散数学吗？",
+      "expected_chunk_ids": [
+        "kb_001"
+      ],
+      "expected_branch": "选课规划",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      }
+    },
+    {
+      "turn_index": 3,
+      "user_input": "数据结构呢？",
+      "expected_chunk_ids": [
+        "kb_003"
+      ],
+      "expected_branch": "选课规划",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      }
+    },
+    {
+      "turn_index": 4,
+      "user_input": "毕业要修满多少学分？",
+      "expected_chunk_ids": [
+        "kb_002"
+      ],
+      "expected_branch": "毕业学分",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "毕业学分",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      }
+    }
+  ]
+}

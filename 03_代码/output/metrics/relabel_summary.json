@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "method": "rubric 证据化初评（脚本辅助，逐轮附依据）；不调用 judge，不看 B 的标签/不看 gt/pred",
+    "independent_total": {
+      "a_half_runs": 25,
+      "a_half_turns": 212,
+      "b_half_turns": 221,
+      "runs": 51
+    }
+  },
+  "a5_independent": {
+    "n_conversations": 51,
+    "jdi_spearman": {
+      "spearman": -0.1859,
+      "ci95": [
+        -0.4187,
+        0.0544
+      ]
+    },
+    "baseline_spearman": {
+      "spearman": -0.9866,
+      "ci95": [
+        -0.9953,
+        -0.9668
+      ]
+    },
+    "winner_by_abs_rho": "出错轮数占比",
+    "note": "人工分 = 0.5×事实均分（对/无事实=1、错=0）+ 0.5×状态均分（保持=1、错乱=0）；基线与人工分共享同一批判定，构念重叠照实披露。"
+  },
+  "kappa_relabel60": {
+    "n_total": 60,
+    "n_judged": 52,
+    "agree": 34,
+    "po": 0.6538,
+    "kappa": 0.2687,
+    "fact": {
+      "n": 30,
+      "agree": 23,
+      "kappa": 0.4615
+    },
+    "state_judged": {
+      "n": 22,
+      "agree": 11,
+      "kappa": 0.062
+    }
+  },
+  "state_blind30": {
+    "n": 30,
+    "judged": 22,
+    "unknown": 8,
+    "agree_with_B_text_on_judged": 18,
+    "agree_with_A_original_on_judged": 11,
+    "note": "B 文本重标：保持 17 / 错乱 8 / 不可判 5；一致率只在双方都可判的子集上算。"
+  }
+}

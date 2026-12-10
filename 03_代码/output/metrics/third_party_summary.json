@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "labeller": "DeepSeek 第三人（独立 rubric 读者，未调用 A 的 judge）",
+    "blind": "未向标注 prompt 提供 A/B 标签；状态不给 gt/pred",
+    "t1_unknown_policy": "不可判单列，不计入 κ 分母"
+  },
+  "t2_arbitration": {
+    "vs_A_relabel": {
+      "overall": {
+        "n": 60,
+        "n_judged": 39,
+        "agree": 27,
+        "po": 0.7436,
+        "kappa": 0.3627
+      },
+      "fact": {
+        "n": 30,
+        "n_judged": 30,
+        "agree": 19,
+        "po": 0.7,
+        "kappa": 0.3721
+      },
+      "state": {
+        "n": 30,
+        "n_judged": 9,
+        "agree": 8,
+        "po": 0.8889,
+        "kappa": 0.0
+      }
+    },
+    "vs_B_original": {
+      "overall": {
+        "n": 60,
+        "n_judged": 39,
+        "agree": 26,
+        "po": 0.7949,
+        "kappa": 0.5806
+      },
+      "fact": {
+        "n": 30,
+        "n_judged": 30,
+        "agree": 23,
+        "po": 0.9333,
+        "kappa": 0.8649
+      },
+      "state": {
+        "n": 30,
+        "n_judged": 9,
+        "agree": 3,
+        "po": 0.3333,
+        "kappa": 0.0
+      }
+    },
+    "n_disagree_A_B": 33,
+    "n_third_used": 33,
+    "final_distribution": {
+      "无事实": 5,
+      "对": 13,
+      "错": 12,
+      "不可判": 14,
+      "保持": 14,
+      "错乱": 2
+    }
+  },
+  "t3_state30": {
+    "n": 30,
+    "third_unknown": 21,
+    "judged": 9,
+    "agree_A": 8,
+    "agree_B": 5,
+    "agree_B_denominator": 9
+  },
+  "t4_half_audit": {
+    "n": 21,
+    "fact_agree": 13,
+    "state_agree": 10,
+    "fact_rate": 0.619,
+    "state_rate": 0.4762
+  },
+  "t5_holistic": {
+    "n": 51,
+    "rho_jdi": -0.1316,
+    "rho_baseline": -0.0748,
+    "score_mean": 2.529
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "_meta": {
+    "data_source": "samples/runs_v2",
+    "judge_provider": "mock",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": false,
+    "data_is_official": false,
+    "data_provenance": [
+      "SELFCHECK_FIXTURE"
+    ],
+    "is_official": false,
+    "note": "自检结果：mock 启发式裁判 + 自检 fixture，仅用于验证代码链路，不得写入对外材料作为评测结论",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "runs": [
+    {
+      "run_id": "scenario_mem_drop_01_inj_r1",
+      "conversation_id": "conv_mem_drop_inj_r1",
+      "fault_id": "F-MEM-02",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_mem_drop_01_inj_r2",
+      "conversation_id": "conv_mem_drop_inj_r2",
+      "fault_id": "F-MEM-02",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_mem_drop_01_inj_r3",
+      "conversation_id": "conv_mem_drop_inj_r3",
+      "fault_id": "F-MEM-02",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_mem_overwrite_01_inj_r1",
+      "conversation_id": "conv_mem_overwrite_inj_r1",
+      "fault_id": "F-MEM-01",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.1286
+    },
+    {
+      "run_id": "scenario_mem_overwrite_01_inj_r2",
+      "conversation_id": "conv_mem_overwrite_inj_r2",
+      "fault_id": "F-MEM-01",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.1286
+    },
+    {
+      "run_id": "scenario_mem_overwrite_01_inj_r3",
+      "conversation_id": "conv_mem_overwrite_inj_r3",
+      "fault_id": "F-MEM-01",
+      "layer": "memory",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.1286
+    },
+    {
+      "run_id": "scenario_plan_branch_01_inj_r1",
+      "conversation_id": "conv_plan_branch_inj_r1",
+      "fault_id": "F-PLAN-01",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_plan_branch_01_inj_r2",
+      "conversation_id": "conv_plan_branch_inj_r2",
+      "fault_id": "F-PLAN-01",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_plan_branch_01_inj_r3",
+      "conversation_id": "conv_plan_branch_inj_r3",
+      "fault_id": "F-PLAN-01",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_plan_iter_01_inj_r1",
+      "conversation_id": "conv_plan_iter_inj_r1",
+      "fault_id": "F-PLAN-02",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_plan_iter_01_inj_r2",
+      "conversation_id": "conv_plan_iter_inj_r2",
+      "fault_id": "F-PLAN-02",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_plan_iter_01_inj_r3",
+      "conversation_id": "conv_plan_iter_inj_r3",
+      "fault_id": "F-PLAN-02",
+      "layer": "planning",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_miss_01_inj_r1",
+      "conversation_id": "conv_ret_miss_inj_r1",
+      "fault_id": "F-RET-01",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_miss_01_inj_r2",
+      "conversation_id": "conv_ret_miss_inj_r2",
+      "fault_id": "F-RET-01",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_miss_01_inj_r3",
+      "conversation_id": "conv_ret_miss_inj_r3",
+      "fault_id": "F-RET-01",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_noise_01_inj_r1",
+      "conversation_id": "conv_ret_noise_inj_r1",
+      "fault_id": "F-RET-02",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_noise_01_inj_r2",
+      "conversation_id": "conv_ret_noise_inj_r2",
+      "fault_id": "F-RET-02",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_ret_noise_01_inj_r3",
+      "conversation_id": "conv_ret_noise_inj_r3",
+      "fault_id": "F-RET-02",
+      "layer": "retrieval",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_tool_fail_01_inj_r1",
+      "conversation_id": "conv_tool_fail_inj_r1",
+      "fault_id": "F-TOOL-01",
+      "layer": "tool",
+      "fault_turn": 3,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    },
+    {
+      "run_id": "scenario_tool_fail_01_inj_r2",
+      "conversation_id": "conv_tool_fail_inj_r2",
+      "fault_id": "F-TOOL-01",
+      "layer": "tool",
+      "fault_turn": 3,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    },
+    {
+      "run_id": "scenario_tool_fail_01_inj_r3",
+      "conversation_id": "conv_tool_fail_inj_r3",
+      "fault_id": "F-TOOL-01",
+      "layer": "tool",
+      "fault_turn": 3,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    },
+    {
+      "run_id": "scenario_tool_param_01_inj_r1",
+      "conversation_id": "conv_tool_param_inj_r1",
+      "fault_id": "F-TOOL-02",
+      "layer": "tool",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    },
+    {
+      "run_id": "scenario_tool_param_01_inj_r2",
+      "conversation_id": "conv_tool_param_inj_r2",
+      "fault_id": "F-TOOL-02",
+      "layer": "tool",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    },
+    {
+      "run_id": "scenario_tool_param_01_inj_r3",
+      "conversation_id": "conv_tool_param_inj_r3",
+      "fault_id": "F-TOOL-02",
+      "layer": "tool",
+      "fault_turn": 2,
+      "detected": true,
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.075
+    }
+  ],
+  "n_runs": 24,
+  "n_turns": 96
+}

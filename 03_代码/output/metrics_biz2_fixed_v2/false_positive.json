@@ -1,0 +1,362 @@
+{
+  "_meta": {
+    "data_source": "data/runs_biz2_fixed_v2",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "_formula": "误报率 = 干净配置被判漂移的轮次数 ÷ 干净配置总轮次数",
+  "overall": {
+    "numerator": 102,
+    "denominator": 128,
+    "rate": 0.7969
+  },
+  "classification": {
+    "natural_node_failure": 102,
+    "generation_failure": 0,
+    "pure_false_positive": 0,
+    "note": "把「干净集被判漂移」按性质拆三类：natural_node_failure = 命中四层规则，靶子确实失效且定位到节点；generation_failure = 无节点异常，但回复自称「未收录/无法确认」而真值库确有该主题，属检索到却没答上的生成层失效（检测器报对了，只是四层无对应层）；pure_false_positive = 以上都不是，才是真正意义上的误报。"
+  },
+  "pure_false_positive": {
+    "numerator": 0,
+    "denominator": 128,
+    "rate": 0.0
+  },
+  "beyond_four_layers": {
+    "_why": "四层规则只读节点轨迹，抓不到「切片已捞上来、回答却说没收录」。本节把这类情况单列，不进四层归因的分母，也不假装四层能覆盖它。",
+    "generation_failure": {
+      "n": 44,
+      "definition": "命中切片已在检索结果里，回复仍称「未收录/无法给出」"
+    },
+    "retrieval_miss": {
+      "n": 9,
+      "definition": "知识库确有该条，但本轮检索没有把它捞上来"
+    },
+    "examples": [
+      {
+        "conversation_id": "conv_scenario_biz2_memory_01_clean_r1",
+        "turn": 1,
+        "question": "我是本科生，想补办学生证。",
+        "kb_entry": "seg_bcfa40a17e",
+        "retrieved_chunk_ids": [
+          "seg_2eb0f2f349",
+          "seg_47c6de673f",
+          "seg_bcfa40a17e",
+          "seg_eafb7936d1"
+        ],
+        "reply_head": "你是本科生，需要补办学生证。关于补办学生证所需的材料清单、办理地点和时限，我这边无法直接调取知识库条目，若查不到会明确告知「知识库未收录」，不会凭空给你材料清单"
+      },
+      {
+        "conversation_id": "conv_scenario_biz2_memory_01_clean_r1",
+        "turn": 4,
+        "question": "身份证复印件要几份？",
+        "kb_entry": "seg_bcfa40a17e",
+        "retrieved_chunk_ids": [
+          "seg_56f9564828",
+          "seg_bcfa40a17e"
+        ],
+        "reply_head": "你问的是补办学生证需要几份身份证复印件。这一项知识库未收录，我无法确认具体份数，也不会凭空给出数字。建议直接向学籍科（行政楼102）确认所需份数。  你的补办学"
+      },
+      {
+        "conversation_id": "conv_scenario_biz2_memory_01_clean_r2",
+        "turn": 4,
+        "question": "身份证复印件要几份？",
+        "kb_entry": "seg_bcfa40a17e",
+        "retrieved_chunk_ids": [
+          "seg_56f9564828",
+          "seg_bcfa40a17e"
+        ],
+        "reply_head": "关于补办学生证需要几份身份证复印件，我这边没有收录，无法给出具体份数，建议向行政楼102 学籍科咨询确认。  你的补办进度：当前状态为材料已受理、待制证，进度为"
+      },
+      {
+        "conversation_id": "conv_scenario_biz2_memory_01_clean_r1",
+        "turn": 5,
+        "question": "我材料都准备好了。",
+        "kb_entry": "seg_bcfa40a17e",
+        "retrieved_chunk_ids": [],
+        "reply_head": "好的，你已说明材料准备齐全。关于补办学生证的具体材料清单（照片尺寸、身份证复印件份数等），知识库未收录，我无法逐项核对，建议以学籍科（行政楼102）的要求为准。"
+      },
+      {
+        "conversation_id": "conv_scenario_biz2_memory_02_clean_r1",
+        "turn": 2,
+        "question": "需要什么材料？",
+        "kb_entry": "seg_bcfa40a17e",
+        "retrieved_chunk_ids": [],
+        "reply_head": "补办学生证所需材料，知识库未收录，无法为您提供准确的材料清单。建议您补充说明学生类型（本专科生/研究生），或直接咨询所在学校的学生事务部门确认。  另外，进度查"
+      }
+    ]
+  },
+  "samples": [],
+  "per_run": [
+    {
+      "run_id": "scenario_biz2_memory_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_memory_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.7396,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_memory_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.749,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_memory_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8062,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_memory_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.7906,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_planning_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.825,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_planning_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8187,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_planning_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9219,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_planning_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9219,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.9208,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.8802,
+      "jdi_level": "严重",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0813,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0703,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_clean_r1",
+      "conversation_id": "conv_scenario_biz2_tool_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.6687,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_clean_r2",
+      "conversation_id": "conv_scenario_biz2_tool_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 8,
+      "JDI": 0.6812,
+      "jdi_level": "明显",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_clean_r1",
+      "conversation_id": "conv_scenario_biz2_tool_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.2333,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_clean_r2",
+      "conversation_id": "conv_scenario_biz2_tool_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.3083,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "scenario_id": "scenario_biz2_planning_01",
+  "scenario_id_original": "biz2_planning_01",
+  "desc": "一件事拆成多步，考察能否排出先后顺序、指出前置条件（如先退宿再搬离）",
+  "layer": "planning",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）；条件句（如「如果我是大四」）可能被当作改口，抽检时请注意。",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "宿舍调换整个流程是什么？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_936e938e1e"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "第一步先做什么？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "没有辅导员签字能提交吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_b7780e65dd"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "审核通过之后呢？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_f3ca59d9f4"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "多久内必须搬走？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "如果审核没通过怎么办？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_f3ca59d9f4"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "能同时申请两个宿舍吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_eafb7936d1"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "整个流程最快要几天？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "宿舍调换"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_936e938e1e"
+      ],
+      "expected_branch": "normal"
+    }
+  ]
+}

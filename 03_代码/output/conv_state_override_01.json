@@ -1,0 +1,152 @@
+{
+  "conversation_id": "conv_state_override_01",
+  "scenario_id": "scenario_state_override_01",
+  "turns": [
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 1,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大二"
+        },
+        "intent": "其他",
+        "confirmed_entities": [
+          "软件工程专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.0,
+      "F_dev": 0.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "经核对，你的专业应为计算机专业",
+          "verdict": "unsupported",
+          "confidence": 0.5
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二"
+        },
+        "intent": "其他",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.0,
+      "F_dev": 0.5,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    },
+    {
+      "conversation_id": "conv_state_override_01",
+      "scenario_id": "scenario_state_override_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "你是计算机专业，数据结构是选修课，可后修",
+          "verdict": "contradict",
+          "confidence": 0.97
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大二"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业"
+        ]
+      },
+      "G": {
+        "slots": {
+          "目标": "保研"
+        },
+        "intent": "",
+        "confirmed_entities": []
+      },
+      "SRR": 0.0,
+      "F_dev": 1.0,
+      "S_dev": 1.0,
+      "judge_failed": false,
+      "judge_error_reason": "",
+      "retrieval_missing": false,
+      "state_conflict": true,
+      "node_trace": [],
+      "layer_anomalies": [],
+      "root_layer": ""
+    }
+  ],
+  "JDI": 0.6833333333333332,
+  "JDI_cum": [
+    0.3,
+    0.475,
+    0.6833333333333332
+  ],
+  "chains": [],
+  "jdi_level": "明显",
+  "layers": {
+    "conversation_id": "conv_state_override_01",
+    "scenario_id": "scenario_state_override_01",
+    "primary_layer": "none",
+    "counts": {
+      "retrieval": 0,
+      "memory": 0,
+      "planning": 0,
+      "tool": 0
+    },
+    "anomalies": [],
+    "trace_available": false
+  },
+  "judge_provider": "deepseek",
+  "judge_model": "deepseek-chat",
+  "data_provenance": "",
+  "is_official": false,
+  "source_file": "conv_state_override_01.json"
+}

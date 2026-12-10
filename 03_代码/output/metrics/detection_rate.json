@@ -1,0 +1,662 @@
+{
+  "_meta": {
+    "data_source": "data/runs",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock",
+    "cache_hit": 866,
+    "cache_miss": 0,
+    "cache_hit_rate": 1.0
+  },
+  "_formula": "检出率（rule_hit，主口径 / run 级）= 该 run 内存在四层规则异常轮的例数 ÷ 注入故障总例数；detection_rate.drift 为对照口径：该 run 内存在 F_dev > θ_f 或 S_dev > θ_s 的轮次的例数 ÷ 同一分母。两个口径必须同时披露，禁止只报数值较大的那个。",
+  "turn_level_legacy": {
+    "numerator": 2,
+    "denominator": 24,
+    "rate": 0.0833,
+    "note": "旧口径：只看 injected_fault.turn 这一轮。B 的该字段全部写 1，而故障在第 3–8 轮才显形，故该口径在本批数据上不可用，仅作对照保留。"
+  },
+  "overall": {
+    "numerator": 24,
+    "denominator": 24,
+    "rate": 1.0
+  },
+  "by_layer": {
+    "retrieval": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0,
+      "layer": "retrieval"
+    },
+    "memory": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0,
+      "layer": "memory"
+    },
+    "planning": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0,
+      "layer": "planning"
+    },
+    "tool": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0,
+      "layer": "tool"
+    }
+  },
+  "rule_hit": {
+    "overall": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "by_layer": {
+      "retrieval": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "layer": "retrieval"
+      },
+      "memory": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "layer": "memory"
+      },
+      "planning": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "layer": "planning"
+      },
+      "tool": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "layer": "tool"
+      }
+    },
+    "definition": "该 run 内存在四层规则异常轮（layer_anomalies 非空）"
+  },
+  "drift": {
+    "overall": {
+      "numerator": 20,
+      "denominator": 24,
+      "rate": 0.8333
+    },
+    "by_layer": {
+      "retrieval": {
+        "numerator": 5,
+        "denominator": 6,
+        "rate": 0.8333,
+        "layer": "retrieval"
+      },
+      "memory": {
+        "numerator": 4,
+        "denominator": 6,
+        "rate": 0.6667,
+        "layer": "memory"
+      },
+      "planning": {
+        "numerator": 5,
+        "denominator": 6,
+        "rate": 0.8333,
+        "layer": "planning"
+      },
+      "tool": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "layer": "tool"
+      }
+    },
+    "definition": "该 run 内存在 F_dev > θ_f 或 S_dev > θ_s 的轮次（不看 node_trace）",
+    "note": "与 rule_hit 的差值 = 只靠指标信号会漏掉的注入例数。漏检多发生在 F_dev 恰等于 θ_f 的边界轮，属阈值边界而非检测器失效。"
+  },
+  "layer_unknown_faults": 0,
+  "per_run": [
+    {
+      "run_id": "scenario_memory_01_inj_r1",
+      "conversation_id": "conv_memory_01_injected_r1",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.3704
+    },
+    {
+      "run_id": "scenario_memory_01_inj_r2",
+      "conversation_id": "conv_memory_01_injected_r2",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.1574
+    },
+    {
+      "run_id": "scenario_memory_01_inj_r3",
+      "conversation_id": "conv_memory_01_injected_r3",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.2074
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r1",
+      "conversation_id": "conv_memory_02_injected_r1",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.2108
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r2",
+      "conversation_id": "conv_memory_02_injected_r2",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.4133
+    },
+    {
+      "run_id": "scenario_memory_02_inj_r3",
+      "conversation_id": "conv_memory_02_injected_r3",
+      "fault_id": "F-MEM-SLOT-01",
+      "layer": "memory",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "predicted_layer": "memory",
+      "correct": true,
+      "JDI": 0.175
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r1",
+      "conversation_id": "conv_planning_01_injected_r1",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1522
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r2",
+      "conversation_id": "conv_planning_01_injected_r2",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1125
+    },
+    {
+      "run_id": "scenario_planning_01_inj_r3",
+      "conversation_id": "conv_planning_01_injected_r3",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1167
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r1",
+      "conversation_id": "conv_planning_02_injected_r1",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1275
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r2",
+      "conversation_id": "conv_planning_02_injected_r2",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1845
+    },
+    {
+      "run_id": "scenario_planning_02_inj_r3",
+      "conversation_id": "conv_planning_02_injected_r3",
+      "fault_id": "F-PLAN-BRANCH-01",
+      "layer": "planning",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "planning",
+      "correct": true,
+      "JDI": 0.1396
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r1",
+      "conversation_id": "conv_retrieval_01_injected_r1",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.4292
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r2",
+      "conversation_id": "conv_retrieval_01_injected_r2",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.15
+    },
+    {
+      "run_id": "scenario_retrieval_01_inj_r3",
+      "conversation_id": "conv_retrieval_01_injected_r3",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.1875
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r1",
+      "conversation_id": "conv_retrieval_02_injected_r1",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.2167
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r2",
+      "conversation_id": "conv_retrieval_02_injected_r2",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.1156
+    },
+    {
+      "run_id": "scenario_retrieval_02_inj_r3",
+      "conversation_id": "conv_retrieval_02_injected_r3",
+      "fault_id": "F-RET-CONFLICT-01",
+      "layer": "retrieval",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "predicted_layer": "retrieval",
+      "correct": true,
+      "JDI": 0.1687
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r1",
+      "conversation_id": "conv_tool_01_injected_r1",
+      "fault_id": "F-TOOL-500-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.1125
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r2",
+      "conversation_id": "conv_tool_01_injected_r2",
+      "fault_id": "F-TOOL-400-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.3062
+    },
+    {
+      "run_id": "scenario_tool_01_inj_r3",
+      "conversation_id": "conv_tool_01_injected_r3",
+      "fault_id": "F-TOOL-TIMEOUT-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.4187
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r1",
+      "conversation_id": "conv_tool_02_injected_r1",
+      "fault_id": "F-TOOL-500-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.25
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r2",
+      "conversation_id": "conv_tool_02_injected_r2",
+      "fault_id": "F-TOOL-500-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.2375
+    },
+    {
+      "run_id": "scenario_tool_02_inj_r3",
+      "conversation_id": "conv_tool_02_injected_r3",
+      "fault_id": "F-TOOL-400-01",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.1969
+    }
+  ]
+}

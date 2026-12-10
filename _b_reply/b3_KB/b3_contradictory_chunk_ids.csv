@@ -1,0 +1,7 @@
+﻿run,chunk_ids,n,note
+injected/scenario_retrieval_01__r1.json,seg_26a02d782e;seg_94d14c2b7b,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true
+injected/scenario_retrieval_01__r2.json,seg_9629c0bb3f;seg_982f66df8a,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true
+injected/scenario_retrieval_01__r3.json,seg_9629c0bb3f;seg_982f66df8a,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true
+injected/scenario_retrieval_02__r1.json,seg_9629c0bb3f;seg_982f66df8a,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true
+injected/scenario_retrieval_02__r2.json,seg_9629c0bb3f;seg_982f66df8a,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true
+injected/scenario_retrieval_02__r3.json,seg_9629c0bb3f;seg_982f66df8a,2,来自《04-课程手册v2（注入用矛盾条目）.md》，is_contradictory=true

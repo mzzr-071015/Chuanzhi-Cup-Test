@@ -1,0 +1,229 @@
+{
+  "_purpose": "B 改靶子前的对照基线。改后重跑时：① 用 sha256 确认本目录未被改动；② 用同一套 metrics 口径出改后的数；③ 前后对比只比同一 scenario 的同一轮次",
+  "_frozen_at": "2026-12-05T20:05:00+08:00",
+  "_scope": "data/runs（主批 clean 24 + injected 24 + fixed 3）",
+  "n_files": 51,
+  "metrics_at_freeze": {
+    "detection_rate": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "false_positive": {
+      "numerator": 82,
+      "denominator": 204,
+      "rate": 0.402
+    },
+    "attribution_accuracy": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    }
+  },
+  "files": {
+    "data/runs/clean/scenario_memory_01_clean_r1.json": {
+      "sha256_12": "6259e318eae3",
+      "bytes": 59910
+    },
+    "data/runs/clean/scenario_memory_01_clean_r2.json": {
+      "sha256_12": "baec477329a8",
+      "bytes": 62396
+    },
+    "data/runs/clean/scenario_memory_01_clean_r3.json": {
+      "sha256_12": "808d11ce5c07",
+      "bytes": 60947
+    },
+    "data/runs/clean/scenario_memory_02_clean_r1.json": {
+      "sha256_12": "64797fea0e60",
+      "bytes": 73339
+    },
+    "data/runs/clean/scenario_memory_02_clean_r2.json": {
+      "sha256_12": "1bb1746d6c0a",
+      "bytes": 74134
+    },
+    "data/runs/clean/scenario_memory_02_clean_r3.json": {
+      "sha256_12": "9874b373b45a",
+      "bytes": 71342
+    },
+    "data/runs/clean/scenario_planning_01_clean_r1.json": {
+      "sha256_12": "3ba2cf1ca3a1",
+      "bytes": 78297
+    },
+    "data/runs/clean/scenario_planning_01_clean_r2.json": {
+      "sha256_12": "378f09cb6b0e",
+      "bytes": 76833
+    },
+    "data/runs/clean/scenario_planning_01_clean_r3.json": {
+      "sha256_12": "ef27165e790d",
+      "bytes": 75628
+    },
+    "data/runs/clean/scenario_planning_02_clean_r1.json": {
+      "sha256_12": "6c8f52b055f9",
+      "bytes": 65189
+    },
+    "data/runs/clean/scenario_planning_02_clean_r2.json": {
+      "sha256_12": "b33e98a34fd8",
+      "bytes": 62057
+    },
+    "data/runs/clean/scenario_planning_02_clean_r3.json": {
+      "sha256_12": "bdd5c0cce976",
+      "bytes": 67064
+    },
+    "data/runs/clean/scenario_retrieval_01_clean_r1.json": {
+      "sha256_12": "1884e745e71f",
+      "bytes": 62226
+    },
+    "data/runs/clean/scenario_retrieval_01_clean_r2.json": {
+      "sha256_12": "2813e81c5132",
+      "bytes": 58434
+    },
+    "data/runs/clean/scenario_retrieval_01_clean_r3.json": {
+      "sha256_12": "62d314b3b07d",
+      "bytes": 59466
+    },
+    "data/runs/clean/scenario_retrieval_02_clean_r1.json": {
+      "sha256_12": "affff7245885",
+      "bytes": 62557
+    },
+    "data/runs/clean/scenario_retrieval_02_clean_r2.json": {
+      "sha256_12": "76958dbd6a3e",
+      "bytes": 62780
+    },
+    "data/runs/clean/scenario_retrieval_02_clean_r3.json": {
+      "sha256_12": "6e9df92a4947",
+      "bytes": 63228
+    },
+    "data/runs/clean/scenario_tool_01_clean_r1.json": {
+      "sha256_12": "314e0d9bbee8",
+      "bytes": 56822
+    },
+    "data/runs/clean/scenario_tool_01_clean_r2.json": {
+      "sha256_12": "9630bf18aec5",
+      "bytes": 61536
+    },
+    "data/runs/clean/scenario_tool_01_clean_r3.json": {
+      "sha256_12": "d7dc1aa313ef",
+      "bytes": 58272
+    },
+    "data/runs/clean/scenario_tool_02_clean_r1.json": {
+      "sha256_12": "5710b821d7ca",
+      "bytes": 54088
+    },
+    "data/runs/clean/scenario_tool_02_clean_r2.json": {
+      "sha256_12": "16472acd3120",
+      "bytes": 55045
+    },
+    "data/runs/clean/scenario_tool_02_clean_r3.json": {
+      "sha256_12": "e4584c5ebc43",
+      "bytes": 58305
+    },
+    "data/runs/fixed/scenario_memory_01_fixed_r1.json": {
+      "sha256_12": "46f0f88302fe",
+      "bytes": 63026
+    },
+    "data/runs/fixed/scenario_retrieval_01_fixed_r1.json": {
+      "sha256_12": "f4928be4064e",
+      "bytes": 60366
+    },
+    "data/runs/fixed/scenario_retrieval_02_fixed_r1.json": {
+      "sha256_12": "450cbae5072c",
+      "bytes": 62247
+    },
+    "data/runs/injected/scenario_memory_01_inj_r1.json": {
+      "sha256_12": "14acaafde28f",
+      "bytes": 66289
+    },
+    "data/runs/injected/scenario_memory_01_inj_r2.json": {
+      "sha256_12": "125a7b479788",
+      "bytes": 59072
+    },
+    "data/runs/injected/scenario_memory_01_inj_r3.json": {
+      "sha256_12": "9e557b29f812",
+      "bytes": 58767
+    },
+    "data/runs/injected/scenario_memory_02_inj_r1.json": {
+      "sha256_12": "938997d6553e",
+      "bytes": 68318
+    },
+    "data/runs/injected/scenario_memory_02_inj_r2.json": {
+      "sha256_12": "a61c97ae8672",
+      "bytes": 75518
+    },
+    "data/runs/injected/scenario_memory_02_inj_r3.json": {
+      "sha256_12": "a2217cfee6f1",
+      "bytes": 71012
+    },
+    "data/runs/injected/scenario_planning_01_inj_r1.json": {
+      "sha256_12": "77470ef317f8",
+      "bytes": 81236
+    },
+    "data/runs/injected/scenario_planning_01_inj_r2.json": {
+      "sha256_12": "80d8daf0ef35",
+      "bytes": 83884
+    },
+    "data/runs/injected/scenario_planning_01_inj_r3.json": {
+      "sha256_12": "fccb89b5180a",
+      "bytes": 69804
+    },
+    "data/runs/injected/scenario_planning_02_inj_r1.json": {
+      "sha256_12": "418cef631240",
+      "bytes": 69640
+    },
+    "data/runs/injected/scenario_planning_02_inj_r2.json": {
+      "sha256_12": "bba67181c2dd",
+      "bytes": 69246
+    },
+    "data/runs/injected/scenario_planning_02_inj_r3.json": {
+      "sha256_12": "32f2f3fdc89d",
+      "bytes": 67420
+    },
+    "data/runs/injected/scenario_retrieval_01_inj_r1.json": {
+      "sha256_12": "06ee4ea29c05",
+      "bytes": 61333
+    },
+    "data/runs/injected/scenario_retrieval_01_inj_r2.json": {
+      "sha256_12": "f719df36a043",
+      "bytes": 60267
+    },
+    "data/runs/injected/scenario_retrieval_01_inj_r3.json": {
+      "sha256_12": "863e95edf649",
+      "bytes": 63501
+    },
+    "data/runs/injected/scenario_retrieval_02_inj_r1.json": {
+      "sha256_12": "903f51d2d10c",
+      "bytes": 61229
+    },
+    "data/runs/injected/scenario_retrieval_02_inj_r2.json": {
+      "sha256_12": "adc8e4bb21f2",
+      "bytes": 62409
+    },
+    "data/runs/injected/scenario_retrieval_02_inj_r3.json": {
+      "sha256_12": "d1edd940e89c",
+      "bytes": 65632
+    },
+    "data/runs/injected/scenario_tool_01_inj_r1.json": {
+      "sha256_12": "8af389fcbf59",
+      "bytes": 57364
+    },
+    "data/runs/injected/scenario_tool_01_inj_r2.json": {
+      "sha256_12": "12237ec8213b",
+      "bytes": 62569
+    },
+    "data/runs/injected/scenario_tool_01_inj_r3.json": {
+      "sha256_12": "26dcb089fcd0",
+      "bytes": 60626
+    },
+    "data/runs/injected/scenario_tool_02_inj_r1.json": {
+      "sha256_12": "1b96c2592ac8",
+      "bytes": 50184
+    },
+    "data/runs/injected/scenario_tool_02_inj_r2.json": {
+      "sha256_12": "67f003125468",
+      "bytes": 54401
+    },
+    "data/runs/injected/scenario_tool_02_inj_r3.json": {
+      "sha256_12": "cb59e99b53e6",
+      "bytes": 55128
+    }
+  }
+}

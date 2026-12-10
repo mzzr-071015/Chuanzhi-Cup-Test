@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "data_source": "data/runs",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "_formula": "归因正确率 = 层归属判对数 ÷ 被标出且层已知的故障数",
+  "overall": {
+    "numerator": 24,
+    "denominator": 24,
+    "rate": 1.0
+  },
+  "confusion": {
+    "memory->memory": 6,
+    "planning->planning": 6,
+    "retrieval->retrieval": 6,
+    "tool->tool": 6
+  },
+  "note": "层未知的故障不计入分母（单列）。predicted_layer=unknown 表示该轮无 node_trace 异常，只能用旧两类口径，按「未判对」计。"
+}

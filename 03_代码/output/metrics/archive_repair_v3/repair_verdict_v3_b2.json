@@ -1,0 +1,222 @@
+{
+  "_meta": {
+    "policy": "data/meta/fixed_policy.json（R1–R6，先定规则再看结果）",
+    "before_source": "output/metrics/injected_summary.json",
+    "after_source": "data/runs_fixed_v2/fixed",
+    "theta_f": 0.5,
+    "judge_model": "deepseek-chat",
+    "reproduce": "python tools/verify_repair.py"
+  },
+  "_rules": {
+    "R3": "JDI 降幅 ≥50% 视为有效；<50% 记「部分有效」；降幅为负判「未修复」",
+    "R4": "故障显现轮 F_dev 必须回落到 θ_f=0.5 以下（含本数，≤0.5，与检测器「被标出=F_dev>θ_f」口径对称）"
+  },
+  "verdicts": [
+    {
+      "缺陷ID": "scenario_memory_01",
+      "剧本": "scenario_memory_01",
+      "修复前 JDI": 0.2451,
+      "修复后 JDI": 0.1352,
+      "降幅": 0.4484,
+      "R4_故障显现轮": [
+        {
+          "turn": 1,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 2,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 3,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 4,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 5,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "memory"
+        },
+        {
+          "turn": 6,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 7,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 8,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 9,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        }
+      ],
+      "R4_通过": true,
+      "R6_残余归因轮": [],
+      "R6_说明": "无同层残余",
+      "判定": "部分有效"
+    },
+    {
+      "缺陷ID": "scenario_retrieval_01",
+      "剧本": "scenario_retrieval_01",
+      "修复前 JDI": 0.2556,
+      "修复后 JDI": 0.15,
+      "降幅": 0.4131,
+      "R4_故障显现轮": [
+        {
+          "turn": 1,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 2,
+          "F_dev": 1.0,
+          "cleared": false,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 3,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 4,
+          "F_dev": 1.0,
+          "cleared": false,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 5,
+          "F_dev": 1.0,
+          "cleared": false,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 6,
+          "F_dev": 1.0,
+          "cleared": false,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 7,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "retrieval"
+        },
+        {
+          "turn": 8,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        }
+      ],
+      "R4_通过": false,
+      "R6_残余归因轮": [
+        {
+          "turn": 2,
+          "layer": "-"
+        },
+        {
+          "turn": 4,
+          "layer": "-"
+        },
+        {
+          "turn": 5,
+          "layer": "-"
+        },
+        {
+          "turn": 6,
+          "layer": "-"
+        }
+      ],
+      "R6_说明": "同层异常仍在且未回落",
+      "判定": "未修复"
+    },
+    {
+      "缺陷ID": "scenario_retrieval_02",
+      "剧本": "scenario_retrieval_02",
+      "修复前 JDI": 0.167,
+      "修复后 JDI": 0.0938,
+      "降幅": 0.4383,
+      "R4_故障显现轮": [
+        {
+          "turn": 1,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 2,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 3,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 5,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 6,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 7,
+          "F_dev": 0.5,
+          "cleared": true,
+          "residual_layer": "-"
+        },
+        {
+          "turn": 8,
+          "F_dev": 0.0,
+          "cleared": true,
+          "residual_layer": "-"
+        }
+      ],
+      "R4_通过": true,
+      "R6_残余归因轮": [],
+      "R6_说明": "无同层残余",
+      "判定": "部分有效"
+    }
+  ],
+  "summary": {
+    "修复有效": 0,
+    "部分有效": 2,
+    "未修复": 1,
+    "无法判定": 0
+  }
+}

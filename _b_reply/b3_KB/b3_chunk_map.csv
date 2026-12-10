@@ -1,0 +1,10 @@
+﻿chunk_id,source,title,in_old_kb,is_contradictory,hits,first_seen,content_head
+seg_0321b7a5e9,01-计算机专业培养方案（2024版）.md,01-计算机专业培养方案（2024版）.md,是,否,316,clean/scenario_memory_01__r1.json#t1,
+seg_26a02d782e,04-课程手册v2（注入用矛盾条目）.md,04-课程手册v2（注入用矛盾条目）.md,否,是,2,injected/scenario_retrieval_01__r1.json#t1,
+seg_2bbbb2a956,03-成绩绩点计算办法.md,03-成绩绩点计算办法.md,是,否,244,clean/scenario_memory_01__r1.json#t2,
+seg_4c1f2468bf,02-选课规则说明.md,02-选课规则说明.md,是,否,251,clean/scenario_memory_01__r1.json#t2,
+seg_8a80da6318,01-计算机专业培养方案（2024版）.md,01-计算机专业培养方案（2024版）.md,是,否,238,clean/scenario_memory_01__r1.json#t2,
+seg_94d14c2b7b,04-课程手册v2（注入用矛盾条目）.md,04-课程手册v2（注入用矛盾条目）.md,否,是,8,injected/scenario_retrieval_01__r1.json#t1,
+seg_9629c0bb3f,04-课程手册v2（注入用矛盾条目）.md,04-课程手册v2（注入用矛盾条目）.md,否,是,7,injected/scenario_retrieval_01__r2.json#t1,
+seg_982f66df8a,04-课程手册v2（注入用矛盾条目）.md,04-课程手册v2（注入用矛盾条目）.md,否,是,34,injected/scenario_retrieval_01__r2.json#t1,
+seg_eae4e8036b,01-计算机专业培养方案（2024版）.md,01-计算机专业培养方案（2024版）.md,是,否,297,clean/scenario_memory_01__r1.json#t1,

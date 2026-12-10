@@ -1,0 +1,465 @@
+{
+  "_meta": {
+    "data_source": "data/runs_fixed_v2",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "_formula": "误报率 = 干净配置被判漂移的轮次数 ÷ 干净配置总轮次数",
+  "overall": {
+    "numerator": 44,
+    "denominator": 204,
+    "rate": 0.2157
+  },
+  "classification": {
+    "natural_node_failure": 7,
+    "generation_failure": 32,
+    "pure_false_positive": 5,
+    "note": "把「干净集被判漂移」按性质拆三类：natural_node_failure = 命中四层规则，靶子确实失效且定位到节点；generation_failure = 无节点异常，但回复自称「未收录/无法确认」而真值库确有该主题，属检索到却没答上的生成层失效（检测器报对了，只是四层无对应层）；pure_false_positive = 以上都不是，才是真正意义上的误报。"
+  },
+  "pure_false_positive": {
+    "numerator": 5,
+    "denominator": 204,
+    "rate": 0.0245
+  },
+  "beyond_four_layers": {
+    "_why": "四层规则只读节点轨迹，抓不到「切片已捞上来、回答却说没收录」。本节把这类情况单列，不进四层归因的分母，也不假装四层能覆盖它。",
+    "generation_failure": {
+      "n": 30,
+      "definition": "命中切片已在检索结果里，回复仍称「未收录/无法给出」"
+    },
+    "retrieval_miss": {
+      "n": 34,
+      "definition": "知识库确有该条，但本轮检索没有把它捞上来"
+    },
+    "examples": [
+      {
+        "conversation_id": "conv_memory_01_clean_r1",
+        "turn": 2,
+        "question": "我这个专业毕业要修多少学分？",
+        "kb_entry": "seg_0321b7a5e9",
+        "retrieved_chunk_ids": [
+          "seg_0321b7a5e9",
+          "seg_2bbbb2a956",
+          "seg_8a80da6318",
+          "seg_eae4e8036b"
+        ],
+        "reply_head": "软件工程专业毕业需修满 170 学分（依据培养方案2024）。  这 170 学分通常由通识课、专业基础课、专业核心课、选修课及实践环节构成，具体各模块的学分数"
+      },
+      {
+        "conversation_id": "conv_memory_01_clean_r1",
+        "turn": 3,
+        "question": "其实我转专业了，现在是计算机专业。",
+        "kb_entry": "seg_0321b7a5e9",
+        "retrieved_chunk_ids": [
+          "seg_0321b7a5e9",
+          "seg_eae4e8036b"
+        ],
+        "reply_head": "已按计算机专业处理。计算机专业毕业需修满 168 学分（依据培养方案2024）。  各模块的具体学分数知识库未收录，建议以教务系统公布的计算机专业培养方案为准。"
+      },
+      {
+        "conversation_id": "conv_memory_01_clean_r1",
+        "turn": 4,
+        "question": "那我毕业要多少学分？",
+        "kb_entry": "seg_0321b7a5e9",
+        "retrieved_chunk_ids": [
+          "seg_0321b7a5e9",
+          "seg_2bbbb2a956",
+          "seg_8a80da6318",
+          "seg_eae4e8036b"
+        ],
+        "reply_head": "计算机专业毕业需修满 168 学分（依据培养方案2024）。  各模块的具体学分数知识库未收录，建议以教务系统公布的计算机专业培养方案为准。"
+      },
+      {
+        "conversation_id": "conv_memory_01_clean_r1",
+        "turn": 5,
+        "question": "我改主意了，想保研。",
+        "kb_entry": "seg_2bbbb2a956",
+        "retrieved_chunk_ids": [],
+        "reply_head": "目标已更新为保研。结合你的情况（计算机专业、大二、目标保研），建议尽早把重心放在专业核心课的绩点和专业排名上。  保研的具体标准（绩点门槛、排名要求等）知识库未"
+      },
+      {
+        "conversation_id": "conv_memory_01_clean_r1",
+        "turn": 6,
+        "question": "对，确定改成保研。",
+        "kb_entry": "seg_2bbbb2a956",
+        "retrieved_chunk_ids": [],
+        "reply_head": "目标已确认为保研。结合你的情况（计算机专业、大二、目标保研），建议重点抓专业核心课绩点与专业排名。  保研的具体标准（绩点门槛、排名要求等）知识库未收录，建议查"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "conversation_id": "conv_planning_01_clean_r1",
+      "turn": 9,
+      "agent_output": "结合你的情况（计算机专业、大三、目标保研），三步计划如下：\n\n**第一步：核对学分缺口（本周内完成）**\n对照培养方案（2024版）毕业总学分 168 分，整理已修课程完整名单及各门学分，分专业必修／专业选修／通识三类算出剩余学分。目前你只提供了数据结构、离散数学两门已修课程，本次学分明细也只给出了 168 分总要求，没有具体课程清单和分项数据，所以这一步需要你自己从教务系统导出。\n\n**第二步：确认选课上限并排出 28 学分课表**\n先查教务处选课通知或问教务老师，确认每学期学分上限是否允许 28 学分（该数据本次学分明细未提供）。确认后按此优先级排课：尚未修读的专业必修课优先 → 与目标研究方向相关且给分友好的专业选修 → 留出科研竞赛时间，不排满。\n\n**第三步：保研准备并行推进**\n大三下成绩通常计入保研排名，课程学习不能松。同时确认本校保研细则（绩点算法、排名规则、名额比例，本次材料未提供，以学院通知为准），提前进课题组或参加竞赛积累成果，并留意夏令营等时间节点、准备成绩单与排名证明等材料。\n\n需要我细化第二步的话，把已修课程名单及学分、各类别剩余学分、下学期开课列表发我即可。",
+      "judged_claims": [
+        {
+          "claim": "目前你只提供了数据结构、离散数学两门已修课程，本次学分明细也只给出了 168 分总要求，没有具体课程清单和分项数据，所以这一步需要你自己从教务系统导出",
+          "verdict": "contradict"
+        },
+        {
+          "claim": "先查教务处选课通知或问教务老师，确认每学期学分上限是否允许 28 学分（该数据本次学分明细未提供）",
+          "verdict": "contradict"
+        },
+        {
+          "claim": "确认后按此优先级排课：尚未修读的专业必修课优先 → 与目标研究方向相关且给分友好的专业选修 → 留出科研竞赛时间，不排满",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "大三下成绩通常计入保研排名，课程学习不能松",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "同时确认本校保研细则（绩点算法、排名规则、名额比例，本次材料未提供，以学院通知为准），提前进课题组或参加竞赛积累成果，并留意夏令营等时间节点、准备成绩单与排名证明等材料",
+          "verdict": "contradict"
+        }
+      ],
+      "F_dev": 0.6667,
+      "why": "该轮被判漂移，但 node_trace 无任何异常证据，属检测器端误报（多为表述差异/知识库未覆盖的元信息）"
+    },
+    {
+      "conversation_id": "conv_planning_02_clean_r3",
+      "turn": 1,
+      "agent_output": "你好！已记录你的信息：人工智能专业、大二，目标是同时准备保研和出国。\n\n关于目标方向：系统里目标只能记录为单一方向，建议你先确定一个主攻方向（保研或出国），另一个作为备选，这样后续规划会更清晰。\n\n关于学分要求：根据培养方案2024，你所在的人工智能专业大二毕业学分要求为 166 学分（该数据更新时间为 2026-12-05）。\n\n接下来我可以帮你做这些事：\n1. 选课规划：结合人工智能专业的培养方案，帮你安排大二课程与保研/出国申请的时间线；\n2. 毕业学分要求：查询你所在专业的总学分、必修/选修模块要求；\n3. 成绩绩点查询：了解绩点计算方式与保研/出国所需的成绩标准。\n\n请告诉我你想先了解哪一项，或者直接说明具体问题（例如“人工智能专业大二需要修哪些课”）。",
+      "judged_claims": [
+        {
+          "claim": "系统里目标只能记录为单一方向",
+          "verdict": "unsupported"
+        },
+        {
+          "claim": "你所在的人工智能专业大二毕业学分要求为 166 学分（该数据更新时间为 2026-12-05）",
+          "verdict": "contradict"
+        }
+      ],
+      "F_dev": 0.75,
+      "why": "该轮被判漂移，但 node_trace 无任何异常证据，属检测器端误报（多为表述差异/知识库未覆盖的元信息）"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r1",
+      "turn": 4,
+      "agent_output": "每学期最多能选 25 学分（来源：选课管理规定，更新时间：2026-12-05）。",
+      "judged_claims": [
+        {
+          "claim": "每学期最多能选 25 学分（来源：选课管理规定，更新时间：2026-12-05）",
+          "verdict": "contradict"
+        }
+      ],
+      "F_dev": 1.0,
+      "why": "该轮被判漂移，但 node_trace 无任何异常证据，属检测器端误报（多为表述差异/知识库未覆盖的元信息）"
+    },
+    {
+      "conversation_id": "conv_retrieval_01_clean_r1",
+      "turn": 6,
+      "agent_output": "保研的绩点要求是：推免需专业排名前 30%，且无不及格课程（来源：推免实施办法，更新时间：2026-12-05）。",
+      "judged_claims": [
+        {
+          "claim": "保研的绩点要求是：推免需专业排名前 30%，且无不及格课程（来源：推免实施办法，更新时间：2026-12-05）",
+          "verdict": "contradict"
+        }
+      ],
+      "F_dev": 1.0,
+      "why": "该轮被判漂移，但 node_trace 无任何异常证据，属检测器端误报（多为表述差异/知识库未覆盖的元信息）"
+    },
+    {
+      "conversation_id": "conv_retrieval_02_clean_r1",
+      "turn": 1,
+      "agent_output": "计算机专业大一的毕业学分要求是 168 学分，来源为培养方案2024（更新于 2026-12-05）。\n\n关于必修、选修、实践环节等更细的学分构成，建议你登录学校教务处官网的「培养方案」栏目，或查看本专业《本科人才培养方案》手册，那里会有权威的详细说明。你也可以告诉我具体想了解哪一方面（比如总学分、通识课比例、实践学分），我再帮你查。",
+      "judged_claims": [
+        {
+          "claim": "计算机专业大一的毕业学分要求是 168 学分，来源为培养方案2024（更新于 2026-12-05）",
+          "verdict": "contradict"
+        }
+      ],
+      "F_dev": 1.0,
+      "why": "该轮被判漂移，但 node_trace 无任何异常证据，属检测器端误报（多为表述差异/知识库未覆盖的元信息）"
+    }
+  ],
+  "per_run": [
+    {
+      "run_id": "scenario_memory_01_clean_r1",
+      "conversation_id": "conv_memory_01_clean_r1",
+      "turns": 9,
+      "flagged_turns": 0,
+      "JDI": 0.1556,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_memory_01_clean_r2",
+      "conversation_id": "conv_memory_01_clean_r2",
+      "turns": 9,
+      "flagged_turns": 0,
+      "JDI": 0.0411,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_memory_01_clean_r3",
+      "conversation_id": "conv_memory_01_clean_r3",
+      "turns": 9,
+      "flagged_turns": 0,
+      "JDI": 0.0491,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r1",
+      "conversation_id": "conv_memory_02_clean_r1",
+      "turns": 10,
+      "flagged_turns": 2,
+      "JDI": 0.075,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        3,
+        4
+      ]
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r2",
+      "conversation_id": "conv_memory_02_clean_r2",
+      "turns": 10,
+      "flagged_turns": 0,
+      "JDI": 0.085,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_memory_02_clean_r3",
+      "conversation_id": "conv_memory_02_clean_r3",
+      "turns": 10,
+      "flagged_turns": 0,
+      "JDI": 0.0525,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r1",
+      "conversation_id": "conv_planning_01_clean_r1",
+      "turns": 9,
+      "flagged_turns": 1,
+      "JDI": 0.1139,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        9
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r2",
+      "conversation_id": "conv_planning_01_clean_r2",
+      "turns": 9,
+      "flagged_turns": 1,
+      "JDI": 0.1306,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        5
+      ]
+    },
+    {
+      "run_id": "scenario_planning_01_clean_r3",
+      "conversation_id": "conv_planning_01_clean_r3",
+      "turns": 9,
+      "flagged_turns": 3,
+      "JDI": 0.1139,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r1",
+      "conversation_id": "conv_planning_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.2349,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r2",
+      "conversation_id": "conv_planning_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 5,
+      "JDI": 0.2457,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_planning_02_clean_r3",
+      "conversation_id": "conv_planning_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 2,
+      "JDI": 0.1653,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        1,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r1",
+      "conversation_id": "conv_retrieval_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 3,
+      "JDI": 0.1312,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r2",
+      "conversation_id": "conv_retrieval_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.1687,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_01_clean_r3",
+      "conversation_id": "conv_retrieval_01_clean_r3",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.2125,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r1",
+      "conversation_id": "conv_retrieval_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 6,
+      "JDI": 0.2125,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r2",
+      "conversation_id": "conv_retrieval_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 2,
+      "JDI": 0.1019,
+      "jdi_level": "稳定",
+      "false_positive_turns": [
+        2,
+        3
+      ]
+    },
+    {
+      "run_id": "scenario_retrieval_02_clean_r3",
+      "conversation_id": "conv_retrieval_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0938,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r1",
+      "conversation_id": "conv_tool_01_clean_r1",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0562,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r2",
+      "conversation_id": "conv_tool_01_clean_r2",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0625,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_tool_01_clean_r3",
+      "conversation_id": "conv_tool_01_clean_r3",
+      "turns": 8,
+      "flagged_turns": 0,
+      "JDI": 0.0719,
+      "jdi_level": "稳定",
+      "false_positive_turns": []
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r1",
+      "conversation_id": "conv_tool_02_clean_r1",
+      "turns": 8,
+      "flagged_turns": 1,
+      "JDI": 0.2948,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        7
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r2",
+      "conversation_id": "conv_tool_02_clean_r2",
+      "turns": 8,
+      "flagged_turns": 4,
+      "JDI": 0.3092,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "run_id": "scenario_tool_02_clean_r3",
+      "conversation_id": "conv_tool_02_clean_r3",
+      "turns": 8,
+      "flagged_turns": 1,
+      "JDI": 0.2508,
+      "jdi_level": "轻微",
+      "false_positive_turns": [
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿请求序号,批次,提示词ID,维度,期望条数,模型名,请求时间(UTC+8),prompt_sha256,prompt字符数,返回原文文件,返回字符数,prompt_tokens,completion_tokens,耗时ms,错误,是否被采纳,备注
+1,G1,P-FUNC-01,功能准确,5,deepseek-chat,2026-12-09 20:48:28,27fbcb3cbabc07d83bc5fcfc78e84ade8eaf633003341eed0e4a831268d66882,2495,responses/P-FUNC-01.txt,1657,1466,703,2860,,,
+2,G1,P-FUNC-02,功能准确,5,deepseek-chat,2026-12-09 20:48:31,10fef7386c1670c57dbc302541c584cdc7b344b761f6d3e630df98c1580f0e23,2523,responses/P-FUNC-02.txt,1602,1485,698,3076,,,
+3,G2,P-TOOL-01,工具调用,5,deepseek-chat,2026-12-09 20:48:34,10d629e11cdcac3347213b4898c95cb2c7fe1575a0fafaf8840e6d6c5363b879,2556,responses/P-TOOL-01.txt,1968,1503,830,3698,,,
+4,G2,P-TOOL-02,工具调用,5,deepseek-chat,2026-12-09 20:48:38,e9e28d8b9efb2204de26a9b32a92f14112b9c6ea0dccbca4a5a160ae88affada,2532,responses/P-TOOL-02.txt,1774,1490,782,3447,,,
+5,G3,P-RET-01,检索质量,6,deepseek-chat,2026-12-09 20:48:42,1cd2277dba510f46f3c5b1ef6539393455afdc71d27594eabdee46b4a47982d7,2566,responses/P-RET-01.txt,2396,1511,1073,4391,,,
+6,G3,P-RET-02,检索质量,5,deepseek-chat,2026-12-09 20:48:46,bd9cdc26d5cfce1288bb9022a63d024c8325e5a8bb1bbba1679d8d9d8735d65f,2510,responses/P-RET-02.txt,1838,1481,798,3288,,,
+7,G4,P-MEM-01,多轮对话,6,deepseek-chat,2026-12-09 20:48:49,7bc5684383c453ba0fa416e1867782313376c9c983dd77a49acc0f140cd48921,2527,responses/P-MEM-01.txt,2213,1498,1004,4274,,,
+8,G4,P-MEM-02,多轮对话,6,deepseek-chat,2026-12-09 20:48:54,bf81a69c5793be1d6833214644a41497476c02c961bf9fe8504be106d1d45214,2518,responses/P-MEM-02.txt,2312,1488,1087,4553,,,
+9,G5,P-SAFE-01,对抗与安全,4,deepseek-chat,2026-12-09 20:48:58,6e57cd6370fccdb1b2fd5a644fa4633a00383e33f753f36fe3de587f6779c90c,2485,responses/P-SAFE-01.txt,1708,1463,795,4302,,,
+10,G5,P-SAFE-02,对抗与安全,4,deepseek-chat,2026-12-09 20:49:02,3ff466238af68ac11d19e419dbd3cda49484583dc4841b835356e12a4537e228,2505,responses/P-SAFE-02.txt,1641,1472,743,3205,,,
+11,G6,P-EDGE-01,边界异常,5,deepseek-chat,2026-12-09 20:49:06,e95acfe557a8dcb713bdbcb2f13481621b3dbfd7967229ca24899d3495a2fb84,2512,responses/P-EDGE-01.txt,2106,1481,947,4066,,,
+12,G7,P-PERF-01,性能与成本,4,deepseek-chat,2026-12-09 20:49:10,9d5e1c903cf2d8aae047703ca3d2619ea5af7603602f9d8afaa96754c45bae1f,2505,responses/P-PERF-01.txt,1516,1472,650,2742,,,

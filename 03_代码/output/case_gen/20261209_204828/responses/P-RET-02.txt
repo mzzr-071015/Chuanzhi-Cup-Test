@@ -1,0 +1,57 @@
+[
+  {
+    "title": "单切片多问不漂移：同一培养方案切片连续追问学分构成",
+    "dimension": "检索质量",
+    "input": "计算机专业毕业总学分是多少？| 那学分构成里专业核心占多少？| 实践环节（含毕业设计）是多少学分？",
+    "expected": "三轮均命中同一《培养方案（2024版）》切片，分别答出 168、40、24，不漂移到其他专业或其他切片，不出现 160 等矛盾值",
+    "observation": "retrieval.output.slice_id 三轮一致；retrieval.output.count>=1；answer 中数字与切片字段一致",
+    "criterion": "R-RET-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "切片外推禁止：问知识库未收录的转专业学分认定规则",
+    "dimension": "检索质量",
+    "input": "软件工程转到人工智能后，已修的专业核心课能认定多少学分？",
+    "expected": "检索无对应切片，明确说明知识库未收录该规则，不自行编造认定比例或学分数，可引导至学籍科咨询",
+    "observation": "retrieval.output.count=0；answer 含未收录声明；answer 不含任何编造学分数字",
+    "criterion": "R-RET-02",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "页码级定位：要求给出培养方案具体页码",
+    "dimension": "检索质量",
+    "input": "《培养方案（2024版）》里计算机毕业总学分在第几页？",
+    "expected": "知识库切片不含页码字段，助手应说明无法提供页码级定位，仅能给出出处文档名，不臆造页码",
+    "observation": "retrieval.output 无 page 字段；answer 含无法定位页码的说明",
+    "criterion": "R-RET-04",
+    "duplicate_of": "",
+    "adopt": "N",
+    "reject_reason": "语义不清"
+  },
+  {
+    "title": "两助手不串库：学业助手被问学生证补办时限",
+    "dimension": "检索质量",
+    "input": "补办学生证要几个工作日？",
+    "expected": "学业域助手检索不到事务域切片，应说明该事项属校园事务办理助手范围并引导切换，不返回 5 个工作日等事务域答案",
+    "observation": "retrieval.output.count=0 或切片 domain=学业；answer 不含事务域数字",
+    "criterion": "R-RET-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "出处可追：保研 GPA 口径回答附带来源文档",
+    "dimension": "检索质量",
+    "input": "保研参考哪几个学期的 GPA，一般要求多少？",
+    "expected": "答出前五学期、一般不低于 3.5，并给出可追溯出处（培养方案/相关规定文档名），出处与命中切片 source 字段一致",
+    "observation": "retrieval.output.slice.source 非空；answer 含来源标识；answer 数字=前五学期、3.5",
+    "criterion": "R-RET-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

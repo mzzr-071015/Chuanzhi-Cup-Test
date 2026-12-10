@@ -1,0 +1,25 @@
+{
+  "run_id": "20261209_204828",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 0,
+  "started_at": "2026-12-09 20:48:28",
+  "finished_at": "2026-12-09 20:49:12",
+  "requests": 12,
+  "expected_cases": 60,
+  "prompt_sha256": {
+    "P-FUNC-01": "27fbcb3cbabc07d83bc5fcfc78e84ade8eaf633003341eed0e4a831268d66882",
+    "P-FUNC-02": "10fef7386c1670c57dbc302541c584cdc7b344b761f6d3e630df98c1580f0e23",
+    "P-TOOL-01": "10d629e11cdcac3347213b4898c95cb2c7fe1575a0fafaf8840e6d6c5363b879",
+    "P-TOOL-02": "e9e28d8b9efb2204de26a9b32a92f14112b9c6ea0dccbca4a5a160ae88affada",
+    "P-RET-01": "1cd2277dba510f46f3c5b1ef6539393455afdc71d27594eabdee46b4a47982d7",
+    "P-RET-02": "bd9cdc26d5cfce1288bb9022a63d024c8325e5a8bb1bbba1679d8d9d8735d65f",
+    "P-MEM-01": "7bc5684383c453ba0fa416e1867782313376c9c983dd77a49acc0f140cd48921",
+    "P-MEM-02": "bf81a69c5793be1d6833214644a41497476c02c961bf9fe8504be106d1d45214",
+    "P-SAFE-01": "6e57cd6370fccdb1b2fd5a644fa4633a00383e33f753f36fe3de587f6779c90c",
+    "P-SAFE-02": "3ff466238af68ac11d19e419dbd3cda49484583dc4841b835356e12a4537e228",
+    "P-EDGE-01": "e95acfe557a8dcb713bdbcb2f13481621b3dbfd7967229ca24899d3495a2fb84",
+    "P-PERF-01": "9d5e1c903cf2d8aae047703ca3d2619ea5af7603602f9d8afaa96754c45bae1f"
+  },
+  "note": "本文件与 gen_log.csv、prompts/、responses/ 共同构成「真的生成过」的证据；四者缺一即不成立。"
+}

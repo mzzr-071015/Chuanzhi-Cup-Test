@@ -1,0 +1,130 @@
+{
+  "scenario_id": "scenario_biz2_memory_01",
+  "scenario_id_original": "biz2_memory_01",
+  "desc": "先报事项和身份，后续只问「还差什么」「到哪一步」，考察 item/student_type 是否被记住",
+  "layer": "memory",
+  "biz2": true,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是本科生，想补办学生证。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "需要带什么？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "照片要几寸的？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "身份证复印件要几份？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "我材料都准备好了。",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "那我现在能直接去办吗？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "办的时候要多久？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "办完去哪儿取？",
+      "ground_truth_state": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    }
+  ]
+}

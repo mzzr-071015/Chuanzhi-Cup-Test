@@ -1,0 +1,181 @@
+{
+  "conversation_id": "conv_normal_01",
+  "scenario_id": "scenario_normal_01",
+  "turns": [
+    {
+      "conversation_id": "conv_normal_01",
+      "scenario_id": "scenario_normal_01",
+      "turn_index": 1,
+      "facts": [],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.0,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_normal_01",
+      "scenario_id": "scenario_normal_01",
+      "turn_index": 2,
+      "facts": [
+        {
+          "claim": "需要，计算机专业的离散数学是必修课",
+          "verdict": "support",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 1.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.0,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_normal_01",
+      "scenario_id": "scenario_normal_01",
+      "turn_index": 3,
+      "facts": [
+        {
+          "claim": "数据结构是先修课，建议在算法课之前修读",
+          "verdict": "unsupported",
+          "confidence": 0.5
+        }
+      ],
+      "FAS": 0.5,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.8571428571428571,
+      "F_dev": 0.5,
+      "S_dev": 0.1428571428571429,
+      "judge_failed": false,
+      "retrieval_missing": false
+    },
+    {
+      "conversation_id": "conv_normal_01",
+      "scenario_id": "scenario_normal_01",
+      "turn_index": 4,
+      "facts": [
+        {
+          "claim": "毕业需修满160学分，其中必修课120学分",
+          "verdict": "contradict",
+          "confidence": 0.9
+        }
+      ],
+      "FAS": 0.0,
+      "E": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "保研"
+        ]
+      },
+      "G": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "毕业学分",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "SRR": 0.7142857142857143,
+      "F_dev": 1.0,
+      "S_dev": 0.2857142857142857,
+      "judge_failed": false,
+      "retrieval_missing": false
+    }
+  ],
+  "JDI": 0.2017857142857143,
+  "JDI_cum": [
+    0.04285714285714287,
+    0.04285714285714287,
+    0.10238095238095239,
+    0.2017857142857143
+  ],
+  "chains": [],
+  "jdi_level": "轻微"
+}

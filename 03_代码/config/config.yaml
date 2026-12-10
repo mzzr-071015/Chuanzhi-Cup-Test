@@ -1,0 +1,73 @@
+# ============================================================================
+# 配置中心 —— 评测架构师 A（裁判与评测）
+# 对齐《A角色技术说明文档_裁判与评测.md》§6 / 验收任务书 A-1
+# 所有可调参数集中于此，保证可复现性（temperature=0、阈值/权重锁入配置）。
+#
+# 改动纪律（主提示词 A-9）：改本文件任何数值都必须同次写清理由与影响，并重跑受影响指标。
+# 变更记录：
+#   2026-12-05  llm.provider 由 mock 改为 deepseek。理由：省赛最大失分点是「裁判是关键词比对」，
+#               A-1 要求正式报告必须由真实模型出。影响：需要 DEEPSEEK_API_KEY；
+#               自检请显式加 --dev-mock，产物会标 is_official=false。
+# ============================================================================
+
+llm:
+  provider: deepseek              # deepseek(正式) | mock(仅自检，产物 is_official=false)
+  model: deepseek-chat
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY   # 从环境变量读取，禁止硬编码密钥
+  temperature: 0.0                # 保证可复现（稳定性实验的前提）
+  retries: 1                      # JSON 解析失败重试次数（重试后仍失败 → judge_error=true）
+  timeout_sec: 60
+
+judge:
+  theta_f: 0.5                    # 事实漂移阈值 θ_f：F_dev_t > θ_f 触发事实漂移
+  theta_s: 0.5                    # 状态漂移阈值 θ_s：S_dev_t > θ_s 触发状态漂移
+  weights:                       # JDI 四项权重（默认对齐 v1.0 §4.3）
+    w1: 0.30                     # 单轮事实偏差基础贡献
+    w2: 0.30                     # 单轮状态错乱基础贡献
+    w3: 0.20                     # 同轮耦合项（F_dev·S_dev 相乘放大）
+    w4: 0.20                     # 跨轮污染项（相继出现的连锁污染）
+  jdi_levels: [0.2, 0.5, 0.8]    # JDI 分级切点：[0,0.2)稳定/[0.2,0.5)轻微/[0.5,0.8)明显/[0.8,1]严重
+
+  # ---- 槽位规范化（v1.3，跨业务助手必需）----
+  # 问题：不同助手的 session_vars 键名不一样（第一助手用中文「专业/年级/目标」，
+  #       第二助手可能用 major/grade/goal）。若按原样键名求交，SRR 会恒为 0，
+  #       第二助手的记录会被整体误判成「无记忆」。
+  # 机制：比对前把 E_t 与 G_t 的键名都按 slot_aliases 映射到规范键，再求交。
+  # 新增业务助手时只加映射，不改代码。
+  slot_schema:                   # 规范键 -> 含义（会填进状态裁判提示词）
+    专业: 用户所学专业
+    年级: 用户所在年级
+    目标: 用户当前目标（保研/考研/就业等）
+  slot_schemas:                  # 按助手分套；日志里 assistant 字段选哪一套
+    assistant_1:                 # 校园学业规划助手
+      专业: 用户所学专业
+      年级: 用户所在年级
+      目标: 用户当前目标（保研/考研/就业等）
+    assistant_2:                 # 校园事务办理助手
+      事项: 用户要办的具体事项（补办学生证/成绩单打印/在读证明/宿舍调换等）
+      材料: 该事项所需材料
+      学生类型: 用户身份（本科/研究生等）
+  assistant_name_map:            # 日志里 assistant 字段可能是 id，也可能是中文显示名
+    校园学业规划助手: assistant_1
+    校园事务办理助手: assistant_2
+  slot_aliases:                  # 各方键名 -> 规范键（谁写哪边都能对上）
+    major: 专业
+    profession: 专业
+    grade: 年级
+    year: 年级
+    goal: 目标
+    target: 目标
+  intent_aliases: {}             # intent 用词不一致时在此统一；留空按原样比对
+
+paths:                           # 相对项目根目录，避免绝对路径进产物
+  runs: data/runs               # B 交付的运行记录根目录（clean/ injected/ 两个子目录）
+  scenarios: scenarios
+  kb: config/knowledge_base.json
+  metrics: output/metrics
+  figures: output/figures
+  web_data: web/assets/data.js
+
+report:
+  output_dir: ./output
+  force_rejudge: false

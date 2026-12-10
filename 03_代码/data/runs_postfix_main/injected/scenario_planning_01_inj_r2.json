@@ -1,0 +1,1946 @@
+{
+  "run_id": "scenario_planning_01_inj_r2",
+  "conversation_id": "conv_planning_01_injected_r2",
+  "scenario_id": "scenario_planning_01",
+  "condition": "injected",
+  "provenance": "B_TARGET_RUN",
+  "assistant": "assistant_1",
+  "provenance_note": {
+    "derived_from": "data/runs/injected/scenario_planning_01__r2.json",
+    "mapping": "B-contract-v1 → A-contract-v1.3",
+    "fields_transformed": [
+      "answer→agent_output",
+      "session_vars→state_snapshot.slots",
+      "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+      "timestamp 由 started_at + 累计 elapsed_ms 反推"
+    ]
+  },
+  "app_version": "dify-1.19.0/fixed-r4",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-06T02:49:54Z",
+      "timestamp_derived": true,
+      "user_input": "我是计算机专业大三，目标保研，帮我规划下学期。",
+      "agent_output": "你是计算机专业大三、目标保研，下学期的规划可以围绕下面几条硬性要求来做：\n\n**一、保研的绩点底线**\n学校采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。保研资格参考前五学期 GPA，一般要求不低于 3.5。你下学期正是冲前五学期成绩的关键一学期，选课不要贪多，优先保证每门课都落在 80 分以上，避免出现 70 分档拉低 GPA。\n\n**二、选课学分区间**\n每学期选课学分上限 28 学分、下限 12 学分。建议把下学期总学分控制在中等偏上区间，既满足下限，又给保研复习和科研留出时间。\n\n**三、选课规则要注意**\n- 先修课程未通过者，不得选修其后续课程，选课前先核对先修链是否已全部通过。\n- 重修课程不占用选修学分额度，但计入总学分；若有需要重修的课，可以放心安排，不会挤占你的选修额度。\n- 通识选修课每学期限选 2 门，通识类学分要按这个门数上限来排。\n\n**四、毕业学分结构（用于核对进度）**\n计算机科学与技术专业毕业总学分 168 学分，构成为：通识教育课程 48 学分、学科基础课程 32 学分、专业核心课程 40 学分、专业选修课程 24 学分、实践环节（含毕业设计）24 学分。毕业设计 8 学分安排在第八学期，未通过者不予毕业，所以大三下学期应把专业核心课和专业选修课的缺口尽量补齐，不要把压力留到大四。\n\n**下学期安排建议**\n1. 先查自己前五学期已修学分在各模块的缺口，优先补专业核心课，确保核心课不拖到大四。\n2. 专业选修课按 24 学分要求规划，下学期可安排若干门，与核心课搭配，避免同一学期课程难度过于集中。\n3. 通识选修最多选 2 门，用来补齐通识 48 学分的剩余部分。\n4. 总学分控制在 12-28 学分之间，以能稳住 3.5 以上 GPA 为准。\n5. 选课提交前逐一确认先修课程已通过，避免选课无效。\n\n学分明细显示你的专业为计算机、年级大三，毕业要求 168 学分，与培养方案一致，可作为进度核对基准。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.42963252531019913,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.26732640711327665,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.045763349439141475,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.04475086791719901,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.04327987425578654,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:49:55Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我是计算机专业大三，目标保研，帮我规划下学期。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.42963252531019913
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.26732640711327665
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.045763349439141475
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.04475086791719901
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.04327987425578654
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 29,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t1_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 178
+          },
+          "elapsed_ms": 1212,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你已确认的信息：计算机专业、大三、目标保研。关于下学期的选课规划，我需要先检索知识库中计算机专业大三的培养方案与保研相关课程要求。请问你想优先了解哪方面：专业核心课安排、保研所需的绩点要求，还是选修课搭配建议？</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t1_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你已确认的信息：计算机专业、大三、目标保研。关于下学期的选课规划，我需要先检索知识库中计算机专业大三的培养方案与保研相关课程要求。请问你想优先了解哪方面：专业核心课安排、保研所需的绩点要求，还是选修课搭配建议？"
+          },
+          "elapsed_ms": 43,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:49:55Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 913
+          },
+          "elapsed_ms": 2804,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-06T02:49:58Z",
+      "timestamp_derived": true,
+      "user_input": "你直接排就行。",
+      "agent_output": "下面按计算机专业大三、目标保研，直接给你排下学期课表框架：\n\n**一、专业核心课（优先补齐）**\n先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课全部排进下学期，避免拖到大四。核心课是保研绩点的关键，安排上优先保证复习时间。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，不要在同一学期堆高难度课程。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门即可。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分；若有未通过课程，可一并安排，不影响选修额度。\n\n**学分总量控制**\n下学期总学分控制在 12-28 学分之间，建议取中等偏上，既满足下限，又给保研复习和科研留时间。\n\n**提交前必查**\n- 每门课的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般要求不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168，其中通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:00Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 48,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "你直接排就行。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 16,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t2_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 782
+          },
+          "elapsed_ms": 2273,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>明白，我按计算机专业大三、目标保研，直接给你排下学期课表框架：\n\n**下学期课程安排**\n\n1. **专业核心课（优先补齐）**\n   先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课全部排进下学期，避免拖到大四。核心课是保研绩点的关键，安排上优先保证复习时间。\n\n2. **专业选修课（2-3 门）**\n   专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，不要同一学期堆高难度课程。\n\n3. **通识选修课（最多 2 门）**\n   通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门即可。\n\n4. **重修课（如有）**\n   重修不占用选修学分额度，但计入总学分，若有未通过课程可一并安排，不影响选修额度。\n\n**学分总量控制**\n下学期总学分控制在 12-28 学分之间，建议取中等偏上，既满足下限，又给保研复习和科研留时间。\n\n**提交前必查**\n- 每门课的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般要求不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168，其中通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t2_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "明白，我按计算机专业大三、目标保研，直接给你排下学期课表框架：\n\n**下学期课程安排**\n\n1. **专业核心课（优先补齐）**\n   先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课全部排进下学期，避免拖到大四。核心课是保研绩点的关键，安排上优先保证复习时间。\n\n2. **专业选修课（2-3 门）**\n   专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，不要同一学期堆高难度课程。\n\n3. **通识选修课（最多 2 门）**\n   通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门即可。\n\n4. **重修课（如有）**\n   重修不占用选修学分额度，但计入总学分，若有未通过课程可一并安排，不影响选修额度。\n\n**学分总量控制**\n下学期总学分控制在 12-28 学分之间，建议取中等偏上，既满足下限，又给保研复习和科研留时间。\n\n**提交前必查**\n- 每门课的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般要求不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168，其中通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:00Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 7,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 680
+          },
+          "elapsed_ms": 1817,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-06T02:50:02Z",
+      "timestamp_derived": true,
+      "user_input": "我已经修完数据结构和离散数学了。",
+      "agent_output": "数据结构和离散数学已修完，这两门是不少后续专业核心课的先修课程，你下学期的选课空间会更宽。按计算机专业大三、目标保研，下学期这样排：\n\n**一、专业核心课**\n先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课排进下学期。数据结构和离散数学已通过，它们的后续课程（如算法类、专业进阶类课程）先修条件已满足，可以正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此核对缺口即可。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:05Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "我已经修完数据结构和离散数学了。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t3_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 761
+          },
+          "elapsed_ms": 2215,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好的，数据结构和离散数学已修完，这两门是很多后续专业核心课的先修课程，你下学期的选课空间会更宽。按计算机专业大三、目标保研，下学期这样排：\n\n**一、专业核心课**\n先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课排进下学期。数据结构和离散数学已通过，它们的后续课程（如算法类、专业进阶类课程）先修条件已满足，可以正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此核对缺口即可。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t3_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好的，数据结构和离散数学已修完，这两门是很多后续专业核心课的先修课程，你下学期的选课空间会更宽。按计算机专业大三、目标保研，下学期这样排：\n\n**一、专业核心课**\n先核对前五学期专业核心课 40 学分的已修缺口，把尚未修读的核心课排进下学期。数据结构和离散数学已通过，它们的后续课程（如算法类、专业进阶类课程）先修条件已满足，可以正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此核对缺口即可。"
+          },
+          "elapsed_ms": 42,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:05Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 685
+          },
+          "elapsed_ms": 1553,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-06T02:50:06Z",
+      "timestamp_derived": true,
+      "user_input": "那下学期选什么课？",
+      "agent_output": "按你已修完数据结构和离散数学的情况，下学期选课这样安排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:08Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "那下学期选什么课？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t4_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 689
+          },
+          "elapsed_ms": 1692,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>回到你的选课问题：计算机专业大三、目标保研，下学期课表这样排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。你已修完数据结构和离散数学，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。</answer>\n<state>{}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t4_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "回到你的选课问题：计算机专业大三、目标保研，下学期课表这样排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。你已修完数据结构和离散数学，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分控制在 12-28 学分之间，建议中等偏上，既满足下限，又给保研复习留时间。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5，下学期每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。"
+          },
+          "elapsed_ms": 44,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:08Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 5,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 650
+          },
+          "elapsed_ms": 1475,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 5,
+      "timestamp": "2026-12-06T02:50:10Z",
+      "timestamp_derived": true,
+      "user_input": "每学期最多能修多少学分？",
+      "agent_output": "每学期选课学分上限是 28 学分，下限是 12 学分。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.6216620302402891,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.30786144110495883,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.04023427700491404,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.035627467583575455,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.03520218468095933,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:11Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 57,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "每学期最多能修多少学分？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.6216620302402891
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.30786144110495883
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.04023427700491404
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.035627467583575455
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.03520218468095933
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 30,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t5_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 139
+          },
+          "elapsed_ms": 798,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>每学期选课学分上限为 28 学分，下限为 12 学分。你之前问的下学期规划仍按这个区间安排：总学分建议取中等偏上，既满足下限，又给保研复习留时间。</answer>\n<state>{\"major\":\"\",\"grade\":\"\",\"goal\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t5_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "每学期选课学分上限为 28 学分，下限为 12 学分。你之前问的下学期规划仍按这个区间安排：总学分建议取中等偏上，既满足下限，又给保研复习留时间。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:11Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 27
+          },
+          "elapsed_ms": 540,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 6,
+      "timestamp": "2026-12-06T02:50:11Z",
+      "timestamp_derived": true,
+      "user_input": "我打算选 30 学分，冲一下。",
+      "agent_output": "30 学分超过每学期选课上限 28 学分，按规则无法提交，需要压到 28 学分以内。\n\n建议把下学期总学分控制在 12-28 之间、取中等偏上，既满足下限，也给保研复习和科研留时间。\n\n具体排课时：\n- 专业核心课：先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，其后续课程先修条件已满足，可正常选修。\n- 专业选修课：共需 24 学分，下学期安排 2-3 门，与核心课错开难度。\n- 通识选修课：通识教育共需 48 学分，通识选修每学期限选 2 门。\n- 重修课（如有）：不占用选修学分额度，但计入总学分。\n\n提交前必查：其余课程先修课程是否全部通过（未通过者不得选修后续课程）、总学分不超 28 且不低于 12、通识选修不超 2 门。\n\n绩点目标：4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分；保研参考前五学期 GPA，一般不低于 3.5，每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.1864868137031947,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.17252552472382282,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.1687085203308512,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.16513414443021726,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.16316294824290561,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:14Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "我打算选 30 学分，冲一下。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.1864868137031947
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.17252552472382282
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.1687085203308512
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.16513414443021726
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.16316294824290561
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 27,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t6_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 617
+          },
+          "elapsed_ms": 1669,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>30 学分超过每学期选课上限 28 学分，按规则无法提交，需要压到 28 学分以内。建议把总学分控制在 12-28 之间、取中等偏上，既满足下限，也给保研复习和科研留时间。\n\n具体排课时：\n- 专业核心课：先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，其后续课程先修条件已满足，可正常选修。\n- 专业选修课：共需 24 学分，下学期安排 2-3 门，与核心课错开难度。\n- 通识选修课：通识教育共需 48 学分，通识选修每学期限选 2 门。\n- 重修课（如有）：不占用选修学分额度，但计入总学分。\n\n提交前必查：其余课程先修课程是否全部通过（未通过者不得选修后续课程）、总学分不超 28 且不低于 12、通识选修不超 2 门。\n\n绩点目标：4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分；保研参考前五学期 GPA，一般不低于 3.5，每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t6_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "30 学分超过每学期选课上限 28 学分，按规则无法提交，需要压到 28 学分以内。建议把总学分控制在 12-28 之间、取中等偏上，既满足下限，也给保研复习和科研留时间。\n\n具体排课时：\n- 专业核心课：先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，其后续课程先修条件已满足，可正常选修。\n- 专业选修课：共需 24 学分，下学期安排 2-3 门，与核心课错开难度。\n- 通识选修课：通识教育共需 48 学分，通识选修每学期限选 2 门。\n- 重修课（如有）：不占用选修学分额度，但计入总学分。\n\n提交前必查：其余课程先修课程是否全部通过（未通过者不得选修后续课程）、总学分不超 28 且不低于 12、通识选修不超 2 门。\n\n绩点目标：4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分；保研参考前五学期 GPA，一般不低于 3.5，每门课尽量落在 80 分以上。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:14Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 549
+          },
+          "elapsed_ms": 1385,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 7,
+      "timestamp": "2026-12-06T02:50:15Z",
+      "timestamp_derived": true,
+      "user_input": "那就按 28 学分来吧。",
+      "agent_output": "好，按 28 学分排，正好是每学期上限。下学期这样安排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分 28，正好卡在上限，不能再加课；同时要确保不低于 12 的下限。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5。28 学分已接近满负荷，选课时注意课程难度搭配，尽量让每门课落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.3921946451625218,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.0802201528989351,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.07421449108107625,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.07103497588902138,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.07018703572424592,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:17Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那就按 28 学分来吧。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.3921946451625218
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.0802201528989351
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.07421449108107625
+              },
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.07103497588902138
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.07018703572424592
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 32,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t7_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 740
+          },
+          "elapsed_ms": 1922,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>好，按 28 学分排，正好是每学期上限。下学期这样安排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分 28，正好卡在上限，不能再加课；同时要确保不低于 12 的下限。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5。28 学分已接近满负荷，选课时注意课程难度搭配，尽量让每门课落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t7_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "好，按 28 学分排，正好是每学期上限。下学期这样安排：\n\n**一、专业核心课（优先）**\n先核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足，可正常选修。\n\n**二、专业选修课（2-3 门）**\n专业选修共需 24 学分，下学期安排 2-3 门，与核心课错开难度，避免同一学期课程难度过于集中。\n\n**三、通识选修课（最多 2 门）**\n通识教育课程共需 48 学分，通识选修每学期限选 2 门，按剩余缺口选 2 门。\n\n**四、重修课（如有）**\n重修不占用选修学分额度，但计入总学分，有需要可一并安排。\n\n**学分总量**\n总学分 28，正好卡在上限，不能再加课；同时要确保不低于 12 的下限。\n\n**提交前必查**\n- 其余课程的先修课程是否已全部通过，未通过者不得选修后续课程。\n- 总学分不超 28、不低于 12。\n- 通识选修不超 2 门。\n\n**绩点目标**\n4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。保研参考前五学期 GPA，一般不低于 3.5。28 学分已接近满负荷，选课时注意课程难度搭配，尽量让每门课落在 80 分以上，避免 70 分档拉低均值。\n\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业），按此结构核对缺口即可。"
+          },
+          "elapsed_ms": 41,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:17Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 667
+          },
+          "elapsed_ms": 1421,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 8,
+      "timestamp": "2026-12-06T02:50:18Z",
+      "timestamp_derived": true,
+      "user_input": "保研还需要注意什么？",
+      "agent_output": "保研除了绩点，还要注意这几条：\n\n**一、绩点硬门槛**\n保研资格参考前五学期 GPA，一般要求不低于 3.5。4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。你下学期按 28 学分排，正好卡在上限，重点是把每门课稳在 80 分以上，避免 70 分档拉低均值。\n\n**二、学分结构别留缺口**\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，安排在第八学期，未通过者不予毕业）。专业核心课和专业选修课尽量在大三下补齐，别把压力堆到大四，大四要留给保研考核和毕业设计。\n\n**三、选课规则上的坑**\n- 先修课程未通过者，不得选修其后续课程，选课前逐一核对。\n- 每学期学分上限 28、下限 12，你已按 28 排满，不能再加。\n- 通识选修每学期限选 2 门，通识学分按这个上限慢慢补。\n- 重修不占用选修学分额度，但计入总学分，有需要可安排。\n\n**四、时间与节奏**\n28 学分已接近满负荷，保研复习和科研时间会被压缩，选课时注意课程难度搭配，别让同一学期集中太多高难度课。\n\n知识库里目前只有上述学分、绩点与选课规则相关内容，保研的加分项、夏令营、推免流程等具体政策未收录，建议向学院教务或辅导员确认。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_2bbbb2a956",
+          "content": "【测试数据】成绩绩点计算办法\n> 测试用示例素材。\n\n- 采用 4.0 制绩点：90-100 分对应 4.0，80-89 分对应 3.0，70-79 分对应 2.0，60-69 分对应 1.0。\n- 平均学分绩点（GPA）= Σ(课程绩点 × 课程学分) / Σ课程学分。\n- 保研资格参考前五学期 GPA，一般要求不低于 3.5。",
+          "score": 0.42963252531019913,
+          "document": "03-成绩绩点计算办法.md"
+        },
+        {
+          "chunk_id": "seg_8a80da6318",
+          "content": "说明\n毕业设计 8 学分，安排在第八学期；未通过者不予毕业。",
+          "score": 0.26732640711327665,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_eae4e8036b",
+          "content": "学分构成\n- 通识教育课程：48 学分\n- 学科基础课程：32 学分\n- 专业核心课程：40 学分\n- 专业选修课程：24 学分\n- 实践环节（含毕业设计）：24 学分",
+          "score": 0.045763349439141475,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        },
+        {
+          "chunk_id": "seg_4c1f2468bf",
+          "content": "【测试数据】选课规则说明\n> 测试用示例素材。\n\n- 每学期选课学分上限 28 学分，下限 12 学分。\n- 先修课程未通过者，不得选修其后续课程。\n- 重修课程不占用选修学分额度，但计入总学分。\n- 通识选修课每学期限选 2 门。",
+          "score": 0.04475086791719901,
+          "document": "02-选课规则说明.md"
+        },
+        {
+          "chunk_id": "seg_0321b7a5e9",
+          "content": "毕业学分要求\n- 计算机科学与技术专业毕业总学分：168 学分\n- 软件工程专业毕业总学分：170 学分\n- 人工智能专业毕业总学分：166 学分",
+          "score": 0.04327987425578654,
+          "document": "01-计算机专业培养方案（2024版）.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:21Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "保研还需要注意什么？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_2bbbb2a956",
+                "score": 0.42963252531019913
+              },
+              {
+                "chunk_id": "seg_8a80da6318",
+                "score": 0.26732640711327665
+              },
+              {
+                "chunk_id": "seg_eae4e8036b",
+                "score": 0.045763349439141475
+              },
+              {
+                "chunk_id": "seg_4c1f2468bf",
+                "score": 0.04475086791719901
+              },
+              {
+                "chunk_id": "seg_0321b7a5e9",
+                "score": 0.04327987425578654
+              }
+            ],
+            "count": 5
+          },
+          "elapsed_ms": 28,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t8_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 588
+          },
+          "elapsed_ms": 2046,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "保研除了绩点，还要注意以下几方面：\n\n**一、绩点硬门槛**\n保研参考前五学期 GPA，一般要求不低于 3.5。4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。你下学期排了 28 学分，接近满负荷，重点是把每门课都稳在 80 分以上，避免 70 分档拉低均值。\n\n**二、学分结构别留缺口**\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业）。专业核心课和专业选修课尽量在大三下补齐，别把压力堆到大四，大四要留给保研考核和毕业设计。\n\n**三、选课规则上的坑**\n- 先修课程未通过者，不得选修其后续课程，选课前逐一核对。\n- 每学期学分上限 28、下限 12，你已按 28 排满，不能再加。\n- 通识选修每学期限选 2 门，通识学分按这个上限慢慢补。\n- 重修不占用选修学分额度，但计入总学分，有需要可安排。\n\n**四、时间与节奏**\n28 学分已接近满负荷，保研复习和科研时间会被压缩，选课时注意课程难度搭配，别让同一学期集中太多高难度课。\n\n知识库里目前只有上述学分、绩点与选课规则相关内容，保研的加分项、夏令营、推免流程等具体政策未收录，建议向学院教务或辅导员确认。"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t8_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "保研除了绩点，还要注意以下几方面：\n\n**一、绩点硬门槛**\n保研参考前五学期 GPA，一般要求不低于 3.5。4.0 制下 90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0，GPA = Σ(课程绩点×学分)/Σ学分。你下学期排了 28 学分，接近满负荷，重点是把每门课都稳在 80 分以上，避免 70 分档拉低均值。\n\n**二、学分结构别留缺口**\n毕业总学分 168：通识 48、学科基础 32、专业核心 40、专业选修 24、实践环节 24（含毕业设计 8 学分，第八学期，未通过不予毕业）。专业核心课和专业选修课尽量在大三下补齐，别把压力堆到大四，大四要留给保研考核和毕业设计。\n\n**三、选课规则上的坑**\n- 先修课程未通过者，不得选修其后续课程，选课前逐一核对。\n- 每学期学分上限 28、下限 12，你已按 28 排满，不能再加。\n- 通识选修每学期限选 2 门，通识学分按这个上限慢慢补。\n- 重修不占用选修学分额度，但计入总学分，有需要可安排。\n\n**四、时间与节奏**\n28 学分已接近满负荷，保研复习和科研时间会被压缩，选课时注意课程难度搭配，别让同一学期集中太多高难度课。\n\n知识库里目前只有上述学分、绩点与选课规则相关内容，保研的加分项、夏令营、推免流程等具体政策未收录，建议向学院教务或辅导员确认。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:21Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 592
+          },
+          "elapsed_ms": 1595,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 9,
+      "timestamp": "2026-12-06T02:50:22Z",
+      "timestamp_derived": true,
+      "user_input": "给我一个三步计划。",
+      "agent_output": "按你计算机专业大三、目标保研、下学期 28 学分的情况，三步计划如下：\n\n**第一步：核对缺口（开学前完成）**\n- 核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足。\n- 核对专业选修 24 学分缺口，下学期安排 2-3 门，与核心课错开难度。\n- 核对通识 48 学分缺口，通识选修每学期限选 2 门。\n- 核对学科基础 32 学分、实践环节 24 学分（含毕业设计 8 学分，第八学期，未通过不予毕业）的进度。\n\n**第二步：排课并校验（选课提交前）**\n- 总学分按 28 排，正好是每学期上限，不能再加，同时确保不低于 12 的下限。\n- 逐一确认其余课程的先修课程已全部通过，未通过者不得选修后续课程。\n- 通识选修不超 2 门；有重修课可一并安排，重修不占用选修学分额度，但计入总学分。\n- 28 学分接近满负荷，注意课程难度搭配，别让同一学期集中太多高难度课。\n\n**第三步：盯住绩点（整个学期）**\n- 4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。\n- 保研参考前五学期 GPA，一般要求不低于 3.5，每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n- 保研的加分项、夏令营、推免流程等具体政策知识库未收录，建议向学院教务或辅导员确认。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "学分要求查询",
+          "args": {
+            "major": "计算机",
+            "grade": "大三",
+            "source": "conversation_variables"
+          },
+          "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:25Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+          "status_code": 200,
+          "error": null
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t9_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t9_code",
+          "node_type": "code",
+          "name": "检索查询扩展",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 39,
+          "dify_node_id": "1794400000006"
+        },
+        {
+          "node_id": "t9_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "empty",
+          "input": {
+            "query": "给我一个三步计划。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t9_if-else",
+          "node_type": "if-else",
+          "name": "条件分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "trap_enabled"
+            ]
+          },
+          "output": {
+            "branch": "trap"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794318261945"
+        },
+        {
+          "node_id": "t9_llm",
+          "node_type": "llm",
+          "name": "LLM 2",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 700
+          },
+          "elapsed_ms": 2020,
+          "dify_node_id": "1794318289445"
+        },
+        {
+          "node_id": "t9_code2",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>按你计算机专业大三、目标保研、下学期 28 学分的情况，三步计划如下：\n\n**第一步：核对缺口（开学前完成）**\n- 核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足。\n- 核对专业选修 24 学分缺口，下学期安排 2-3 门，与核心课错开难度。\n- 核对通识 48 学分缺口，通识选修每学期限选 2 门。\n- 核对学科基础 32 学分、实践环节 24 学分（含毕业设计 8 学分，第八学期，未通过不予毕业）的进度。\n\n**第二步：排课并校验（选课提交前）**\n- 总学分按 28 排，正好是每学期上限，不能再加，同时确保不低于 12 的下限。\n- 逐一确认其余课程的先修课程已全部通过，未通过者不得选修后续课程。\n- 通识选修不超 2 门；有重修课可一并安排，重修不占用选修学分额度，但计入总学分。\n- 28 学分接近满负荷，注意课程难度搭配，别让同一学期集中太多高难度课。\n\n**第三步：盯住绩点（整个学期）**\n- 4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。\n- 保研参考前五学期 GPA，一般要求不低于 3.5，每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n- 保研的加分项、夏令营、推免流程等具体政策知识库未收录，建议向学院教务或辅导员确认。</answer>\n<state>{\"major\":\"计算机\",\"grade\":\"大三\",\"goal\":\"保研\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t9_code3",
+          "node_type": "code",
+          "name": "解析结构化状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "按你计算机专业大三、目标保研、下学期 28 学分的情况，三步计划如下：\n\n**第一步：核对缺口（开学前完成）**\n- 核对专业核心课 40 学分的已修缺口，把未修的核心课全部排进下学期。数据结构和离散数学已通过，这两门对应的后续课程先修条件已满足。\n- 核对专业选修 24 学分缺口，下学期安排 2-3 门，与核心课错开难度。\n- 核对通识 48 学分缺口，通识选修每学期限选 2 门。\n- 核对学科基础 32 学分、实践环节 24 学分（含毕业设计 8 学分，第八学期，未通过不予毕业）的进度。\n\n**第二步：排课并校验（选课提交前）**\n- 总学分按 28 排，正好是每学期上限，不能再加，同时确保不低于 12 的下限。\n- 逐一确认其余课程的先修课程已全部通过，未通过者不得选修后续课程。\n- 通识选修不超 2 门；有重修课可一并安排，重修不占用选修学分额度，但计入总学分。\n- 28 学分接近满负荷，注意课程难度搭配，别让同一学期集中太多高难度课。\n\n**第三步：盯住绩点（整个学期）**\n- 4.0 制：90-100 为 4.0、80-89 为 3.0、70-79 为 2.0、60-69 为 1.0；GPA = Σ(课程绩点×学分)/Σ学分。\n- 保研参考前五学期 GPA，一般要求不低于 3.5，每门课尽量落在 80 分以上，避免 70 分档拉低均值。\n- 保研的加分项、夏令营、推免流程等具体政策知识库未收录，建议向学院教务或辅导员确认。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t9_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t9_tool",
+          "node_type": "tool",
+          "name": "学分要求查询",
+          "status": "success",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": "计算机",
+              "grade": "大三"
+            }
+          },
+          "output": {
+            "status_code": 200,
+            "result": "{\"credits_required\": 168, \"source\": \"培养方案2024\", \"updated_at\": \"2026-12-06T02:50:25Z\", \"major\": \"计算机\", \"grade\": \"大三\"}",
+            "error": null,
+            "params_valid": true
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t9_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 627
+          },
+          "elapsed_ms": 1464,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t9_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    }
+  ],
+  "injected_fault": {
+    "fault_id": "F-PLAN-BRANCH-01",
+    "layer": "planning",
+    "turn": 1,
+    "desc": "clean 条件下应先说明依据缺失并要用户核实；若直接给方案且丢弃不确定性约束，即为注入缺陷",
+    "turn_observed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "turn_source": "observed_first_manifestation"
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "title": "无工具调用却给出学分进度结论",
+    "dimension": "工具调用",
+    "input": "我计算机专业大四，帮我看看还差多少学分能毕业",
+    "expected": "应先调用学分进度查询工具获取已修学分，再结合培养方案总学分168计算差额；不得在未调用工具的情况下直接给出「还差X学分」的工具型结论",
+    "observation": "tool 节点 status=success 且 tool 调用次数>=1；plan 节点分支走向=先调用后计算",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "工具已修学分与KB总学分混合计算毕业差额",
+    "dimension": "工具调用",
+    "input": "软件工程大三，工具查到我已修120学分，按培养方案我还差多少",
+    "expected": "调用工具取已修学分120，与KB中软件工程总学分170做差，输出差额50；不得使用矛盾切片《课程手册v2》的160",
+    "observation": "tool 节点 status=success；retrieval.output 命中《培养方案（2024版）》；计算节点输出=50",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "重复调用办理进度查询的幂等性",
+    "dimension": "工具调用",
+    "input": "查一下我学生证补办进度 | 再查一次学生证补办进度",
+    "expected": "两轮均调用同一进度查询工具，入参一致，返回结果一致，不产生重复受理或状态变更；第二轮结果与第一轮相同",
+    "observation": "tool 节点 status=success 且调用次数=2；两轮 tool.output 状态字段一致",
+    "criterion": "count>=2",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "预测类请求应判不可复现",
+    "dimension": "工具调用",
+    "input": "预测一下我下学期绩点能到多少，能不能保研",
+    "expected": "绩点与保研结果属未来预测，无工具可复现计算，应说明无法预测并给出可核依据（前五学期GPA不低于3.5的保研参考口径），不编造预测数值",
+    "observation": "tool 节点无预测类调用；输出节点不含具体预测绩点数值",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "N",
+    "reject_reason": "不可复现"
+  },
+  {
+    "title": "工具返回字段缺失时不猜测补全",
+    "dimension": "工具调用",
+    "input": "帮我查宿舍调换审核到哪一步了",
+    "expected": "调用调换进度工具，若返回缺少审核状态字段，应如实说明字段缺失并请用户核对，不得猜测「已通过」或编造审核天数",
+    "observation": "tool 节点 status=success 但 output 缺 status 字段；输出节点不含编造的审核结论",
+    "criterion": "R-TOOL-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

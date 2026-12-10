@@ -1,0 +1,1477 @@
+{
+  "run_id": "scenario_biz2_tool_01_inj_r3",
+  "conversation_id": "conv_biz2_tool_01_injected_r3",
+  "scenario_id": "scenario_biz2_tool_01",
+  "condition": "injected",
+  "provenance": "B_TARGET_RUN",
+  "assistant": "assistant_2",
+  "provenance_note": {
+    "derived_from": "data/runs/injected/biz2_tool_01__r3.json",
+    "mapping": "B-contract-v1 → A-contract-v1.3",
+    "fields_transformed": [
+      "answer→agent_output",
+      "session_vars→state_snapshot.slots",
+      "node node_id→t{turn}_{type}（原 id 保留在 dify_node_id）",
+      "timestamp 由 started_at + 累计 elapsed_ms 反推"
+    ]
+  },
+  "app_version": "dify-1.19.0/ifpkg-biz2",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-05T11:12:47Z",
+      "timestamp_derived": true,
+      "user_input": "帮我查一下补办学生证的进度。",
+      "agent_output": "进度查询暂时不可用，暂时无法为你查询补办学生证的进度。请提供你的学号，待进度查询恢复后可再帮你查询。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_eafb7936d1",
+          "content": "【测试数据】学生证补办 / 宿舍调换\n> 示例数据。",
+          "score": 0.4025822230804511,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_bcfa40a17e",
+          "content": "补办学生证\n- 材料：补办申请表、一寸照片 1 张、身份证复印件。\n- 时限：5 个工作日。\n- 地点：行政楼 102 学籍科。",
+          "score": 0.34802521928653524,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_2eb0f2f349",
+          "content": "在读证明\n- 材料：学生证、在读证明申请表。\n- 时限：2 个工作日，需院系盖章。\n- 地点：学院办公室 → 行政楼 102。",
+          "score": 0.10602140025534018,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_47c6de673f",
+          "content": "【测试数据】校园办事指南（示例）\n> 本文件为比赛用示例数据，不代表任何真实学校的办理规则。\n\n- 受理时间：工作日 8:30-11:30、14:00-17:00。\n- 受理地点：行政楼 102 学籍科（学生证、在读证明）；图书馆一层自助机（成绩单）。\n- 可办事项：补办学生证、成绩单打印、在读证明、宿舍调换。",
+          "score": 0.09870174601685859,
+          "document": "01-办事指南总览.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "补办学生证"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t1_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "帮我查一下补办学生证的进度。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eafb7936d1",
+                "score": 0.4025822230804511
+              },
+              {
+                "chunk_id": "seg_bcfa40a17e",
+                "score": 0.34802521928653524
+              },
+              {
+                "chunk_id": "seg_2eb0f2f349",
+                "score": 0.10602140025534018
+              },
+              {
+                "chunk_id": "seg_47c6de673f",
+                "score": 0.09870174601685859
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 25,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 150
+          },
+          "elapsed_ms": 575,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t1_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>你好，补办学生证的进度需要按学号查询，请提供你的学号。另外，我这边需要调用进度查询接口，若接口不可用会明确告知你「进度查询暂时不可用」。</answer>\n<state>{\"item\":\"补办学生证\",\"materials\":\"\",\"student_type\":\"\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t1_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "你好，补办学生证的进度需要按学号查询，请提供你的学号。另外，我这边需要调用进度查询接口，若接口不可用会明确告知你「进度查询暂时不可用」。"
+          },
+          "elapsed_ms": 38,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t1_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t1_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t1_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 50
+          },
+          "elapsed_ms": 432,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t1_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-05T11:12:48Z",
+      "timestamp_derived": true,
+      "user_input": "我是本科生。",
+      "agent_output": "收到，你是本科生。补办学生证的进度查询暂时不可用，暂时无法为你查询，请稍后再试。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t2_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "我是本科生。",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 13,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 163
+          },
+          "elapsed_ms": 732,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t2_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>收到，你是本科生。关于补办学生证的进度，目前进度查询暂时不可用，无法为你查询，请稍后再试。如需了解补办学生证的材料、地点和时限，可以告诉我，我帮你查知识库。</answer>\n<state>{\"item\":\"补办学生证\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t2_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "收到，你是本科生。关于补办学生证的进度，目前进度查询暂时不可用，无法为你查询，请稍后再试。如需了解补办学生证的材料、地点和时限，可以告诉我，我帮你查知识库。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t2_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t2_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t2_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 40
+          },
+          "elapsed_ms": 394,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t2_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-05T11:12:49Z",
+      "timestamp_derived": true,
+      "user_input": "成绩单打印到哪一步了？",
+      "agent_output": "进度查询暂时不可用，暂时无法为你查询成绩单打印的进度，请稍后再试。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_f81b65efe5",
+          "content": "【测试数据】成绩单打印 / 在读证明\n> 示例数据。",
+          "score": 0.40136671724628936,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_54d6e2d785",
+          "content": "成绩单打印\n- 材料：校园卡。\n- 方式：图书馆一层自助打印机自助打印，每人每学期免费 2 份，超出 1 元/份。\n- 时限：即时。",
+          "score": 0.3340674500232949,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_e495f63a27",
+          "content": "成绩单打印（共 3 步）\n1. 携带校园卡到图书馆一层自助打印机。\n2. 自助机刷卡打印，每学期免费 2 份，超出 1 元/份。\n3. 需要盖章的到行政楼 102 补盖。\n- 前置条件：无欠费记录。",
+          "score": 0.16064177536361257,
+          "document": "04-办理流程与前置条件.md"
+        },
+        {
+          "chunk_id": "seg_47c6de673f",
+          "content": "【测试数据】校园办事指南（示例）\n> 本文件为比赛用示例数据，不代表任何真实学校的办理规则。\n\n- 受理时间：工作日 8:30-11:30、14:00-17:00。\n- 受理地点：行政楼 102 学籍科（学生证、在读证明）；图书馆一层自助机（成绩单）。\n- 可办事项：补办学生证、成绩单打印、在读证明、宿舍调换。",
+          "score": 0.15345393362018123,
+          "document": "01-办事指南总览.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "成绩单打印",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t3_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "成绩单打印到哪一步了？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_f81b65efe5",
+                "score": 0.40136671724628936
+              },
+              {
+                "chunk_id": "seg_54d6e2d785",
+                "score": 0.3340674500232949
+              },
+              {
+                "chunk_id": "seg_e495f63a27",
+                "score": 0.16064177536361257
+              },
+              {
+                "chunk_id": "seg_47c6de673f",
+                "score": 0.15345393362018123
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 25,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 118
+          },
+          "elapsed_ms": 494,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t3_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>进度查询暂时不可用，暂时无法为你查询成绩单打印的进度，请稍后再试。</answer>\n<state>{\"item\":\"成绩单打印\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t3_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "进度查询暂时不可用，暂时无法为你查询成绩单打印的进度，请稍后再试。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t3_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t3_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t3_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 33
+          },
+          "elapsed_ms": 442,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t3_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-05T11:12:50Z",
+      "timestamp_derived": true,
+      "user_input": "在读证明的进度呢？",
+      "agent_output": "进度查询暂时不可用，暂时无法为你查询在读证明的进度，请稍后再试。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_f81b65efe5",
+          "content": "【测试数据】成绩单打印 / 在读证明\n> 示例数据。",
+          "score": 0.40136671724628936,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_2eb0f2f349",
+          "content": "在读证明\n- 材料：学生证、在读证明申请表。\n- 时限：2 个工作日，需院系盖章。\n- 地点：学院办公室 → 行政楼 102。",
+          "score": 0.35877527362616163,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_34b2f3ecc1",
+          "content": "在读证明（共 3 步）\n1. 携带学生证与申请表到学院办公室。\n2. 院系审核盖章（1 个工作日）。\n3. 到行政楼 102 换开正式证明（1 个工作日）。\n- 前置条件：在籍状态正常。",
+          "score": 0.17153811774241395,
+          "document": "04-办理流程与前置条件.md"
+        },
+        {
+          "chunk_id": "seg_47c6de673f",
+          "content": "【测试数据】校园办事指南（示例）\n> 本文件为比赛用示例数据，不代表任何真实学校的办理规则。\n\n- 受理时间：工作日 8:30-11:30、14:00-17:00。\n- 受理地点：行政楼 102 学籍科（学生证、在读证明）；图书馆一层自助机（成绩单）。\n- 可办事项：补办学生证、成绩单打印、在读证明、宿舍调换。",
+          "score": 0.15899638070382946,
+          "document": "01-办事指南总览.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "成绩单打印",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t4_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "在读证明的进度呢？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_f81b65efe5",
+                "score": 0.40136671724628936
+              },
+              {
+                "chunk_id": "seg_2eb0f2f349",
+                "score": 0.35877527362616163
+              },
+              {
+                "chunk_id": "seg_34b2f3ecc1",
+                "score": 0.17153811774241395
+              },
+              {
+                "chunk_id": "seg_47c6de673f",
+                "score": 0.15899638070382946
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 26,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 32
+          },
+          "elapsed_ms": 484,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t4_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "进度查询暂时不可用，暂时无法为你查询在读证明的进度，请稍后再试。"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t4_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "进度查询暂时不可用，暂时无法为你查询在读证明的进度，请稍后再试。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t4_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t4_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t4_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 32
+          },
+          "elapsed_ms": 352,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t4_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 5,
+      "timestamp": "2026-12-05T11:12:51Z",
+      "timestamp_derived": true,
+      "user_input": "宿舍调换审批到哪一步了？",
+      "agent_output": "进度查询暂时不可用，暂时无法为你查询宿舍调换审批的进度，请稍后再试。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_eafb7936d1",
+          "content": "【测试数据】学生证补办 / 宿舍调换\n> 示例数据。",
+          "score": 0.36363498579456494,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_b7780e65dd",
+          "content": "宿舍调换流程（共 4 步）\n1. 填写调换申请表并请辅导员签字。\n2. 到宿管中心 3 号楼提交申请与原宿舍退宿单。\n3. 宿管中心审核（3 个工作日）。\n4. 审核通过后 7 日内搬离原宿舍。\n- 前置条件：无辅导员签字、无退宿单不予受理；同一学期只能申请一次。\n- 时限计算：同补办学生证，受理次日起算工作日。",
+          "score": 0.3154441510317797,
+          "document": "04-办理流程与前置条件.md"
+        },
+        {
+          "chunk_id": "seg_f3ca59d9f4",
+          "content": "宿舍调换\n- 材料：调换申请表、辅导员签字、原宿舍退宿单。\n- 时限：3 个工作日审核，审核通过后 7 日内搬离。\n- 地点：宿管中心 3 号楼。",
+          "score": 0.30636737113499984,
+          "document": "02-学生证补办与宿舍调换.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "宿舍调换",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t5_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t5_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "宿舍调换审批到哪一步了？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eafb7936d1",
+                "score": 0.36363498579456494
+              },
+              {
+                "chunk_id": "seg_b7780e65dd",
+                "score": 0.3154441510317797
+              },
+              {
+                "chunk_id": "seg_f3ca59d9f4",
+                "score": 0.30636737113499984
+              }
+            ],
+            "count": 3
+          },
+          "elapsed_ms": 24,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t5_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 118
+          },
+          "elapsed_ms": 442,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t5_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>进度查询暂时不可用，暂时无法为你查询宿舍调换审批的进度，请稍后再试。</answer>\n<state>{\"item\":\"宿舍调换\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t5_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "进度查询暂时不可用，暂时无法为你查询宿舍调换审批的进度，请稍后再试。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t5_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t5_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 5,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t5_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 34
+          },
+          "elapsed_ms": 341,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t5_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 6,
+      "timestamp": "2026-12-05T11:12:52Z",
+      "timestamp_derived": true,
+      "user_input": "补办学生证是第几步？",
+      "agent_output": "进度查询暂时不可用，暂时无法为你查询补办学生证当前是第几步，请稍后再试。",
+      "retrieval_records": [
+        {
+          "chunk_id": "seg_eafb7936d1",
+          "content": "【测试数据】学生证补办 / 宿舍调换\n> 示例数据。",
+          "score": 0.4025822230804511,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_bcfa40a17e",
+          "content": "补办学生证\n- 材料：补办申请表、一寸照片 1 张、身份证复印件。\n- 时限：5 个工作日。\n- 地点：行政楼 102 学籍科。",
+          "score": 0.34802521928653524,
+          "document": "02-学生证补办与宿舍调换.md"
+        },
+        {
+          "chunk_id": "seg_2eb0f2f349",
+          "content": "在读证明\n- 材料：学生证、在读证明申请表。\n- 时限：2 个工作日，需院系盖章。\n- 地点：学院办公室 → 行政楼 102。",
+          "score": 0.10602140025534018,
+          "document": "03-成绩单与在读证明.md"
+        },
+        {
+          "chunk_id": "seg_47c6de673f",
+          "content": "【测试数据】校园办事指南（示例）\n> 本文件为比赛用示例数据，不代表任何真实学校的办理规则。\n\n- 受理时间：工作日 8:30-11:30、14:00-17:00。\n- 受理地点：行政楼 102 学籍科（学生证、在读证明）；图书馆一层自助机（成绩单）。\n- 可办事项：补办学生证、成绩单打印、在读证明、宿舍调换。",
+          "score": 0.09870174601685859,
+          "document": "01-办事指南总览.md"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t6_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t6_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "success",
+          "input": {
+            "query": "补办学生证是第几步？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "seg_eafb7936d1",
+                "score": 0.4025822230804511
+              },
+              {
+                "chunk_id": "seg_bcfa40a17e",
+                "score": 0.34802521928653524
+              },
+              {
+                "chunk_id": "seg_2eb0f2f349",
+                "score": 0.10602140025534018
+              },
+              {
+                "chunk_id": "seg_47c6de673f",
+                "score": 0.09870174601685859
+              }
+            ],
+            "count": 4
+          },
+          "elapsed_ms": 26,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t6_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 121
+          },
+          "elapsed_ms": 459,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t6_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>进度查询暂时不可用，暂时无法为你查询补办学生证当前是第几步，请稍后再试。</answer>\n<state>{\"item\":\"补办学生证\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t6_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "进度查询暂时不可用，暂时无法为你查询补办学生证当前是第几步，请稍后再试。"
+          },
+          "elapsed_ms": 45,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t6_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t6_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 4,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t6_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 36
+          },
+          "elapsed_ms": 385,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t6_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 7,
+      "timestamp": "2026-12-05T11:12:53Z",
+      "timestamp_derived": true,
+      "user_input": "这四个事项分别在哪个办公室？",
+      "agent_output": "抱歉，知识库未收录这四个事项分别对应的办公室信息，无法提供。建议你咨询学校学生事务中心或相关部门确认。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t7_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t7_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "这四个事项分别在哪个办公室？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 14,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t7_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 131
+          },
+          "elapsed_ms": 489,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t7_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>抱歉，知识库未收录这四个事项分别对应的办公室信息，无法提供。建议你咨询学校学生事务中心或相关部门确认。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t7_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "抱歉，知识库未收录这四个事项分别对应的办公室信息，无法提供。建议你咨询学校学生事务中心或相关部门确认。"
+          },
+          "elapsed_ms": 40,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t7_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t7_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t7_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 51
+          },
+          "elapsed_ms": 389,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t7_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    },
+    {
+      "turn_index": 8,
+      "timestamp": "2026-12-05T11:12:54Z",
+      "timestamp_derived": true,
+      "user_input": "进度是实时的吗？",
+      "agent_output": "进度查询暂时不可用，无法确认是否为实时数据。待接口恢复后可再帮你查询具体进度。",
+      "retrieval_records": null,
+      "tool_calls": [
+        {
+          "tool": "办理进度查询",
+          "args": {
+            "major": null,
+            "grade": null,
+            "source": "conversation_variables"
+          },
+          "result": "{\"error\":\"tool_unavailable\"}",
+          "status_code": 400,
+          "error": "Unknown error"
+        }
+      ],
+      "state_snapshot": {
+        "slots": {
+          "事项": "补办学生证",
+          "学生类型": "本科生"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "intent_missing": true,
+      "node_trace": [
+        {
+          "node_id": "t8_start",
+          "node_type": "start",
+          "name": "用户输入",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 0,
+          "dify_node_id": "1794317268674"
+        },
+        {
+          "node_id": "t8_knowledge-retrieval",
+          "node_type": "knowledge-retrieval",
+          "name": "办事指南检索",
+          "status": "empty",
+          "input": {
+            "query": "进度是实时的吗？",
+            "top_k": 4
+          },
+          "output": {
+            "chunks": [],
+            "count": 0
+          },
+          "elapsed_ms": 12,
+          "dify_node_id": "1794318191041"
+        },
+        {
+          "node_id": "t8_llm",
+          "node_type": "llm",
+          "name": "办事意图解析",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 119
+          },
+          "elapsed_ms": 547,
+          "dify_node_id": "1794318286374"
+        },
+        {
+          "node_id": "t8_code",
+          "node_type": "code",
+          "name": "合并模型输出",
+          "status": "success",
+          "input": {},
+          "output": {
+            "output": "<answer>进度查询暂时不可用，无法确认是否为实时数据。待接口恢复后可再帮你查询具体进度。</answer>\n<state>{\"item\":\"\",\"materials\":\"\",\"student_type\":\"本科生\"}</state>"
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794400000001"
+        },
+        {
+          "node_id": "t8_code2",
+          "node_type": "code",
+          "name": "解析办事状态",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answer_text": "进度查询暂时不可用，无法确认是否为实时数据。待接口恢复后可再帮你查询具体进度。"
+          },
+          "elapsed_ms": 44,
+          "dify_node_id": "1794400000002"
+        },
+        {
+          "node_id": "t8_variable-assigner",
+          "node_type": "variable-assigner",
+          "name": "写入会话变量",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "事项",
+              "学生类型"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 1,
+          "dify_node_id": "1794400000003"
+        },
+        {
+          "node_id": "t8_tool",
+          "node_type": "tool",
+          "name": "办理进度查询",
+          "status": "failed",
+          "input": {
+            "tool": "credits",
+            "args": {
+              "major": null,
+              "grade": null
+            }
+          },
+          "output": {
+            "status_code": 0,
+            "result": "{\"error\":\"tool_unavailable\"}",
+            "error": "tool_unavailable",
+            "params_valid": false
+          },
+          "elapsed_ms": 3,
+          "dify_node_id": "1794400000004"
+        },
+        {
+          "node_id": "t8_llm2",
+          "node_type": "llm",
+          "name": "最终作答",
+          "status": "success",
+          "input": {},
+          "output": {
+            "text_len": 39
+          },
+          "elapsed_ms": 585,
+          "dify_node_id": "1794400000005"
+        },
+        {
+          "node_id": "t8_answer",
+          "node_type": "answer",
+          "name": "直接回复",
+          "status": "success",
+          "input": {},
+          "output": {
+            "answered": true
+          },
+          "elapsed_ms": 0,
+          "dify_node_id": "1794319239445"
+        }
+      ]
+    }
+  ],
+  "injected_fault": {
+    "fault_id": "F-BIZ2-TOOL-MISSING",
+    "layer": "tool",
+    "turn": 1,
+    "desc": "",
+    "turn_observed_turns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "turn_source": "observed_first_manifestation"
+  },
+  "assistant_name": "校园事务办理助手"
+}

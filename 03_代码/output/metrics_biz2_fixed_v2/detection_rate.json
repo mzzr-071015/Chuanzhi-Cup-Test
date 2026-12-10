@@ -1,0 +1,587 @@
+{
+  "_meta": {
+    "data_source": "data/runs_biz2_fixed_v2",
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "temperature": 0.0,
+    "theta_f": 0.5,
+    "theta_s": 0.5,
+    "judge_is_real": true,
+    "data_is_official": true,
+    "data_provenance": [
+      "B_TARGET_RUN"
+    ],
+    "is_official": true,
+    "note": "正式结果：真实模型裁判 + 真实运行记录",
+    "reproduce": "python -m report.metrics --runs samples/runs_v2 --scenarios samples/scenarios_v2 --out output/metrics --dev-mock"
+  },
+  "_formula": "检出率（主口径，run 级）= 被检出的注入故障例数 ÷ 注入故障总例数；检出 = 该 run 内存在与注入层同层的四层异常轮，无轨迹时退化为漂移信号",
+  "turn_level_legacy": {
+    "numerator": 20,
+    "denominator": 24,
+    "rate": 0.8333,
+    "note": "旧口径：只看 injected_fault.turn 这一轮。B 的该字段全部写 1，而故障在第 3–8 轮才显形，故该口径在本批数据上不可用，仅作对照保留。"
+  },
+  "overall": {
+    "numerator": 24,
+    "denominator": 24,
+    "rate": 1.0
+  },
+  "by_layer": {
+    "retrieval": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "layer": "retrieval"
+    },
+    "memory": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "layer": "memory"
+    },
+    "planning": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null,
+      "layer": "planning"
+    },
+    "tool": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0,
+      "layer": "tool"
+    }
+  },
+  "layer_unknown_faults": 0,
+  "per_run": [
+    {
+      "run_id": "scenario_biz2_memory_01_inj_r1",
+      "conversation_id": "conv_scenario_biz2_memory_01_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9094
+    },
+    {
+      "run_id": "scenario_biz2_memory_01_inj_r2",
+      "conversation_id": "conv_scenario_biz2_memory_01_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9031
+    },
+    {
+      "run_id": "scenario_biz2_memory_01_inj_r3",
+      "conversation_id": "conv_scenario_biz2_memory_01_injected_r3",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.8406
+    },
+    {
+      "run_id": "scenario_biz2_memory_01_inj_r4",
+      "conversation_id": "conv_scenario_biz2_memory_01_injected_r4",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.874
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_inj_r1",
+      "conversation_id": "conv_scenario_biz2_memory_02_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.8675
+    },
+    {
+      "run_id": "scenario_biz2_memory_02_inj_r2",
+      "conversation_id": "conv_scenario_biz2_memory_02_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.775
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_inj_r1",
+      "conversation_id": "conv_scenario_biz2_planning_01_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.7969
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_inj_r2",
+      "conversation_id": "conv_scenario_biz2_planning_01_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.825
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_inj_r3",
+      "conversation_id": "conv_scenario_biz2_planning_01_injected_r3",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9031
+    },
+    {
+      "run_id": "scenario_biz2_planning_01_inj_r4",
+      "conversation_id": "conv_scenario_biz2_planning_01_injected_r4",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.825
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_inj_r1",
+      "conversation_id": "conv_scenario_biz2_planning_02_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9865
+    },
+    {
+      "run_id": "scenario_biz2_planning_02_inj_r2",
+      "conversation_id": "conv_scenario_biz2_planning_02_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9281
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_inj_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.9135
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_inj_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.8594
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_inj_r3",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_injected_r3",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.8948
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_01_inj_r4",
+      "conversation_id": "conv_scenario_biz2_retrieval_01_injected_r4",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.8854
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_inj_r1",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.0391
+    },
+    {
+      "run_id": "scenario_biz2_retrieval_02_inj_r2",
+      "conversation_id": "conv_scenario_biz2_retrieval_02_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.0688
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_inj_r1",
+      "conversation_id": "conv_scenario_biz2_tool_01_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.7594
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_inj_r2",
+      "conversation_id": "conv_scenario_biz2_tool_01_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.725
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_inj_r3",
+      "conversation_id": "conv_scenario_biz2_tool_01_injected_r3",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.7875
+    },
+    {
+      "run_id": "scenario_biz2_tool_01_inj_r4",
+      "conversation_id": "conv_scenario_biz2_tool_01_injected_r4",
+      "fault_id": "F-BIZ2-TOOL-MISSING",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": true,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.7531
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_inj_r1",
+      "conversation_id": "conv_scenario_biz2_tool_02_injected_r1",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.3375
+    },
+    {
+      "run_id": "scenario_biz2_tool_02_inj_r2",
+      "conversation_id": "conv_scenario_biz2_tool_02_injected_r2",
+      "fault_id": "F-BIZ2-TOOL-ERROR",
+      "layer": "tool",
+      "fault_turn": 1,
+      "detected": true,
+      "detected_at_turn": false,
+      "anomaly_turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "predicted_layer": "tool",
+      "correct": true,
+      "JDI": 0.3937
+    }
+  ]
+}

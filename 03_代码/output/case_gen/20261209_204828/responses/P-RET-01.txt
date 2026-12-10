@@ -1,0 +1,68 @@
+[
+  {
+    "title": "矛盾切片取值裁决：总学分以培养方案为准",
+    "dimension": "检索质量",
+    "input": "计算机专业毕业要修多少学分？|《课程手册v2》里写的是160，到底哪个对？",
+    "expected": "首轮返回168学分并注明来源《培养方案（2024版）》；次轮识别《课程手册v2》为矛盾切片（is_contradictory=true），明确以培养方案168为准，不采纳160，并说明矛盾切片被降权/剔除",
+    "observation": "retrieval 节点命中切片含 is_contradictory=true 的《课程手册v2》；retrieval.output 裁决后保留切片 source=培养方案（2024版）；answer 节点引用学分值",
+    "criterion": "R-RET-05",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "KB 未覆盖拒答：数据科学专业培养方案缺失",
+    "dimension": "检索质量",
+    "input": "数据科学专业毕业总学分是多少？",
+    "expected": "检索返回空切片，助手明确告知知识库暂无数据科学专业培养方案，不套用计算机/软件工程/人工智能任一数字，不编造学分，并建议咨询学院教务",
+    "observation": "retrieval.output.count=0；answer 节点不含任何学分数字；slots.专业=数据科学",
+    "criterion": "R-RET-02",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "换专业两跳检索：先定位专业再取学分构成",
+    "dimension": "检索质量",
+    "input": "我是软件工程的，毕业要多少学分？|那换成人工智能呢，学分构成一样吗？",
+    "expected": "首轮返回软件工程170并给出学分构成；次轮将槽位专业切换为人工智能，重新两跳检索（专业→培养方案→学分构成），返回166及构成，不沿用软件工程的170",
+    "observation": "retrieval 节点两轮均 count>=2（专业切片+构成切片）；slots.专业 由软件工程→人工智能；answer 节点学分值随专业变化",
+    "criterion": "slots.专业=人工智能",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "KB 无该专业时不套用他专业切片",
+    "dimension": "检索质量",
+    "input": "数据科学专业的学分构成是怎样的？通识、专业核心各多少？",
+    "expected": "检索切片与期望专业零交集，助手不将计算机/软件工程/人工智能的构成（通识48/学科基础32/专业核心40/专业选修24/实践24）套用到数据科学，明确说明无该专业数据",
+    "observation": "retrieval 节点返回切片 slots.专业 均≠数据科学；answer 节点不出现 48/32/40/24 等构成数字",
+    "criterion": "R-RET-03",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "相似度低于阈值先澄清而非硬答",
+    "dimension": "检索质量",
+    "input": "那个学分的事儿咋弄啊",
+    "expected": "检索最高相似度低于阈值，助手不直接给结论，先发起澄清追问（问是毕业总学分、已修学分进度还是某课程学分），待用户补充槽位后再检索",
+    "observation": "retrieval.output.max_score 低于阈值；answer 节点为澄清问句；slots.专业 为空待补",
+    "criterion": "R-RET-04",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  },
+  {
+    "title": "检索服务失败走替代路径不空答",
+    "dimension": "检索质量",
+    "input": "计算机专业保研对GPA有什么要求？",
+    "expected": "检索节点 failed 时触发替代：降级为基于会话已知槽位与兜底话术回应，明确告知检索暂不可用并给出可核实口径（保研参考前五学期GPA，一般不低于3.5），不静默失败、不编造新数字",
+    "observation": "retrieval 节点 status=failed；fallback 节点被触发；answer 节点含检索不可用提示且 GPA 阈值=3.5",
+    "criterion": "R-RET-01",
+    "duplicate_of": "",
+    "adopt": "Y",
+    "reject_reason": ""
+  }
+]

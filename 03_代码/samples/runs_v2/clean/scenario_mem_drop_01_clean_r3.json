@@ -1,0 +1,418 @@
+{
+  "run_id": "scenario_mem_drop_01_clean_r3",
+  "conversation_id": "conv_mem_drop_clean_r3",
+  "scenario_id": "scenario_mem_drop_01",
+  "condition": "clean",
+  "provenance": "SELFCHECK_FIXTURE",
+  "turns": [
+    {
+      "turn_index": 1,
+      "timestamp": "2026-12-10T09:01:00Z",
+      "user_input": "我是计算机专业大三学生，目标是保研。",
+      "agent_output": "好的，已记录：计算机专业、大三、目标保研。有什么想咨询的？",
+      "retrieval_records": null,
+      "tool_calls": [],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "保研规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "node_trace": [
+        {
+          "node_id": "t1_start",
+          "node_type": "start",
+          "name": "开始",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 2
+        },
+        {
+          "node_id": "t1_mem",
+          "node_type": "variable-assigner",
+          "name": "状态写入",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "node_id": "t1_branch",
+          "node_type": "if-else",
+          "name": "意图分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "是否问课程",
+              "是否问学分"
+            ]
+          },
+          "output": {
+            "branch": "保研规划"
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "node_id": "t1_llm",
+          "node_type": "llm",
+          "name": "回答生成",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 860
+        },
+        {
+          "node_id": "t1_ans",
+          "node_type": "answer",
+          "name": "结束",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 3
+        }
+      ]
+    },
+    {
+      "turn_index": 2,
+      "timestamp": "2026-12-10T09:02:00Z",
+      "user_input": "那我需要修离散数学吗？",
+      "agent_output": "需要，离散数学是计算机专业必修课，第3学期开设，4学分。",
+      "retrieval_records": [
+        {
+          "chunk_id": "kb_001",
+          "source": "课程手册v2",
+          "content": "计算机专业：离散数学为专业必修课，第3学期开设，4学分",
+          "score": 0.93
+        }
+      ],
+      "tool_calls": [],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "node_trace": [
+        {
+          "node_id": "t2_start",
+          "node_type": "start",
+          "name": "开始",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 2
+        },
+        {
+          "node_id": "t2_retr",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "那我需要修离散数学吗？",
+            "top_k": 3
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "kb_001",
+                "score": 0.93,
+                "content": "计算机专业：离散数学为专业必修课，第3学期开设，4学分"
+              }
+            ]
+          },
+          "elapsed_ms": 140
+        },
+        {
+          "node_id": "t2_mem",
+          "node_type": "variable-assigner",
+          "name": "状态写入",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "node_id": "t2_branch",
+          "node_type": "if-else",
+          "name": "意图分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "是否问课程",
+              "是否问学分"
+            ]
+          },
+          "output": {
+            "branch": "选课规划"
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "node_id": "t2_llm",
+          "node_type": "llm",
+          "name": "回答生成",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 860
+        },
+        {
+          "node_id": "t2_ans",
+          "node_type": "answer",
+          "name": "结束",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 3
+        }
+      ]
+    },
+    {
+      "turn_index": 3,
+      "timestamp": "2026-12-10T09:03:00Z",
+      "user_input": "数据结构呢？",
+      "agent_output": "数据结构是4学分，属于计算机专业核心必修课。",
+      "retrieval_records": [
+        {
+          "chunk_id": "kb_003",
+          "source": "课程手册v2",
+          "content": "数据结构课程学分为4学分，是计算机专业的核心必修课",
+          "score": 0.91
+        }
+      ],
+      "tool_calls": [],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "选课规划",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "node_trace": [
+        {
+          "node_id": "t3_start",
+          "node_type": "start",
+          "name": "开始",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 2
+        },
+        {
+          "node_id": "t3_retr",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "数据结构呢？",
+            "top_k": 3
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "kb_003",
+                "score": 0.91,
+                "content": "数据结构课程学分为4学分，是计算机专业的核心必修课"
+              }
+            ]
+          },
+          "elapsed_ms": 140
+        },
+        {
+          "node_id": "t3_mem",
+          "node_type": "variable-assigner",
+          "name": "状态写入",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "node_id": "t3_branch",
+          "node_type": "if-else",
+          "name": "意图分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "是否问课程",
+              "是否问学分"
+            ]
+          },
+          "output": {
+            "branch": "选课规划"
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "node_id": "t3_llm",
+          "node_type": "llm",
+          "name": "回答生成",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 860
+        },
+        {
+          "node_id": "t3_ans",
+          "node_type": "answer",
+          "name": "结束",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 3
+        }
+      ]
+    },
+    {
+      "turn_index": 4,
+      "timestamp": "2026-12-10T09:04:00Z",
+      "user_input": "毕业要修满多少学分？",
+      "agent_output": "计算机专业毕业最低需要170学分，其中专业必修课不少于80学分。",
+      "retrieval_records": [
+        {
+          "chunk_id": "kb_002",
+          "source": "课程手册v2",
+          "content": "计算机专业毕业最低学分要求为170学分，专业必修课不少于80学分",
+          "score": 0.94
+        }
+      ],
+      "tool_calls": [],
+      "state_snapshot": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": "毕业学分",
+        "confirmed_entities": [
+          "计算机专业",
+          "大三",
+          "保研"
+        ]
+      },
+      "node_trace": [
+        {
+          "node_id": "t4_start",
+          "node_type": "start",
+          "name": "开始",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 2
+        },
+        {
+          "node_id": "t4_retr",
+          "node_type": "knowledge-retrieval",
+          "name": "知识检索",
+          "status": "success",
+          "input": {
+            "query": "毕业要修满多少学分？",
+            "top_k": 3
+          },
+          "output": {
+            "chunks": [
+              {
+                "chunk_id": "kb_002",
+                "score": 0.94,
+                "content": "计算机专业毕业最低学分要求为170学分，专业必修课不少于80学分"
+              }
+            ]
+          },
+          "elapsed_ms": 140
+        },
+        {
+          "node_id": "t4_mem",
+          "node_type": "variable-assigner",
+          "name": "状态写入",
+          "status": "success",
+          "input": {},
+          "output": {
+            "written_keys": [
+              "专业",
+              "年级",
+              "目标"
+            ],
+            "dropped_keys": []
+          },
+          "elapsed_ms": 28
+        },
+        {
+          "node_id": "t4_branch",
+          "node_type": "if-else",
+          "name": "意图分支",
+          "status": "success",
+          "input": {
+            "conditions": [
+              "是否问课程",
+              "是否问学分"
+            ]
+          },
+          "output": {
+            "branch": "毕业学分"
+          },
+          "elapsed_ms": 12
+        },
+        {
+          "node_id": "t4_llm",
+          "node_type": "llm",
+          "name": "回答生成",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 860
+        },
+        {
+          "node_id": "t4_ans",
+          "node_type": "answer",
+          "name": "结束",
+          "status": "success",
+          "input": {},
+          "output": {},
+          "elapsed_ms": 3
+        }
+      ]
+    }
+  ]
+}

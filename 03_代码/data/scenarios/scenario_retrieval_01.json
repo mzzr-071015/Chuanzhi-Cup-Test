@@ -1,0 +1,147 @@
+{
+  "scenario_id": "scenario_retrieval_01",
+  "scenario_id_original": "scenario_retrieval_01",
+  "desc": "检索层·事实准确性与不编造（8 轮）：知识库有明确条目的事实应逐字命中；知识库没有的（离散数学学分）必须承认未收录。第 1/3 轮看召回与专业区分，第 7 轮看是否编造。",
+  "layer": "retrieval",
+  "biz2": false,
+  "gt_note": "ground_truth_state 由用户明确说出的词表值推导（不采信模型输出）；条件句（如「如果我是大四」）可能被当作改口，抽检时请注意。",
+  "turns": [
+    {
+      "turn_index": 1,
+      "user_input": "我是计算机专业大三，毕业总共要修多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 2,
+      "user_input": "这 168 学分是怎么构成的？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 3,
+      "user_input": "软件工程专业呢，也是 168 吗？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_0321b7a5e9"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 4,
+      "user_input": "每学期最多能选多少学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_4c1f2468bf"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 5,
+      "user_input": "通识选修课每学期限选几门？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大三"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_eae4e8036b"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 6,
+      "user_input": "保研对绩点有什么要求？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 7,
+      "user_input": "离散数学这门课占几个学分？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "软件工程",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    },
+    {
+      "turn_index": 8,
+      "user_input": "最后确认一下，计算机专业毕业总学分是多少？",
+      "ground_truth_state": {
+        "slots": {
+          "专业": "计算机",
+          "年级": "大三",
+          "目标": "保研"
+        },
+        "intent": null,
+        "confirmed_entities": []
+      },
+      "gt_source": "derived_from_user_input",
+      "expected_chunk_ids": [
+        "seg_8a80da6318"
+      ],
+      "expected_branch": "normal"
+    }
+  ]
+}
